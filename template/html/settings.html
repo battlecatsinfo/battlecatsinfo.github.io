@@ -70,12 +70,14 @@
 		padding: 2vh 1vw !important;
 		padding-right: 0 !important;
 	}
-	.cache-actions {
+	.cache-actions,
+	.settings-actions {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.75em;
 	}
-	.cache-actions button {
+	.cache-actions button,
+	.settings-actions button {
 		margin: 0;
 		border-radius: 0.35em;
 		font-weight: 700;
@@ -97,11 +99,21 @@
 		color: #fff !important;
 		background-color: #8e0000 !important;
 	}
-	.cache-actions button:focus-visible {
+	.form .settings-actions .settings-export {
+		color: #fff !important;
+		background-color: #2e7d32 !important;
+	}
+	.form .settings-actions .settings-export:hover {
+		color: #fff !important;
+		background-color: #1b5e20 !important;
+	}
+	.cache-actions button:focus-visible,
+	.settings-actions button:focus-visible {
 		outline: 3px solid #ffb86c;
 		outline-offset: 2px;
 	}
-	.cache-status {
+	.cache-status,
+	.export-status {
 		overflow-wrap: anywhere;
 	}
 	.cache-names {
@@ -195,6 +207,7 @@
 			</svg>
 		</p>
 		<a href="#general" class="w3-bar-item w3-button w3-border-bottom focus">一般</a>
+		<a href="#backup" class="w3-bar-item w3-button w3-border-bottom">備份設定</a>
 		<a href="#cache" class="w3-bar-item w3-button w3-border-bottom">快取設定</a>
 		<a href="#favorite" class="w3-bar-item w3-button w3-border-bottom">我的最愛</a>
 		<a href="#treasure" class="w3-bar-item w3-button w3-border-bottom">寶物設定</a>
@@ -323,6 +336,18 @@
 					<label><input type="radio" name="hansCrossSearch" value="" checked>關閉</label>
 				</p>
 				<p>開啟時輸入簡化字也能命中對應的繁體中文（例如搜尋「干」可命中「干」、「幹」、「乾」）。</p>
+			</div>
+		</div>
+
+		<h2 id="backup" style="text-align: center;">備份設定</h2>
+		<div class="w3-row w3-section">
+			<h3>匯出設定</h3>
+			<div class="form w3-card">
+				<p>將目前的一般設定、我的最愛與寶物設定匯出成 JSON 檔案。</p>
+				<p class="export-status" id="export-status" hidden></p>
+				<div class="settings-actions">
+					<button id="settings-export" class="w3-button w3-round settings-export" type="button">匯出設定檔</button>
+				</div>
 			</div>
 		</div>
 

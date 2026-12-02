@@ -1,4 +1,4 @@
-import {config, toggleTheme, resetTheme} from './common.mjs';
+import {config, toggleTheme, resetTheme, saveBlob} from './common.mjs';
 
 function onSidebarAnchorClick(event) {
 	for (const node of document.getElementsByClassName('focus'))
@@ -188,6 +188,28 @@ async function clearSiteCache() {
 	cacheStatusEl.textContent = '網站快取已清除，正在重新載入……';
 	window.location.reload();
 }
+
+const exportStatusEl = document.getElementById('export-status');
+const settingsExportButton = document.getElementById('settings-export');
+
+function formatDateForFilename(date) {
+	const year = date.getFullYear();
+	const month = String(date.getMonth() + 1).padStart(2, '0');
+	const day = String(date.getDate()).padStart(2, '0');
+	return `${year}-${month}-${day}`;
+}
+
+function exportSettings() {
+	const data = config.exportData();
+	const json = JSON.stringify(data, null, 2);
+	const blob = new Blob([json], {type: 'application/json'});
+	const filename = `battlecatsinfo-settings-${formatDateForFilename(new Date())}.json`;
+	saveBlob(blob, filename);
+	exportStatusEl.textContent = `已匯出設定檔：${filename}`;
+	exportStatusEl.hidden = false;
+}
+
+settingsExportButton.addEventListener('click', exportSettings);
 
 cacheRefreshButton.addEventListener('click', refreshCacheInfo);
 cacheClearButton.addEventListener('click', clearSiteCache);

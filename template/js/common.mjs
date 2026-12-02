@@ -480,6 +480,25 @@ class ConfigHandler {
 	getDefaultTreasures() {
 		return structuredClone(treasures);
 	}
+
+	exportData() {
+		return {
+			version: 1,
+			exportedAt: new Date().toISOString(),
+			settings: {
+				unit: this.unit,
+				range: this.range,
+				prec: this.prec,
+				theme: this.colorTheme,
+				stagel: this.stagel,
+				stagef: this.stagef,
+				layout: this.layout,
+				hansCrossSearch: this.hansCrossSearch,
+				starCats: this.starCats,
+				treasures: this.getTreasures(),
+			},
+		};
+	}
 }
 
 function toggleTheme(newValue) {

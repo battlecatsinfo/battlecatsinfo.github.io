@@ -374,6 +374,57 @@ describe('common.mjs', function () {
 			assert.notStrictEqual(d1, d2);
 		});
 
+		it('config.exportData', function () {
+			getItemStub.returns(null);
+			matchMediaStub.withArgs('(prefers-color-scheme: dark)').returns({matches: false});
+
+			const defaultExport = config.exportData();
+			assert.strictEqual(defaultExport.version, 1);
+			assert.isString(defaultExport.exportedAt);
+			assert.isFalse(Number.isNaN(Date.parse(defaultExport.exportedAt)));
+			assert.deepEqual(defaultExport.settings, {
+				unit: 'S',
+				range: 'n',
+				prec: 2,
+				theme: 'light',
+				stagel: 0,
+				stagef: 'f',
+				layout: 1,
+				hansCrossSearch: false,
+				starCats: [],
+				treasures: config.getDefaultTreasures(),
+			});
+
+			getItemStub.withArgs('unit').returns('F');
+			getItemStub.withArgs('range').returns('u');
+			getItemStub.withArgs('prec').returns('4');
+			getItemStub.withArgs('theme').returns('dark');
+			getItemStub.withArgs('stagel').returns('2');
+			getItemStub.withArgs('stagef').returns('s');
+			getItemStub.withArgs('layout').returns('2');
+			getItemStub.withArgs('hansCrossSearch').returns('1');
+			getItemStub.withArgs('star-cats').returns(JSON.stringify([
+				{id: 0, name: '貓咪', icon: '/img/u/0/0.png'},
+			]));
+			getItemStub.withArgs('t$0').returns('150');
+
+			const customExport = config.exportData();
+			const expectedTreasures = config.getDefaultTreasures();
+			expectedTreasures[0] = 150;
+			assert.deepEqual(customExport.settings, {
+				unit: 'F',
+				range: 'u',
+				prec: 4,
+				theme: 'dark',
+				stagel: 2,
+				stagef: 's',
+				layout: 2,
+				hansCrossSearch: true,
+				starCats: [{id: 0, name: '貓咪', icon: '/img/u/0/0.png'}],
+				treasures: expectedTreasures,
+			});
+		});
+
 	});
 
 	describe('getNumFormatter', function () {
