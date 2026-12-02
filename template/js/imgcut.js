@@ -1,4 +1,4 @@
-import {fetch} from "./common.mjs";
+import {fetch, saveUrl, saveBlob} from "./common.mjs";
 
 const canvas = document.getElementById("imgcut");
 const ctx = canvas.getContext('2d');
@@ -201,17 +201,18 @@ function createLine(c, i) {
 
 function exportaimg() {
 	if (!imgloaded) return;
-	let a = document.createElement("a");
-	a.href = img.src;
-	a.click();
+	const src = imgfile || (img.src.startsWith('data:') ? '' : img.src);
+	const idx = src.lastIndexOf('/');
+	const filename = (idx === -1 ? src : src.slice(idx + 1)) || 'export.png';
+	saveUrl(img.src, filename);
 }
 
 function exportcut() {
-	let a = document.createElement("a");
-	const idx = cutfile.lastIndexOf('/');
-	a.download = idx == -1 ? (cutfile || 'export') : cutfile.slice(idx + 1);
-	a.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(`[imgcut]\n0\n${cut.name}\n${cut.cuts.length}\n${cut.cuts.map(x => x.join(',')).join('\n')}\n`);
-	a.click();
+	const name = cutfile || '';
+	const idx = name.lastIndexOf('/');
+	const filename = (idx === -1 ? name : name.slice(idx + 1)) || 'export.imgcut';
+	const content = `[imgcut]\n0\n${cut.name}\n${cut.cuts.length}\n${cut.cuts.map(x => x.join(',')).join('\n')}\n`;
+	saveBlob(new Blob([content], {type: 'text/plain;charset=utf-8'}), filename);
 }
 
 function exportimga() {
@@ -224,11 +225,12 @@ function exportimga() {
 		preview.height = c[3];
 		pctx.clearRect(0, 0, preview.width, preview.height);
 		pctx.drawImage(img, c[0], c[1], c[2], c[3], 0, 0, c[2], c[3]);
-		let a = document.createElement('a');
-		a.download = `${i}.png`;
-		a.href = preview.toDataURL();
-		a.click();
-		setTimeout(download, 500, i + 1);
+		preview.toBlob(blob => {
+			if (blob) {
+				saveBlob(blob, `${i}.png`);
+			}
+			setTimeout(download, 500, i + 1);
+		});
 	}
 	download(0);
 }
@@ -244,10 +246,12 @@ function exportimg() {
 	preview.height = c[3];
 	pctx.clearRect(0, 0, preview.width, preview.height);
 	pctx.drawImage(img, c[0], c[1], c[2], c[3], 0, 0, c[2], c[3]);
-	let a = document.createElement("a");
-	a.download = 'cut ' + i.toString() + (c[4] ? ` (${c[4]})` : '');
-	a.href = preview.toDataURL();
-	a.click();
+	const filename = 'cut ' + i.toString() + (c[4] ? ` (${c[4]})` : '') + '.png';
+	preview.toBlob(blob => {
+		if (blob) {
+			saveBlob(blob, filename);
+		}
+	});
 }
 
 function addline() {

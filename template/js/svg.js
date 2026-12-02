@@ -1,5 +1,5 @@
 import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
-import {getNumFormatter} from './common.mjs';
+import {getNumFormatter, saveBlob} from './common.mjs';
 
 class ColorGen {
 	constructor() {
@@ -113,19 +113,12 @@ class DPSRender {
 			this.tooltip = null;
 		}
 
-		const url = URL.createObjectURL(
-			new Blob(
-				['<?xml version="1.0" standalone="no"?>\r\n' + new XMLSerializer().serializeToString(this.svg.node())], {
-					'type': 'image/svg+xml;charset=utf-8',
-				},
-			),
+		const blob = new Blob(
+			['<?xml version="1.0" standalone="no"?>\r\n' + new XMLSerializer().serializeToString(this.svg.node())], {
+				'type': 'image/svg+xml;charset=utf-8',
+			},
 		);
-
-		const a = document.createElement('a');
-		a.href = url;
-		a.download = this.S + '.svg';
-		a.click();
-		URL.revokeObjectURL(url);
+		saveBlob(blob, this.S + '.svg');
 	}
 
 	C() {

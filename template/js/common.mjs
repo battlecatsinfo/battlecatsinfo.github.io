@@ -579,8 +579,7 @@ async function loadDomToImage() {
 	return globalThis.domtoimage;
 }
 
-function saveBlob(blob, filename) {
-	const url = URL.createObjectURL(blob);
+function saveUrl(url, filename) {
 	const a = document.createElement('a');
 	a.href = url;
 	if (filename) {
@@ -588,6 +587,11 @@ function saveBlob(blob, filename) {
 	}
 	a.click();
 	a.remove();
+}
+
+function saveBlob(blob, filename) {
+	const url = URL.createObjectURL(blob);
+	saveUrl(url, filename);
 	URL.revokeObjectURL(url);
 }
 
@@ -705,6 +709,7 @@ export {
 	resetTheme,
 	fetchUrl as fetch,
 	fetchImage,
+	saveUrl,
 	saveBlob,
 	savePng,
 	copyPng,
