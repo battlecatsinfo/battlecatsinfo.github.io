@@ -9,725 +9,1341 @@
 
 {{#*inline "styles-inline"}}
 	<style>
-	body {padding: 0;}
-	.form {
-		padding: 1em 1.5em;
-		margin: 1em;
-		margin-right: 0.3em;
-		border-radius: 0.5em;
-		background-color: #93939300 !important;
+	:root {
+		--s-page-bg: #f4f6f9;
+		--s-card-bg: #ffffff;
+		--s-subtle-bg: #f8fafc;
+		--s-hover-bg: #eef2f7;
+		--s-border: #e2e8f0;
+		--s-border-strong: #cbd5e1;
+		--s-text: #1e293b;
+		--s-muted: #64748b;
+		--s-accent: #3f51b5;
+		--s-accent-soft: rgba(63, 81, 181, 0.09);
+		--s-accent-border: rgba(63, 81, 181, 0.42);
+		--s-heading: #1e293b;
+		--s-card-title: #283593;
+		--s-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+		--s-input-bg: #ffffff;
+		--s-invalid-bg: #fef2f2;
+		--s-invalid-border: #ef4444;
+		--s-accent-general: #3f51b5;
+		--s-accent-backup: #2e7d32;
+		--s-accent-cache: #0284c7;
+		--s-accent-favorite: #d97706;
+		--s-accent-treasure: #7c3aed;
+		--s-priority-bg: rgba(124, 58, 237, 0.07);
+		--s-priority-border: rgba(124, 58, 237, 0.25);
+		--s-code-bg: #eef2f7;
+		--s-table-head-bg: #f1f5f9;
+		--s-table-stripe: #f8fafc;
+		--s-danger-text: #c62828;
+		--s-danger-bg: rgba(198, 40, 40, 0.08);
+		--s-danger-border: rgba(198, 40, 40, 0.3);
 	}
-	.form * {
-		background-color: #93939300 !important;
+	:root.dark {
+		--s-page-bg: #21222c;
+		--s-card-bg: #2b2e3b;
+		--s-subtle-bg: #323646;
+		--s-hover-bg: #393e52;
+		--s-border: #44475a;
+		--s-border-strong: #6272a4;
+		--s-text: #f8f8f2;
+		--s-muted: #a9b2c8;
+		--s-accent: #8be9fd;
+		--s-accent-soft: rgba(139, 233, 253, 0.12);
+		--s-accent-border: rgba(139, 233, 253, 0.5);
+		--s-heading: #f8f8f2;
+		--s-card-title: #8be9fd;
+		--s-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+		--s-input-bg: #21222c;
+		--s-invalid-bg: rgba(255, 85, 85, 0.18);
+		--s-invalid-border: #ff5555;
+		--s-accent-general: #8be9fd;
+		--s-accent-backup: #50fa7b;
+		--s-accent-cache: #62b6ff;
+		--s-accent-favorite: #ffb86c;
+		--s-accent-treasure: #bd93f9;
+		--s-priority-bg: rgba(189, 147, 249, 0.12);
+		--s-priority-border: rgba(189, 147, 249, 0.32);
+		--s-code-bg: #21222c;
+		--s-table-head-bg: #343848;
+		--s-table-stripe: #303443;
+		--s-danger-text: #ff7b7b;
+		--s-danger-bg: rgba(255, 85, 85, 0.14);
+		--s-danger-border: rgba(255, 123, 123, 0.35);
 	}
+
+	html {
+		scroll-behavior: smooth;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		html {
+			scroll-behavior: auto;
+		}
+	}
+
+	body {
+		padding: 0;
+		margin: 0;
+		background-color: var(--s-page-bg);
+		color: var(--s-text);
+	}
+
+	.settings-layout {
+		box-sizing: border-box;
+		max-width: 1120px;
+		margin: 0 auto;
+		padding: 28px 20px 72px;
+		display: grid;
+		grid-template-columns: 224px minmax(0, 1fr);
+		gap: 32px;
+		align-items: start;
+	}
+	.settings-layout *,
+	.settings-layout *::before,
+	.settings-layout *::after {
+		box-sizing: border-box;
+	}
+
+	/* Sidebar Navigation */
+	.settings-sidebar {
+		position: sticky;
+		top: 20px;
+		background-color: var(--s-card-bg);
+		border: 1px solid var(--s-border);
+		border-radius: 14px;
+		box-shadow: var(--s-shadow);
+		padding: 14px 10px;
+	}
+	.settings-sidebar-header {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		padding: 6px 12px 14px;
+		margin-bottom: 8px;
+		border-bottom: 1px solid var(--s-border);
+		font-weight: 700;
+		font-size: 1.05rem;
+		color: var(--s-heading);
+	}
+	.settings-sidebar-header svg {
+		width: 22px;
+		height: 22px;
+		flex-shrink: 0;
+		fill: var(--s-accent);
+	}
+	.settings-nav {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+	}
+	.settings-nav a {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		padding: 10px 12px;
+		border-radius: 9px;
+		text-decoration: none;
+		font-size: 0.96rem;
+		font-weight: 500;
+		color: var(--s-text) !important;
+		background-color: transparent;
+		border-left: 3px solid transparent;
+		transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+	}
+	.settings-nav a:hover {
+		background-color: var(--s-hover-bg);
+		color: var(--s-accent) !important;
+	}
+	.settings-nav a.focus {
+		background-color: var(--s-accent-soft);
+		color: var(--s-accent) !important;
+		font-weight: 700;
+		border-left-color: var(--s-accent);
+	}
+	.settings-nav a:focus-visible {
+		outline: 2px solid var(--s-accent);
+		outline-offset: 2px;
+	}
+
+	/* Main Content */
+	#settings {
+		min-width: 0;
+		margin: 0;
+	}
+	.settings-header {
+		margin-bottom: 24px;
+	}
+	.settings-header h1 {
+		margin: 0 0 6px;
+		padding: 0;
+		font-size: 1.85rem;
+		font-weight: 700;
+		color: var(--s-heading);
+		letter-spacing: 0.01em;
+	}
+	.settings-subtitle {
+		margin: 0;
+		color: var(--s-muted);
+		font-size: 0.95rem;
+		line-height: 1.5;
+	}
+
+	.settings-group {
+		margin-bottom: 36px;
+	}
+	.settings-group:last-child {
+		margin-bottom: 0;
+	}
+
+	.settings-section-title {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		margin: 0 0 16px;
+		padding: 0 0 10px;
+		border-bottom: 1px solid var(--s-border);
+		font-size: 1.3rem;
+		font-weight: 700;
+		color: var(--s-heading);
+		scroll-margin-top: 24px;
+	}
+	.settings-section-title::before {
+		content: "";
+		display: inline-block;
+		width: 4px;
+		height: 1.15em;
+		border-radius: 4px;
+		background-color: var(--section-accent, var(--s-accent));
+		flex-shrink: 0;
+	}
+	.group-general { --section-accent: var(--s-accent-general); }
+	.group-backup { --section-accent: var(--s-accent-backup); }
+	.group-cache { --section-accent: var(--s-accent-cache); }
+	.group-favorite { --section-accent: var(--s-accent-favorite); }
+	.group-treasure { --section-accent: var(--s-accent-treasure); }
+
+	/* Setting Cards */
+	.setting-card {
+		background-color: var(--s-card-bg);
+		border: 1px solid var(--s-border);
+		border-left: 4px solid var(--section-accent, var(--s-accent));
+		border-radius: 12px;
+		box-shadow: var(--s-shadow);
+		padding: 18px 22px;
+		margin-bottom: 14px;
+	}
+	.setting-card:last-child {
+		margin-bottom: 0;
+	}
+	.setting-card h3 {
+		margin: 0 0 12px;
+		font-size: 1.08rem;
+		font-weight: 700;
+		color: var(--s-card-title);
+		line-height: 1.4;
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 6px;
+	}
+	.setting-desc {
+		margin: 12px 0 0;
+		color: var(--s-muted);
+		font-size: 0.9rem;
+		line-height: 1.65;
+	}
+	.setting-desc + .setting-desc {
+		margin-top: 6px;
+	}
+	.setting-desc-top {
+		margin: 0 0 14px;
+		color: var(--s-muted);
+		font-size: 0.92rem;
+		line-height: 1.6;
+	}
+
+	/* Radio Option Pills */
+	.option-group {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+	}
+	.option-group--stack {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+	.option-item {
+		display: inline-flex;
+		align-items: center;
+		gap: 9px;
+		max-width: 100%;
+		padding: 9px 14px;
+		border-radius: 9px;
+		border: 1px solid var(--s-border);
+		background-color: var(--s-subtle-bg);
+		color: var(--s-text);
+		font-size: 0.95rem;
+		cursor: pointer;
+		user-select: none;
+		transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+	}
+	.option-item:hover {
+		background-color: var(--s-hover-bg);
+		border-color: var(--s-border-strong);
+	}
+	.option-item.is-checked {
+		background-color: var(--s-accent-soft);
+		border-color: var(--s-accent-border);
+		font-weight: 600;
+	}
+	.option-item input[type="radio"] {
+		margin: 0;
+		width: 1.1em;
+		height: 1.1em;
+		accent-color: var(--s-accent);
+		cursor: pointer;
+		flex-shrink: 0;
+	}
+	.option-item:focus-within {
+		outline: 2px solid var(--s-accent);
+		outline-offset: 2px;
+	}
+
+	/* Beta Badge */
 	.beta-badge {
 		display: inline-block;
-		margin-left: .25em;
-		padding: .1em .45em;
+		padding: 0.12em 0.5em;
 		border: 1px solid #b33a00;
-		border-radius: .3em;
-		background-color: #e64a19 !important;
-		color: #fff !important;
-		font-size: .78em;
+		border-radius: 999px;
+		background-color: #e64a19;
+		color: #ffffff;
+		font-size: 0.72rem;
 		font-weight: 700;
-		line-height: 1.5;
-		letter-spacing: .02em;
-		vertical-align: .08em;
-		box-shadow: 0 1px 2px rgba(0, 0, 0, .25);
+		line-height: 1.4;
+		letter-spacing: 0.03em;
 	}
 	:root.dark .beta-badge {
 		border-color: #ffab91;
-		background-color: #ff7043 !important;
-		color: #1b1b1b !important;
+		background-color: #ff7043;
+		color: #1b1b1b;
 	}
-	.w3-section {
-		margin: 2em 1em !important;
-		margin-right: 0 !important;
-		padding: 1em;
-		padding-right: 0;
-		border-left: 0.7em #ffb86c solid;
-	}
-	.odds {
-		border-left: 0.7em #00bcd4 solid;
-	}
-	#s-trea .w3-section {
-		border-left: 0.7em #673ab7 solid;
-	}
-	h3 {
-		color: #3f51b5 !important;
-		background-color: transparent !important;
-		padding-left: 1vw;
-	}
-	:root.dark h3 {
-		color: cyan !important;
-	}
-	input[type="radio"] {
-		margin-right: 1vw;
-	}
-	.w3-sidebar > .w3-bar-item {
-		color: var(--color) !important;
-		background-color: transparent;
-		padding: 2vh 1vw !important;
-		padding-right: 0 !important;
-	}
+
+	/* Action Buttons & Status */
 	.cache-actions,
 	.settings-actions {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.75em;
+		gap: 10px;
+		margin-top: 14px;
 	}
-	.cache-actions button,
-	.settings-actions button {
-		margin: 0;
-		border-radius: 0.35em;
-		font-weight: 700;
-		box-shadow: 0 2px 4px rgba(0, 0, 0, .3);
+	.settings-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 6px;
+		padding: 9px 18px;
+		border: none;
+		border-radius: 8px;
+		font-size: 0.94rem;
+		font-weight: 600;
+		cursor: pointer;
+		transition: background-color 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
+		box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
 	}
-	.form .cache-actions .cache-refresh {
-		color: #fff !important;
-		background-color: #1565c0 !important;
+	.settings-btn:active:not(:disabled) {
+		transform: translateY(1px);
 	}
-	.form .cache-actions .cache-refresh:hover {
-		color: #fff !important;
-		background-color: #0d47a1 !important;
+	.settings-btn:disabled {
+		opacity: 0.6;
+		cursor: not-allowed;
 	}
-	.form .cache-actions .cache-clear {
-		color: #fff !important;
-		background-color: #c62828 !important;
-	}
-	.form .cache-actions .cache-clear:hover {
-		color: #fff !important;
-		background-color: #8e0000 !important;
-	}
-	.form .settings-actions .settings-export {
-		color: #fff !important;
-		background-color: #2e7d32 !important;
-	}
-	.form .settings-actions .settings-export:hover {
-		color: #fff !important;
-		background-color: #1b5e20 !important;
-	}
-	.cache-actions button:focus-visible,
-	.settings-actions button:focus-visible {
-		outline: 3px solid #ffb86c;
+	.settings-btn:focus-visible {
+		outline: 2px solid var(--s-accent);
 		outline-offset: 2px;
+	}
+	.settings-btn.cache-refresh {
+		color: #ffffff;
+		background-color: #1565c0;
+	}
+	.settings-btn.cache-refresh:hover:not(:disabled) {
+		background-color: #0d47a1;
+	}
+	.settings-btn.cache-clear {
+		color: #ffffff;
+		background-color: #c62828;
+	}
+	.settings-btn.cache-clear:hover:not(:disabled) {
+		background-color: #9b1c1c;
+	}
+	.settings-btn.settings-export {
+		color: #ffffff;
+		background-color: #2e7d32;
+	}
+	.settings-btn.settings-export:hover:not(:disabled) {
+		background-color: #1b5e20;
 	}
 	.cache-status,
 	.export-status {
+		margin: 0 0 8px;
+		font-size: 0.93rem;
+		line-height: 1.6;
 		overflow-wrap: anywhere;
+		color: var(--s-text);
+	}
+	.cache-status:empty {
+		display: none;
+	}
+	.export-status {
+		padding: 10px 14px;
+		border-radius: 8px;
+		background-color: var(--s-subtle-bg);
+		border: 1px solid var(--s-border);
 	}
 	.cache-names {
-		font-family: monospace;
+		display: inline-block;
+		padding: 2px 7px;
+		border-radius: 5px;
+		background-color: var(--s-code-bg);
+		border: 1px solid var(--s-border);
+		font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+		font-size: 0.86rem;
 	}
-	.focus {
-		background-color: #ababab4f !important;
+
+	/* Favorites Table */
+	.favorite-card {
+		padding: 0;
+		overflow: hidden;
 	}
-	.w3-table td {
+	.table-wrap {
+		overflow-x: auto;
+	}
+	#my-stars {
+		width: 100%;
+		border-collapse: collapse;
+		background-color: transparent;
+		text-align: center;
+	}
+	#my-stars th,
+	#my-stars td {
+		padding: 12px 14px;
 		vertical-align: middle;
+		border-bottom: 1px solid var(--s-border);
 	}
-	.w3-section {
-		box-shadow: 2px 2px 3px 3px rgba(0,0,0,0.12);
-		background-color: #9393931c !important;
-		border-radius: 0.4em;
-		padding: 0.5em;
-		margin-bottom: 4em;
+	#my-stars thead th {
+		background-color: var(--s-table-head-bg);
+		color: var(--s-muted);
+		font-size: 0.85rem;
+		font-weight: 700;
+		letter-spacing: 0.03em;
+	}
+	#my-stars tbody tr:nth-child(even) {
+		background-color: var(--s-table-stripe);
+	}
+	#my-stars tbody tr:last-child td {
+		border-bottom: none;
+	}
+	#my-stars tbody tr:hover {
+		background-color: var(--s-hover-bg);
 	}
 	#my-stars img {
-		max-width: 6em;
+		max-width: 5.5em;
 		height: auto;
+		display: block;
+		margin: 0 auto;
+		border-radius: 6px;
 	}
-	#my-stars tr:nth-child(even) {
-		background-color: rgb(241, 241, 241);
+	.fav-empty {
+		padding: 24px 22px;
+		margin: 0;
+		color: var(--s-muted);
+		font-size: 0.94rem;
+		line-height: 1.6;
+		text-align: center;
 	}
-	:root.dark #my-stars tr:nth-child(even) {
-		background-color: #323541;
+	.btn-remove {
+		display: inline-block;
+		padding: 5px 12px;
+		border-radius: 6px;
+		border: 1px solid var(--s-danger-border);
+		background-color: var(--s-danger-bg);
+		color: var(--s-danger-text) !important;
+		font-size: 0.88rem;
+		font-weight: 600;
+		text-decoration: none;
+		cursor: pointer;
+		transition: background-color 0.15s ease, border-color 0.15s ease;
+	}
+	.btn-remove:hover {
+		background-color: #c62828;
+		border-color: #c62828;
+		color: #ffffff !important;
+	}
+
+	/* Treasure Settings */
+	#s-trea {
+		padding: 0;
+		overflow: hidden;
+	}
+	.treasure-tabs {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+		padding: 12px 14px;
+		background-color: var(--s-subtle-bg);
+		border-bottom: 1px solid var(--s-border);
+	}
+	.treasure-tabs .tablink {
+		padding: 7px 14px;
+		border: 1px solid transparent;
+		border-radius: 8px;
+		background-color: transparent;
+		color: var(--s-muted);
+		font-size: 0.92rem;
+		font-weight: 600;
+		cursor: pointer;
+		transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+	}
+	.treasure-tabs .tablink:hover {
+		background-color: var(--s-hover-bg);
+		color: var(--s-text);
+	}
+	.treasure-tabs .tablink.atab {
+		background-color: var(--s-accent-soft);
+		border-color: var(--s-accent-border);
+		color: var(--s-accent);
+	}
+	.treasure-tabs .tablink:focus-visible {
+		outline: 2px solid var(--s-accent);
+		outline-offset: 2px;
+	}
+
+	.treasure {
+		padding: 20px 22px;
+	}
+	.treasure-block {
+		padding: 18px 20px;
+		border: 1px solid var(--s-border);
+		border-radius: 10px;
+		background-color: var(--s-subtle-bg);
+		margin-bottom: 16px;
+	}
+	.treasure-block:last-child {
+		margin-bottom: 0;
+	}
+	.priority-note {
+		display: inline-block;
+		max-width: 100%;
+		margin: 0 0 14px;
+		padding: 9px 14px;
+		border-radius: 8px;
+		background-color: var(--s-priority-bg);
+		border: 1px solid var(--s-priority-border);
+		font-size: 0.9rem;
+		line-height: 1.55;
+		color: var(--s-text);
+	}
+	.treasure-item {
+		padding: 14px 0;
+		border-top: 1px solid var(--s-border);
+	}
+	.treasure-item:first-of-type {
+		padding-top: 0;
+		border-top: none;
+	}
+	.treasure-item:last-of-type {
+		padding-bottom: 0;
+	}
+	.treasure h3 {
+		margin: 0 0 4px;
+		font-size: 1.05rem;
+		font-weight: 700;
+		color: var(--s-card-title);
+		line-height: 1.45;
+		display: block;
+	}
+	.treasure h3 .ss-sub {
+		margin-top: 2px;
+		font-weight: 400;
+		color: var(--s-muted);
+		opacity: 1;
+	}
+	.treasure h4 {
+		margin: 0 0 8px;
+		font-size: 0.94rem;
+		font-weight: 600;
+		color: var(--s-text);
+		line-height: 1.5;
+	}
+	.treasure p {
+		margin: 6px 0;
+		font-size: 0.9rem;
+		line-height: 1.65;
+		color: var(--s-muted);
+	}
+	.treasure ul {
+		margin: 8px 0 14px;
+		padding-left: 1.4em;
+		color: var(--s-muted);
+		font-size: 0.9rem;
+		line-height: 1.7;
+	}
+	.treasure-formula {
+		margin-top: 14px;
+		padding: 12px 14px;
+		border-radius: 8px;
+		background-color: var(--s-card-bg);
+		border: 1px solid var(--s-border);
+	}
+	.treasure-formula p:first-child {
+		margin-top: 0;
+	}
+	.treasure-formula p:last-child {
+		margin-bottom: 0;
+	}
+	.treasure-input-row {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 10px;
+		margin-top: 10px;
+	}
+	.treasure-max {
+		font-size: 0.88rem;
+		color: var(--s-muted);
+		font-weight: 500;
 	}
 	#s-trea .w3-input {
-		background-color: transparent;
+		display: inline-block;
+		width: 112px;
+		margin: 0;
+		padding: 7px 10px;
+		border: 1px solid var(--s-border-strong) !important;
+		border-radius: 8px;
+		background-color: var(--s-input-bg);
+		color: var(--s-text);
+		font-size: 0.96rem;
+		font-weight: 600;
+		text-align: center;
+		transition: border-color 0.15s ease, box-shadow 0.15s ease;
+	}
+	#s-trea .w3-input:focus {
+		outline: none;
+		border-color: var(--s-accent) !important;
+		box-shadow: 0 0 0 3px var(--s-accent-soft);
 	}
 	#s-trea .w3-input:invalid {
-		background-color: pink;
+		background-color: var(--s-invalid-bg);
+		border-color: var(--s-invalid-border) !important;
 	}
-	h3 {
-		font-size: 1.3em !important;
+	.fruit-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+		gap: 12px;
+		margin-top: 16px;
 	}
-	#s-trea h3 {
-		padding-left: 0.4vw;
+	.fruit-card {
+		padding: 14px 16px;
+		border: 1px solid var(--s-border);
+		border-radius: 10px;
+		background-color: var(--s-subtle-bg);
 	}
-	#s-trea h4 {
-		padding-left: 0.6vw;
+	.fruit-card h3 {
+		font-size: 0.96rem;
+		margin-bottom: 4px;
 	}
-	:root.dark h2 {
-		color: #8bc34a !important;
+	.fruit-card h4 {
+		font-size: 0.88rem;
+		margin-bottom: 6px;
 	}
-	:root.dark h1 {
-		color: #00bcd4 !important;
+	.fruit-card p {
+		margin: 0;
+		font-size: 0.84rem;
 	}
-	.atab {
-		background-color: #9191919c !important;
-	}
-	:root.dark .atab {
-		color: var(--ahover) !important;
-	}
-	.w3-input {
-		margin-left: 1em;
-		width: 7em;
-		margin-bottom: 1em;
-	}
-	.w3-section p {
-		text-align: left;
-		padding-left: 1vw;
-	}
-	input[type='radio'] {
-		width: 1.2em;
-		height: 1.2em;
-		position:relative;
-		top:0.25em;
-	}
-	#settings {
-		margin: 0.5em;
-		padding-left: 13.5vw;
-	}
-	@media screen and (max-width: 800px) {
-		.w3-sidebar {
+
+	/* Responsive: Tablet & Mobile */
+	@media screen and (max-width: 860px) {
+		.settings-layout {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 18px;
+			padding: 14px 12px 56px;
+		}
+		.settings-sidebar {
+			position: sticky;
+			top: 0;
+			z-index: 100;
+			padding: 8px;
+			border-radius: 10px;
+		}
+		.settings-sidebar-header {
 			display: none;
 		}
-		#settings {
-			padding-left: 0.5em;
+		.settings-nav {
+			flex-direction: row;
+			overflow-x: auto;
+			gap: 6px;
+			scrollbar-width: none;
+		}
+		.settings-nav::-webkit-scrollbar {
+			display: none;
+		}
+		.settings-nav a {
+			white-space: nowrap;
+			padding: 8px 12px;
+			font-size: 0.9rem;
+			border-left: none;
+			border-bottom: 2px solid transparent;
+		}
+		.settings-nav a.focus {
+			border-left-color: transparent;
+			border-bottom-color: var(--s-accent);
+		}
+		.settings-section-title {
+			scroll-margin-top: 66px;
+		}
+		.setting-card {
+			padding: 16px;
+		}
+		.treasure {
+			padding: 14px;
+		}
+		.treasure-block {
+			padding: 14px;
 		}
 	}
 	</style>
 {{/inline}}
 
 {{#*inline "content"}}
-	<div class="w3-sidebar w3-bar-block w3-card" style="width: 12vw;background-color: #8080803d !important;">
-		<p class="w3-bar-item" style="background-color: transparent !important;">
-			<svg viewBox="0 0 24 24" style="width: 80%;background-color: transparent !important;">
-				<path style="fill: var(--color);background-color: transparent !important;" d="M20.1 9.2214C18.29 9.2214 17.55 7.9414 18.45 6.3714C18.97 5.4614 18.66 4.3014 17.75 3.7814L16.02 2.7914C15.23 2.3214 14.21 2.6014 13.74 3.3914L13.63 3.5814C12.73 5.1514 11.25 5.1514 10.34 3.5814L10.23 3.3914C9.78 2.6014 8.76 2.3214 7.97 2.7914L6.24 3.7814C5.33 4.3014 5.02 5.4714 5.54 6.3814C6.45 7.9414 5.71 9.2214 3.9 9.2214C2.86 9.2214 2 10.0714 2 11.1214V12.8814C2 13.9214 2.85 14.7814 3.9 14.7814C5.71 14.7814 6.45 16.0614 5.54 17.6314C5.02 18.5414 5.33 19.7014 6.24 20.2214L7.97 21.2114C8.76 21.6814 9.78 21.4014 10.25 20.6114L10.36 20.4214C11.26 18.8514 12.74 18.8514 13.65 20.4214L13.76 20.6114C14.23 21.4014 15.25 21.6814 16.04 21.2114L17.77 20.2214C18.68 19.7014 18.99 18.5314 18.47 17.6314C17.56 16.0614 18.3 14.7814 20.11 14.7814C21.15 14.7814 22.01 13.9314 22.01 12.8814V11.1214C22 10.0814 21.15 9.2214 20.1 9.2214ZM12 15.2514C10.21 15.2514 8.75 13.7914 8.75 12.0014C8.75 10.2114 10.21 8.7514 12 8.7514C13.79 8.7514 15.25 10.2114 15.25 12.0014C15.25 13.7914 13.79 15.2514 12 15.2514Z" />
-			</svg>
-		</p>
-		<a href="#general" class="w3-bar-item w3-button w3-border-bottom focus">一般</a>
-		<a href="#backup" class="w3-bar-item w3-button w3-border-bottom">備份設定</a>
-		<a href="#cache" class="w3-bar-item w3-button w3-border-bottom">快取設定</a>
-		<a href="#favorite" class="w3-bar-item w3-button w3-border-bottom">我的最愛</a>
-		<a href="#treasure" class="w3-bar-item w3-button w3-border-bottom">寶物設定</a>
+	<div class="settings-layout">
+		<aside class="settings-sidebar" aria-label="設定分類導覽">
+			<div class="settings-sidebar-header">
+				<svg viewBox="0 0 24 24" aria-hidden="true">
+					<path d="M20.1 9.2214C18.29 9.2214 17.55 7.9414 18.45 6.3714C18.97 5.4614 18.66 4.3014 17.75 3.7814L16.02 2.7914C15.23 2.3214 14.21 2.6014 13.74 3.3914L13.63 3.5814C12.73 5.1514 11.25 5.1514 10.34 3.5814L10.23 3.3914C9.78 2.6014 8.76 2.3214 7.97 2.7914L6.24 3.7814C5.33 4.3014 5.02 5.4714 5.54 6.3814C6.45 7.9414 5.71 9.2214 3.9 9.2214C2.86 9.2214 2 10.0714 2 11.1214V12.8814C2 13.9214 2.85 14.7814 3.9 14.7814C5.71 14.7814 6.45 16.0614 5.54 17.6314C5.02 18.5414 5.33 19.7014 6.24 20.2214L7.97 21.2114C8.76 21.6814 9.78 21.4014 10.25 20.6114L10.36 20.4214C11.26 18.8514 12.74 18.8514 13.65 20.4214L13.76 20.6114C14.23 21.4014 15.25 21.6814 16.04 21.2114L17.77 20.2214C18.68 19.7014 18.99 18.5314 18.47 17.6314C17.56 16.0614 18.3 14.7814 20.11 14.7814C21.15 14.7814 22.01 13.9314 22.01 12.8814V11.1214C22 10.0814 21.15 9.2214 20.1 9.2214ZM12 15.2514C10.21 15.2514 8.75 13.7914 8.75 12.0014C8.75 10.2114 10.21 8.7514 12 8.7514C13.79 8.7514 15.25 10.2114 15.25 12.0014C15.25 13.7914 13.79 15.2514 12 15.2514Z" />
+				</svg>
+				<span>偏好設定</span>
+			</div>
+			<nav class="settings-nav">
+				<a href="#general" class="focus">一般</a>
+				<a href="#backup">備份設定</a>
+				<a href="#cache">快取設定</a>
+				<a href="#favorite">我的最愛</a>
+				<a href="#treasure">寶物設定</a>
+			</nav>
+		</aside>
+
+		<form id="settings">
+			<header class="settings-header">
+				<h1>設定</h1>
+				<p class="settings-subtitle">自訂顯示單位、佈景主題、快取、收藏與寶物進度，所有變更皆會自動儲存。</p>
+			</header>
+
+			<section class="settings-group group-general">
+				<h2 id="general" class="settings-section-title">一般</h2>
+
+				<div class="setting-card">
+					<h3>時間單位</h3>
+					<div class="option-group">
+						<label class="option-item"><input type="radio" name="unit" value="S" checked><span>秒</span></label>
+						<label class="option-item"><input type="radio" name="unit" value="F"><span>F（幀數）</span></label>
+					</div>
+					<p class="setting-desc">通常表示上 30F 等於1秒，但實際上 1 秒大約在 28F~30F 之間。用 F 為單位可以作更精確的計算。</p>
+				</div>
+
+				<div class="setting-card">
+					<h3>距離單位</h3>
+					<div class="option-group">
+						<label class="option-item"><input type="radio" name="range" value="n" checked><span>使用舊單位</span></label>
+						<label class="option-item"><input type="radio" name="range" value="u"><span>使用新單位（u）</span></label>
+					</div>
+					<p class="setting-desc">
+						4u = 1r = 2s<br>
+						u = 新引入的距離單位，若跑速為 1 u/F，則 1F 可以移動 1u<br>
+						r = 貓咪射程的舊單位<br>
+						s = 貓咪跑速的舊單位
+					</p>
+				</div>
+
+				<div class="setting-card">
+					<h3>小數點</h3>
+					<div class="option-group">
+						<label class="option-item"><input type="radio" name="prec" value="1"><span>1 位</span></label>
+						<label class="option-item"><input type="radio" name="prec" value="2" checked><span>2 位</span></label>
+						<label class="option-item"><input type="radio" name="prec" value="3"><span>3 位</span></label>
+						<label class="option-item"><input type="radio" name="prec" value="4"><span>4 位</span></label>
+					</div>
+					<p class="setting-desc">設定最大要顯示幾個小數點。</p>
+				</div>
+
+				<div class="setting-card">
+					<h3>佈景主題</h3>
+					<div class="option-group">
+						<label class="option-item"><input type="radio" name="theme" value="light"><span>淺色主題</span></label>
+						<label class="option-item"><input type="radio" name="theme" value="dark"><span>深色主題</span></label>
+						<label class="option-item"><input type="radio" name="theme" value="" checked><span>使用系統預設</span></label>
+					</div>
+				</div>
+
+				<div class="setting-card">
+					<h3>關卡資訊語言</h3>
+					<div class="option-group">
+						<label class="option-item"><input type="radio" name="stagel" value="0" checked><span>繁體中文</span></label>
+						<label class="option-item"><input type="radio" name="stagel" value="1"><span>日文</span></label>
+						<label class="option-item"><input type="radio" name="stagel" value="2"><span>繁體中文 + 日文</span></label>
+					</div>
+					<p class="setting-desc">選擇關卡下拉選單的語言。如果你是日文版玩家，可以考慮用「繁體中文 + 日文」，否則建議用繁體中文（預設選項）。</p>
+				</div>
+
+				<div class="setting-card">
+					<h3>關卡資訊時間單位</h3>
+					<div class="option-group">
+						<label class="option-item"><input type="radio" name="stagef" value="f" checked><span>F（幀數）</span></label>
+						<label class="option-item"><input type="radio" name="stagef" value="s"><span>秒</span></label>
+					</div>
+					<p class="setting-desc">選擇關卡資訊中「初登場」、「再登場」的顯示單位，預設為 F（幀數）。</p>
+				</div>
+
+				<div class="setting-card">
+					<h3>表格</h3>
+					<div class="option-group option-group--stack">
+						<label class="option-item"><input type="radio" name="layout" value="1" checked><span>巴哈精華區表格風格（複雜）</span></label>
+						<label class="option-item"><input type="radio" name="layout" value="2"><span>麻糬的貓咪查詢表風格（精簡、超絕）</span></label>
+					</div>
+					<p class="setting-desc">巴哈風格會顯示 5 種等級的數值，並在全部能的能力效果加成下的數值。</p>
+					<p class="setting-desc">麻糬風格類似超絕，只會顯示一種數值，但可以點選要加成的項目。</p>
+				</div>
+
+				<div class="setting-card">
+					<h3>簡繁交叉搜尋<span class="beta-badge">Beta</span></h3>
+					<div class="option-group">
+						<label class="option-item"><input type="radio" name="hansCrossSearch" value="1"><span>開啟</span></label>
+						<label class="option-item"><input type="radio" name="hansCrossSearch" value="" checked><span>關閉</span></label>
+					</div>
+					<p class="setting-desc">開啟時輸入簡化字也能命中對應的繁體中文（例如搜尋「干」可命中「干」、「幹」、「乾」）。</p>
+				</div>
+			</section>
+
+			<section class="settings-group group-backup">
+				<h2 id="backup" class="settings-section-title">備份設定</h2>
+				<div class="setting-card">
+					<h3>匯出設定</h3>
+					<p class="setting-desc-top">將目前的一般設定、我的最愛與寶物設定匯出成 JSON 檔案。</p>
+					<p class="export-status" id="export-status" hidden></p>
+					<div class="settings-actions">
+						<button id="settings-export" class="settings-btn settings-export" type="button">匯出設定檔</button>
+					</div>
+				</div>
+			</section>
+
+			<section class="settings-group group-cache">
+				<h2 id="cache" class="settings-section-title">快取設定</h2>
+				<div class="setting-card">
+					<h3>網站快取</h3>
+					<p class="cache-status" id="cache-status">正在讀取快取資訊……</p>
+					<p class="cache-status" id="cache-list"></p>
+					<div class="cache-actions">
+						<button id="cache-refresh" class="settings-btn cache-refresh" type="button">重新整理資訊</button>
+						<button id="cache-clear" class="settings-btn cache-clear" type="button">清除網站快取</button>
+					</div>
+				</div>
+			</section>
+
+			<section class="settings-group group-favorite">
+				<h2 id="favorite" class="settings-section-title">我的最愛</h2>
+				<div class="setting-card favorite-card" id="my-stars-card">
+					<div class="table-wrap">
+						<table id="my-stars">
+							<thead>
+								<tr>
+									<th>ID</th>
+									<th>圖示</th>
+									<th>名稱</th>
+									<th>動作</th>
+								</tr>
+							</thead>
+							<tbody></tbody>
+						</table>
+					</div>
+				</div>
+			</section>
+
+			<section class="settings-group group-treasure">
+				<h2 id="treasure" class="settings-section-title">寶物設定</h2>
+				<div class="setting-card" id="s-trea">
+					<div class="treasure-tabs" role="tablist" aria-label="寶物分類">
+						<button class="tablink atab" type="button" value="b-hp">體力</button>
+						<button class="tablink" type="button" value="b-atk">攻擊力</button>
+						<button class="tablink" type="button" value="b-xp">經驗值</button>
+						<button class="tablink" type="button" value="b-cd">研究力</button>
+						<button class="tablink" type="button" value="b-trait">特殊能力</button>
+						<button class="tablink" type="button" value="b-alien">異星戰士</button>
+						<button class="tablink" type="button" value="b-energy">統率力</button>
+						<button class="tablink" type="button" value="b-cannon">貓咪砲</button>
+						<button class="tablink" type="button" value="b-other">其他</button>
+					</div>
+
+					<div id="b-hp" class="treasure">
+						<div class="treasure-block">
+							<p class="priority-note">優先度：高，從 1 倍的體力到 2.5 倍的體力影響非常大</p>
+							<div class="treasure-item">
+								<h3>傳說的貓之盾<span class="ss-sub">甲信越の雪景色</span></h3>
+								<h4>角色的體力超大幅提高中！</h4>
+								<p>效果：體力 = 原始體力 × (1 + 1.5 × (體力寶物(300%) / 3))</p>
+								<div class="treasure-input-row">
+									<input class="w3-input w3-border" type="number" name="t$1" value="300" min="0" max="300" required>
+									<span class="treasure-max">最大：300%（世界篇 一/二/三章）</span>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div id="b-atk" class="treasure" hidden>
+						<div class="treasure-block">
+							<p class="priority-note">優先度：高，從 1 倍的攻擊力到 2.5 倍的攻擊力影響非常大</p>
+							<div class="treasure-item">
+								<h3>傳說的貓咪神劍<span class="ss-sub">関東のカリスマ</span></h3>
+								<h4>角色的攻擊力超大幅增強中！</h4>
+								<p>效果：攻擊力 = 原始攻擊力 × (1 + 1.5 × (攻擊力寶物(300%) / 3))</p>
+								<div class="treasure-input-row">
+									<input class="w3-input w3-border" type="number" name="t$0" value="300" min="0" max="300" required>
+									<span class="treasure-max">最大：300%（世界篇 一/二/三章）</span>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div id="b-xp" class="treasure" hidden>
+						<div class="treasure-block">
+							<p class="priority-note">優先度：高，在初期時經驗值大部分是從世界篇和傳奇關卡取得，可以得到更多經驗值</p>
+							<div class="treasure-item">
+								<h3>學習力<span class="ss-sub">勉強力</span></h3>
+								<h4>可以提高過關時所獲得的經驗值</h4>
+								<div class="treasure-input-row">
+									<input class="w3-input w3-border" type="number" name="t$19" value="30" min="1" max="30" required>
+									<span class="treasure-max">最大：Lv20 + 10</span>
+								</div>
+							</div>
+							<div class="treasure-item">
+								<h3>賢者之石<span class="ss-sub">関西のノリ</span></h3>
+								<h4>過關時的經驗值增加中！</h4>
+								<div class="treasure-input-row">
+									<input class="w3-input w3-border" type="number" name="t$9" value="300" min="0" max="300" required>
+									<span class="treasure-max">最大：300%（世界篇 一/二/三章）</span>
+								</div>
+							</div>
+							<div class="treasure-item">
+								<h3>微中子<span class="ss-sub">ニュートリノ</span></h3>
+								<h4>過關時的經驗值增加中！</h4>
+								<div class="treasure-input-row">
+									<input class="w3-input w3-border" type="number" name="t$10" value="300" min="0" max="300" required>
+									<span class="treasure-max">最大：300%（宇宙篇 一/二/三章）</span>
+								</div>
+							</div>
+							<div class="treasure-formula">
+								<p>經驗值計算: 0.95 + 學習力科技(30) × 0.05 + 世界篇寶物(300%) × 0.5 + 宇宙篇寶物(300%) × 0.25</p>
+								<p>最大：4.7 倍原始經驗值</p>
+							</div>
+						</div>
+					</div>
+
+					<div id="b-cd" class="treasure" hidden>
+						<div class="treasure-block">
+							<p class="priority-note">優先度：高，可以使角色更密集，單位時間內能產出的火力也越強(假設金錢負擔得起的狀態)，而研究力中、大聯組可以讓一些稀有角色(如拉麵、鬥士)成為密集的肉盾</p>
+							<div class="treasure-item">
+								<h3>研究力</h3>
+								<h4>可以加快角色的生產速度</h4>
+								<div class="treasure-input-row">
+									<input class="w3-input w3-border" type="number" name="t$17" value="30" min="1" max="30" required>
+									<span class="treasure-max">最大：Lv20 + 10</span>
+								</div>
+							</div>
+							<div class="treasure-item">
+								<h3>時間縮短鐘<span class="ss-sub">中国の伝統</span></h3>
+								<h4>戰鬥中角色的生產速度加快中！</h4>
+								<div class="treasure-input-row">
+									<input class="w3-input w3-border" type="number" name="t$2" value="300" min="0" max="300" required>
+									<span class="treasure-max">最大：300%（世界篇 一/二/三章）</span>
+								</div>
+							</div>
+							<div class="treasure-formula">
+								<p>效果：角色再生產縮短 6 × (研究力科技(30) - 1) + 30 × 研究力寶物(300%)，單位為F</p>
+								<p>若有聯組，則再生產時間縮短所有研究力聯組相加後的百分比</p>
+								<p>滿寶物和科技時角色再生產 -264F</p>
+								<p>如三個研究力小是 floor(264 × (10% + 10% + 10%)) = 縮短 79F</p>
+								<p>最短再生產時間為 60F(2秒)</p>
+							</div>
+						</div>
+					</div>
+
+					<div id="b-alien" class="treasure" hidden>
+						<div class="treasure-block">
+							<p class="priority-note">優先度：高，此寶物可以大幅降低未來篇的難度，在傳說關卡也會遇到異星戰士</p>
+							<div class="treasure-item">
+								<h3>藍/紅 水晶<span class="ss-sub">ブルー/レッド クリスタル</span></h3>
+								<h4>對異星戰士屬性的敵人發動大幅力量中！</h4>
+								<p>效果：異星戰士體力和攻擊力倍率 = 700% - 未來篇水晶(600%)</p>
+								<p>滿寶物時倍率為 100% ，即體力和攻擊力一樣</p>
+								<div class="treasure-input-row">
+									<input class="w3-input w3-border" type="number" name="t$21" value="600" min="0" max="600" required>
+									<span class="treasure-max">最大：600%（未來篇 一/二/三章）</span>
+								</div>
+							</div>
+						</div>
+						<div class="treasure-block">
+							<p class="priority-note">優先度：高，此寶物可以大幅降低宇宙篇的難度</p>
+							<div class="treasure-item">
+								<h3>綠/黃/橙/青/紫 水晶<span class="ss-sub">グリーン/イエロー/オレンジ/ライトブルー/パープル クリスタル</span></h3>
+								<h4>對異星戰士(有星星)發動大幅力量中！</h4>
+								<p>效果：異星戰士(有星星)體力和攻擊力倍率 = 1600% - 宇宙篇水晶(1500%)</p>
+								<p>滿寶物時倍率為 100% ，即體力和攻擊力一樣</p>
+								<div class="treasure-input-row">
+									<input class="w3-input w3-border" type="number" name="t$22" value="1500" min="0" max="1500" required>
+									<span class="treasure-max">最大：1500%（宇宙篇 一/二/三章）</span>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div id="b-trait" class="treasure" hidden>
+						<div class="treasure-block">
+							<p class="priority-note">優先度：普通，應優先統率力和異星敵人寶物</p>
+							<p>特殊能力寶物是加強我方貓咪對特定屬性敵人的效果</p>
+							<p>以下的寶物對特定屬性的效果都是一樣的計算公式，寶物的成長為線性</p>
+							<ul>
+								<li>超大傷害從 3 倍到 4 倍傷害</li>
+								<li>極度傷害從 5 倍到 6 倍傷害</li>
+								<li>善於攻擊從 1.5 倍到 1.8 倍傷害</li>
+								<li>善於攻擊的減傷從1/2到 2/5 (0.4)倍</li>
+								<li>很耐打的減傷從 1/4 到 1/5</li>
+								<li>超耐打的減傷從 1/6 倍到 1/7</li>
+								<li>打飛敵人的擊退距離從100%到130%原距離</li>
+								<li>攻擊力下降、使動作停止、使動作變慢的時間從 100% 到 120% 原時間</li>
+							</ul>
+							<div class="treasure-input-row">
+								<input class="w3-input w3-border" type="number" name="t$23" value="300" min="0" max="300" required>
+								<span class="treasure-max">設定所有特殊能力寶物（最大：300%）</span>
+							</div>
+						</div>
+						<div class="fruit-grid">
+							<div class="fruit-card">
+								<h3>暗黑果實<span class="ss-sub">暗黒の果実</span></h3>
+								<h4>對黑色敵人發動特殊能力效果中！</h4>
+								<p>最大：300%（未來篇 一/二/三章）</p>
+							</div>
+							<div class="fruit-card">
+								<h3>紅血果實<span class="ss-sub">紅血の果実</span></h3>
+								<h4>對紅色敵人發動特殊能力效果中！</h4>
+								<p>最大：300%（未來篇 一/二/三章）</p>
+							</div>
+							<div class="fruit-card">
+								<h3>飛翔果實<span class="ss-sub">飛翔の果実</span></h3>
+								<h4>對飄浮敵人發動特殊能力效果中！</h4>
+								<p>最大：300%（未來篇 一/二/三章）</p>
+							</div>
+							<div class="fruit-card">
+								<h3>天界果實<span class="ss-sub">天界の果実</span></h3>
+								<h4>對天使敵人發動特殊能力效果中！</h4>
+								<p>最大：300%（未來篇 一/二/三章）</p>
+							</div>
+							<div class="fruit-card">
+								<h3>鋼鐵果實<span class="ss-sub">鋼鉄の果実</span></h3>
+								<h4>對鋼鐵敵人發動特殊能力效果中！</h4>
+								<p>最大：300%（宇宙篇 一/二/三章）</p>
+							</div>
+							<div class="fruit-card">
+								<h3>冥界果實<span class="ss-sub">冥界の果実</span></h3>
+								<h4>對不死生物發動特殊能力效果中！</h4>
+								<p>最大：300%（宇宙篇 一/二/三章）</p>
+							</div>
+							<div class="fruit-card">
+								<h3>異星果實<span class="ss-sub">異星の果実</span></h3>
+								<h4>對異星戰士發動特殊能力效果中！</h4>
+								<p>最大：300%（宇宙篇 一/二/三章）</p>
+							</div>
+						</div>
+					</div>
+
+					<div id="b-cannon" class="treasure" hidden>
+						<div class="treasure-block">
+							<p class="priority-note">優先度：低，在初期貓咪砲不是很重要</p>
+							<div class="treasure-item">
+								<h3>貓咪砲攻擊力<span class="ss-sub">にゃんこ砲攻撃力</span></h3>
+								<h4>加強攻擊力，但充電時間會稍微延長</h4>
+								<p>每提昇一級，貓咪砲攻擊力 +50，但充電時間 +50 F</p>
+								<div class="treasure-input-row">
+									<input class="w3-input w3-border" type="number" name="t$11" value="30" min="1" max="30" required>
+									<span class="treasure-max">最大：Lv20 + 10</span>
+								</div>
+							</div>
+							<div class="treasure-item">
+								<h3>新能源核心<span class="ss-sub">東北の魂</span></h3>
+								<h4>貓咪砲的攻擊力加強中！</h4>
+								<p>效果：貓咪砲攻擊力增加 1500 × (貓咪砲攻擊力寶物(300%) / 3)</p>
+								<div class="treasure-input-row">
+									<input class="w3-input w3-border" type="number" name="t$7" value="300" min="0" max="300" required>
+									<span class="treasure-max">最大：300%（世界篇 一/二/三章）</span>
+								</div>
+							</div>
+						</div>
+						<div class="treasure-block">
+							<p class="priority-note">優先度：低，在初期貓咪砲不是很重要</p>
+							<div class="treasure-item">
+								<h3>貓咪砲充電<span class="ss-sub">にゃんこ砲チャージ</span></h3>
+								<h4>加快充電至貓咪砲能發射的時間</h4>
+								<p>每提昇一級，貓咪砲充電減少 50F</p>
+								<div class="treasure-input-row">
+									<input class="w3-input w3-border" type="number" name="t$13" value="30" min="1" max="30" required>
+									<span class="treasure-max">最大：Lv30</span>
+								</div>
+							</div>
+							<div class="treasure-item">
+								<h3>超強渦輪機<span class="ss-sub">北海道のデカさ</span></h3>
+								<h4>貓咪砲的充電速度加快中！</h4>
+								<div class="treasure-input-row">
+									<input class="w3-input w3-border" type="number" name="t$6" value="30" min="0" max="300" required>
+									<span class="treasure-max">最大：300%（世界篇 一/二/三章）</span>
+								</div>
+							</div>
+							<div class="treasure-item">
+								<h3>未知的力量<span class="ss-sub">未知なる力</span></h3>
+								<h4>貓咪砲的充電速度加快中！</h4>
+								<div class="treasure-input-row">
+									<input class="w3-input w3-border" type="number" name="t$29" value="30" min="0" max="300" required>
+									<span class="treasure-max">最大：300%（未來篇 一/二/三章）</span>
+								</div>
+							</div>
+							<div class="treasure-formula">
+								<p>貓咪砲充電速度計算:</p>
+								<p>充電時間 = 1500 + 50 × (貓咪砲攻擊力科技 - 貓咪砲充電科技) - 寶物效果 + 450 × 關卡加權 - floor(聯組效果)，單位為F</p>
+								<p>寶物效果計算:</p>
+								<p>1. 世界篇 + 未來篇寶物 小於等於 300%<br>則 寶物效果 = 450 × ((世界篇 + 未來篇寶物) / 3)</p>
+								<p>2. 世界篇 + 未來篇寶物 大於300%<br>則 寶物效果 = 900 × ((世界篇 + 未來篇寶物) / 3) - 450</p>
+								<p>關卡加權: 詳見 <a href="https://forum.gamer.com.tw/G2.php?bsn=23772&sn=397">XLSkyの貓戰教室</a></p>
+								<p>最快充電時間為 950F，大約 31.6 秒</p>
+							</div>
+						</div>
+						<div class="treasure-block">
+							<div class="treasure-item">
+								<h3>貓咪砲射程<span class="ss-sub">にゃんこ砲射程</span></h3>
+								<h4>加長射程距離</h4>
+								<p>每提昇一級，貓咪砲波動多一級(Lv1時是 Lv3 波動，Lv10時 Lv12 波動)</p>
+								<div class="treasure-input-row">
+									<input class="w3-input w3-border" type="number" name="t$12" value="10" min="1" max="10" required>
+									<span class="treasure-max">最大：Lv10</span>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div id="b-energy" class="treasure" hidden>
+						<div class="treasure-block">
+							<p class="priority-note">優先度：高，首領旗子恢復統率力時的效益增加</p>
+							<div class="treasure-item">
+								<h3>統率力</h3>
+								<h4>可以提高闖關時所需的統率力</h4>
+								<p>每提昇一級，統率力的最大值增加 10，最大 +300 統率力最大值(包含第一級)</p>
+								<div class="treasure-input-row">
+									<input class="w3-input w3-border" type="number" name="t$25" value="10" min="1" max="30" required>
+									<span class="treasure-max">最大：Lv20 + 10</span>
+								</div>
+							</div>
+							<div class="treasure-item">
+								<h3>經營聖經<span class="ss-sub">南国の風</span></h3>
+								<h4>統率力的最大值提高中！</h4>
+								<p>效果：300% 時可增加 60 × 3 = 180 統率力的最大值</p>
+								<div class="treasure-input-row">
+									<input class="w3-input w3-border" type="number" name="t$26" value="300" min="0" max="300" required>
+									<span class="treasure-max">最大：300%（世界篇 一/二/三章）</span>
+								</div>
+							</div>
+							<div class="treasure-item">
+								<h3>未來科技<span class="ss-sub">未来テクノロジー</span></h3>
+								<h4>統率力最大值發動中！</h4>
+								<p>效果：300% 時可增加 30 × 3 = 90 統率力的最大值</p>
+								<div class="treasure-input-row">
+									<input class="w3-input w3-border" type="number" name="t$27" value="300" min="0" max="300" required>
+									<span class="treasure-max">最大：300%（未來篇 一/二/三章）</span>
+								</div>
+							</div>
+							<div class="treasure-item">
+								<h3>黑暗物質<span class="ss-sub">ダークマター</span></h3>
+								<h4>統率力最大值提升中！</h4>
+								<p>效果：300% 時可增加 30 × 3 = 90 統率力的最大值</p>
+								<div class="treasure-input-row">
+									<input class="w3-input w3-border" type="number" name="t$28" value="300" min="0" max="300" required>
+									<span class="treasure-max">最大：300%（宇宙篇 一/二/三章）</span>
+								</div>
+							</div>
+							<div class="treasure-formula">
+								<p>統率力的最大值 = 100 +</p>
+								<p style="padding-left: 1.5em;">
+									10 × (統率力科技(30) - 1) +<br>
+									60 × 統率力世界篇寶物(300%) +<br>
+									30 × 未來篇統率力寶物(300%) +<br>
+									30 × 宇宙篇統率力寶物(300%) +<br>
+									世界篇不死生物來襲(50 × 3) +<br>
+									未來篇不死生物來襲(50 × 3) +<br>
+									宇宙篇不死生物來襲(50 × 3)
+								</p>
+								<p>最大1200統率力</p>
+							</div>
+						</div>
+					</div>
+
+					<div id="b-other" class="treasure" hidden>
+						<div class="treasure-block">
+							<p class="priority-note">優先度：高，除了工作狂貓以外，敵人掉落的金錢是很重要的收入來源</p>
+							<div class="treasure-item">
+								<h3>會計能力<span class="ss-sub">会計力</span></h3>
+								<h4>可以提高每次打倒敵人時所獲得的金錢</h4>
+								<div class="treasure-input-row">
+									<input class="w3-input w3-border" type="number" name="t$18" value="30" min="1" max="30" required>
+									<span class="treasure-max">最大：Lv20 + 10</span>
+								</div>
+							</div>
+							<div class="treasure-item">
+								<h3>無敵收銀機<span class="ss-sub">東海のがめつさ</span></h3>
+								<h4>每次打倒敵人時能得到的金錢正在增加中！</h4>
+								<div class="treasure-input-row">
+									<input class="w3-input w3-border" type="number" name="t$3" value="300" min="0" max="300" required>
+									<span class="treasure-max">最大：300%（世界篇 一/二/三章）</span>
+								</div>
+							</div>
+							<div class="treasure-formula">
+								<p>效果：打倒敵人時獲得金錢 = 原掉落金錢 × (0.95 + 0.05 × 科技 + 0.5 × 寶物(300%))</p>
+								<p>滿寶物和科技時掉落金錢為原本的 3.95 倍</p>
+							</div>
+						</div>
+
+						<div class="treasure-block">
+							<p class="priority-note">優先度：高，世界篇二、三章貓咪的召喚金額分別提高 1.5 和 2倍，有錢才能召喚貓咪</p>
+							<div class="treasure-item">
+								<h3>工作狂貓的工作效率<span class="ss-sub">働きネコ仕事効率</span></h3>
+								<h4>提高工作狂貓的工作效率，金錢增加的速度變快</h4>
+								<div class="treasure-input-row">
+									<input class="w3-input w3-border" type="number" name="t$14" value="30" min="1" max="30" required>
+									<span class="treasure-max">最大：Lv20 + 10</span>
+								</div>
+							</div>
+							<div class="treasure-item">
+								<h3>提神飲料<span class="ss-sub">九州の男らしさ</span></h3>
+								<h4>戰鬥中工作狂貓的金錢生產量大幅提高中！</h4>
+								<div class="treasure-input-row">
+									<input class="w3-input w3-border" type="number" name="t$4" value="300" min="0" max="300" required>
+									<span class="treasure-max">最大：300%（世界篇 一/二/三章）</span>
+								</div>
+							</div>
+							<div class="treasure-formula">
+								<p>工作狂貓工作效率計算</p>
+								<p>每F的金錢產量 = (0.15 + 0.1 × 科技) × (0.9 + 0.1 × 戰鬥中工作狂貓等級) + 寶物(300%)</p>
+							</div>
+						</div>
+
+						<div class="treasure-block">
+							<p class="priority-note">優先度：普通，但打 BOSS 時(如世界篇第三章噴噴老師)時刷滿可以在 BOSS 登場時叫出更多的貓來對付 BOSS</p>
+							<div class="treasure-item">
+								<h3>工作狂貓錢包<span class="ss-sub">働きネコお財布</span></h3>
+								<h4>加大工作狂貓錢包的大小，增加戰鬥中可持有的金錢</h4>
+								<div class="treasure-input-row">
+									<input class="w3-input w3-border" type="number" name="t$15" value="30" min="1" max="30" required>
+									<span class="treasure-max">最大：Lv20 + 10</span>
+								</div>
+							</div>
+							<div class="treasure-item">
+								<h3>巨大金庫<span class="ss-sub">四国のうまいもん</span></h3>
+								<h4>戰鬥中工作狂貓的錢包容量大幅提高中！</h4>
+								<p>效果：錢包容量增加 3000 × (錢包容量寶物(300%) / 3)</p>
+								<div class="treasure-input-row">
+									<input class="w3-input w3-border" type="number" name="t$5" value="300" min="0" max="300" required>
+									<span class="treasure-max">最大：300%（世界篇 一/二/三章）</span>
+								</div>
+							</div>
+							<div class="treasure-formula">
+								<p>工作狂貓錢包容量計算</p>
+								<p>容量 = 50 × 工作狂貓錢包科技(30) × (戰鬥中工作狂貓等級 + 1) + 3000 × (錢包容量寶物(300%)/3)</p>
+								<p>若有聯組，是計算出來的容量再乘聯組效果</p>
+								<p>當滿寶物和科技、工作狂貓 Lv8 時，錢包容量為 16500元</p>
+							</div>
+						</div>
+
+						<div class="treasure-block">
+							<p class="priority-note">優先度：低，城堡體力對世界篇的影響不大，基本上大部分關卡可以不被敵方碰到我方塔就過關</p>
+							<div class="treasure-item">
+								<h3>城堡體力<span class="ss-sub">お城体力</span></h3>
+								<h4>加強我方城堡的體力</h4>
+								<p>
+									1. 等級介於 Lv1 ~ Lv5 之間，每提昇一級（包含 Lv1），城堡體力增加 1000<br>
+									2. 等級介於 Lv6 ~ Lv7 之間，每提昇一級，城堡體力增加 2000<br>
+									3. 等級介於 Lv8 ~ Lv30 之間，每提昇一級，城堡體力增加 3000
+								</p>
+								<div class="treasure-input-row">
+									<input class="w3-input w3-border" type="number" name="t$16" value="30" min="1" max="30" required>
+									<span class="treasure-max">最大：Lv20 + 10</span>
+								</div>
+							</div>
+							<div class="treasure-item">
+								<h3>銅牆鐵壁<span class="ss-sub">北陸の豪邸</span></h3>
+								<h4>城堡的體力大幅提高中！</h4>
+								<p>效果：城堡體力 + 21000 × (寶物(300%) / 3)</p>
+								<p>最大：300%（世界篇 一/二/三章）</p>
+							</div>
+							<div class="treasure-item">
+								<h3>古代石版<span class="ss-sub">古代の石板</span></h3>
+								<h4>城堡的體力大幅提高中！</h4>
+								<p>效果：城堡體力 + 21000 × (寶物(300%) / 3)</p>
+								<div class="treasure-input-row">
+									<input class="w3-input w3-border" type="number" name="t$8" value="300" min="0" max="300" required>
+									<span class="treasure-max">最大：300%（未來篇 一/二/三章）</span>
+								</div>
+							</div>
+							<div class="treasure-formula">
+								<p>城堡體力計算方式較複雜</p>
+								<p>當科技Lv30時，城堡體力為 5 × 1000 + 2 × 2000 + 3000 × 23 = 78000</p>
+								<p>再來計算寶物的效果<br>滿寶物時，城堡體力為 78000(科技) + 21000(世界篇) + 21000(未來篇) = 120000</p>
+								<p>再來計算城堡開發隊的影響<br>
+									城堡開發隊的城堡體力於 Lv1~Lv10 時，每提昇一級，城堡體力增加 3600<br>
+									城堡開發隊的城堡體力於 Lv11~Lv20 時，每提昇一級，城堡體力增加 4000<br>
+									所以當開發程度 Lv10 + 20 時，城堡體力為 120000 + 10 × 3600 + 20 × 4000 = 236000
+								</p>
+							</div>
+						</div>
+
+						<div class="treasure-block">
+							<p class="priority-note">優先度：高，除非你想挑戰自我，沒寶物過關。注意宇宙篇有三個神，他們的寶物不互相影響</p>
+							<div class="treasure-item">
+								<h3>神秘面具<span class="ss-sub">謎のお面</span></h3>
+								<h4>在宇宙篇第1章最後一關發揮效果的神秘面具</h4>
+								<p>宇宙篇第1章最後一關的 BOSS - <a href="/enemy.html?id=367">神</a>的倍率 = 1100% - 10 × 寶物(100%)</p>
+								<div class="treasure-input-row">
+									<input class="w3-input w3-border" type="number" name="t$20" value="100" min="0" max="100" required>
+									<span class="treasure-max">最大：100%（宇宙篇第一章）</span>
+								</div>
+							</div>
+							<div class="treasure-item">
+								<h3>神秘面具<span class="ss-sub">謎のお面</span></h3>
+								<h4>在宇宙篇第2章最後一關發揮效果的神秘面具</h4>
+								<p>宇宙篇第2章最後一關的 BOSS - <a href="/enemy.html?id=419">神（認真）</a>的倍率 = 1100% - 10 × 寶物(100%)</p>
+								<div class="treasure-input-row">
+									<input class="w3-input w3-border" type="number" name="t$24" value="100" min="0" max="100" required>
+									<span class="treasure-max">最大：100%（宇宙篇第二章）</span>
+								</div>
+							</div>
+							<div class="treasure-item">
+								<h3>神秘面具<span class="ss-sub">謎のお面</span></h3>
+								<h4>在宇宙篇第3章最後一關發揮效果的神秘面具</h4>
+								<p>宇宙篇第3章最後一關的 BOSS - <a href="/enemy.html?id=446">終極千兆宏偉神</a>的倍率 = 1100% - 10 × 寶物(100%)</p>
+								<div class="treasure-input-row">
+									<input class="w3-input w3-border" type="number" name="t$30" value="100" min="0" max="100" required>
+									<span class="treasure-max">最大：100%（宇宙篇第三章）</span>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+		</form>
 	</div>
-
-	<form id="settings">
-		<h1 style="margin: 10px;text-align: center;">設定</h1>
-
-		<h2 id="general" style="text-align: center;">一般</h2>
-
-		<div class="w3-row w3-section">
-			<h3>時間單位</h3>
-			<div class="form w3-card">
-				<p>
-					<label><input type="radio" name="unit" value="S" checked>秒</label>
-				</p>
-				<p>
-					<label><input type="radio" name="unit" value="F">F（幀數）</label>
-				</p>
-				<p>通常表示上 30F 等於1秒，但實際上 1 秒大約在 28F~30F 之間。用 F 為單位可以作更精確的計算。</p>
-			</div>
-		</div>
-
-		<div class="w3-row w3-section odds">
-			<h3>距離單位</h3>
-			<div class="form w3-card">
-				<p>
-					<label><input type="radio" name="range" value="n" checked>使用舊單位</label>
-				</p>
-				<p>
-					<label><input type="radio" name="range" value="u">使用新單位（u）</label>
-				</p>
-				<p>
-					4u = 1r = 2s<br>
-					u = 新引入的距離單位，若跑速為 1 u/F，則 1F 可以移動 1u<br>
-					r = 貓咪射程的舊單位<br>
-					s = 貓咪跑速的舊單位
-				</p>
-			</div>
-		</div>
-
-		<div class="w3-row w3-section">
-			<h3>小數點</h3>
-			<div class="form w3-card">
-				<p>
-					<label><input type="radio" name="prec" value="1">1 位</label>
-				</p>
-				<p>
-					<label><input type="radio" name="prec" value="2" checked>2 位</label>
-				</p>
-				<p>
-					<label><input type="radio" name="prec" value="3">3 位</label>
-				</p>
-				<p>
-					<label><input type="radio" name="prec" value="4">4 位</label>
-				</p>
-				<p>設定最大要顯示幾個小數點。</p>
-			</div>
-		</div>
-
-		<div class="w3-row w3-section odds">
-			<h3>佈景主題</h3>
-			<div class="form w3-card">
-				<p>
-					<label><input type="radio" name="theme" value="light">淺色主題</label>
-				</p>
-				<p>
-					<label><input type="radio" name="theme" value="dark">深色主題</label>
-				</p>
-				<p>
-					<label><input type="radio" name="theme" value="" checked>使用系統預設</label>
-				</p>
-			</div>
-		</div>
-
-		<div class="w3-row w3-section">
-			<h3>關卡資訊語言</h3>
-			<div class="form w3-card">
-				<p>
-					<label><input type="radio" name="stagel" value="0" checked>繁體中文</label>
-				</p>
-				<p>
-					<label><input type="radio" name="stagel" value="1">日文</label>
-				</p>
-				<p>
-					<label><input type="radio" name="stagel" value="2">繁體中文 + 日文</label>
-				</p>
-				<p>選擇關卡下拉選單的語言。如果你是日文版玩家，可以考慮用「繁體中文 + 日文」，否則建議用繁體中文（預設選項）。</p>
-			</div>
-		</div>
-
-		<div class="w3-row w3-section odds">
-			<h3>關卡資訊時間單位</h3>
-			<div class="form w3-card">
-				<p>
-					<label><input type="radio" name="stagef" value="f" checked>F（幀數）</label>
-				</p>
-				<p>
-					<label><input type="radio" name="stagef" value="s">秒</label>
-				</p>
-				<p>選擇關卡資訊中「初登場」、「再登場」的顯示單位，預設為 F（幀數）。</p>
-			</div>
-		</div>
-
-		<div class="w3-row w3-section">
-			<h3>表格</h3>
-			<div class="form w3-card">
-				<p>
-					<label><input type="radio" name="layout" value="1" checked>巴哈精華區表格風格（複雜）</label>
-				</p>
-				<p>
-					<label><input type="radio" name="layout" value="2">麻糬的貓咪查詢表風格（精簡、超絕）</label>
-				</p>
-				<p>巴哈風格會顯示 5 種等級的數值，並在全部能的能力效果加成下的數值<br>
-				<p>麻糬風格類似超絕，只會顯示一種數值，但可以點選要加成的項目。</p>
-			</div>
-		</div>
-
-		<div class="w3-row w3-section odds">
-			<h3>簡繁交叉搜尋<span class="beta-badge">Beta</span></h3>
-			<div class="form w3-card">
-				<p>
-					<label><input type="radio" name="hansCrossSearch" value="1">開啟</label>
-				</p>
-				<p>
-					<label><input type="radio" name="hansCrossSearch" value="" checked>關閉</label>
-				</p>
-				<p>開啟時輸入簡化字也能命中對應的繁體中文（例如搜尋「干」可命中「干」、「幹」、「乾」）。</p>
-			</div>
-		</div>
-
-		<h2 id="backup" style="text-align: center;">備份設定</h2>
-		<div class="w3-row w3-section">
-			<h3>匯出設定</h3>
-			<div class="form w3-card">
-				<p>將目前的一般設定、我的最愛與寶物設定匯出成 JSON 檔案。</p>
-				<p class="export-status" id="export-status" hidden></p>
-				<div class="settings-actions">
-					<button id="settings-export" class="w3-button w3-round settings-export" type="button">匯出設定檔</button>
-				</div>
-			</div>
-		</div>
-
-		<h2 id="cache" style="text-align: center;">快取設定</h2>
-		<div class="w3-row w3-section odds">
-			<h3>網站快取</h3>
-			<div class="form w3-card">
-				<p class="cache-status" id="cache-status">正在讀取快取資訊……</p>
-				<p class="cache-status" id="cache-list"></p>
-				<div class="cache-actions">
-					<button id="cache-refresh" class="w3-button w3-round cache-refresh" type="button">重新整理資訊</button>
-					<button id="cache-clear" class="w3-button w3-round cache-clear" type="button">清除網站快取</button>
-				</div>
-			</div>
-		</div>
-
-		<h2 id="favorite" style="text-align: center;">我的最愛</h2>
-		<div class="w3-row w3-section odds">
-			<table id="my-stars" class="w3-table w3-striped w3-centered">
-				<tr>
-					<td>ID</td>
-					<td>圖示</td>
-					<td>名稱</td>
-					<td>動作</td>
-				</tr>
-			</table>
-		</div>
-
-		<h2 id="treasure" style="text-align: center;">寶物設定</h2>
-		<div class="w3-row w3-section" id="s-trea" style="padding: 0;">
-			<div class="w3-bar w3-border-bottom">
-				<button class="tablink w3-bar-item w3-button atab" type="button" value="b-hp">體力</button>
-				<button class="tablink w3-bar-item w3-button" type="button" value="b-atk">攻擊力</button>
-				<button class="tablink w3-bar-item w3-button" type="button" value="b-xp">經驗值</button>
-				<button class="tablink w3-bar-item w3-button" type="button" value="b-cd">研究力</button>
-				<button class="tablink w3-bar-item w3-button" type="button" value="b-trait">特殊能力</button>
-				<button class="tablink w3-bar-item w3-button" type="button" value="b-alien">異星戰士</button>
-				<button class="tablink w3-bar-item w3-button" type="button" value="b-energy">統率力</button>
-				<button class="tablink w3-bar-item w3-button" type="button" value="b-cannon">貓咪砲</button>
-				<button class="tablink w3-bar-item w3-button" type="button" value="b-other">其他</button>
-			</div>
-
-			<div id="b-hp" class="treasure">
-				<div class="w3-section">
-					<p>優先度：高，從 1 倍的體力到 2.5 倍的體力影響非常大</p>
-					<h3>傳說的貓之盾・甲信越の雪景色・Legendary Cat Shield</h3>
-					<h4>角色的體力超大幅提高中！</h4>
-					<p>效果：體力 = 原始體力 × (1 + 1.5 × (體力寶物(300%) / 3))</p>
-					<p>最大：300%(世界篇 一/二/三章)</p>
-					<input class="w3-input w3-border" type="number" name="t$1" value="300" min="0" max="300" required>
-				</div>
-			</div>
-
-			<div id="b-atk" class="treasure" hidden>
-				<div class="w3-section">
-					<p>優先度：高，從 1 倍的攻擊力到 2.5 倍的攻擊力影響非常大</p>
-					<h3>傳說的貓咪神劍・関東のカリスマ・Legendary Cat Sword</h3>
-					<h4>角色的攻擊力超大幅增強中！</h4>
-					<p>效果：攻擊力 = 原始攻擊力 × (1 + 1.5 × (攻擊力寶物(300%) / 3))</p>
-					<p>最大：300%(世界篇 一/二/三章)</p>
-					<input class="w3-input w3-border" type="number" name="t$0" value="300" min="0" max="300" required>
-				</div>
-			</div>
-
-			<div id="b-xp" class="treasure" hidden>
-				<div class="w3-section">
-					<p>優先度：高，在初期時經驗值大部分是從世界篇和傳奇關卡取得，可以得到更多經驗值</p>
-					<h3>學習力・勉強力・Study</h3>
-					<h4>可以提高過關時所獲得的經驗值</h4>
-					<p>最大：Lv20 + 10</p>
-					<input class="w3-input w3-border" type="number" name="t$19" value="30" min="1" max="30" required>
-
-					<h3>賢者之石・関西のノリ・Philosopher's Stone</h3>
-					<h4>過關時的經驗值增加中！</h4>
-					<p>最大：300%(世界篇 一/二/三章)</p>
-					<input class="w3-input w3-border" type="number" name="t$9" value="300" min="0" max="300" required>
-
-					<h3>微中子・ニュートリノ・Neutrino</h3>
-					<h4>過關時的經驗值增加中！</h4>
-					<p>最大：300%(宇宙篇 一/二/三章)</p>
-					<input class="w3-input w3-border" type="number" name="t$10" value="300" min="0" max="300" required>
-
-					<p>經驗值計算: 0.95 + 學習力科技(30) × 0.05 + 世界篇寶物(300%) × 0.5 + 宇宙篇寶物(300%) × 0.25</p>
-					<p>最大：4.7 倍原始經驗值</p>
-				</div>
-			</div>
-
-			<div id="b-cd" class="treasure" hidden>
-				<div class="w3-section">
-					<p>優先度：高，可以使角色更密集，單位時間內能產出的火力也越強(假設金錢負擔得起的狀態)，而研究力中、大聯組可以讓一些稀有角色(如拉麵、鬥士)成為密集的肉盾</p>
-					<h3>研究力・研究力・Research</h3>
-					<h4>可以加快角色的生產速度</h4>
-					<p>最大：Lv20 + 10</p>
-					<input class="w3-input w3-border" type="number" name="t$17" value="30" min="1" max="30" required>
-
-					<h3>時間縮短鐘・中国の伝統・Relativity Clock</h3>
-					<h4>戰鬥中角色的生產速度加快中！</h4>
-					<p>效果：角色再生產縮短 6 × (研究力科技(30) - 1) + 30 × 研究力寶物(300%)，單位為F</p>
-					<p>若有聯組，則再生產時間縮短所有研究力聯組相加後的百分比</p>
-					<p>滿寶物和科技時角色再生產 -264F</p>
-					<p>如三個研究力小是 floor(264 × (10% + 10% + 10%)) = 縮短 79F</p>
-					<p>最短再生產時間為 60F(2秒)</p>
-					<p>最大：300%(世界篇 一/二/三章)</p>
-					<input class="w3-input w3-border" type="number" name="t$2" value="300" min="0" max="300" required>
-				</div>
-			</div>
-
-			<div id="b-alien" class="treasure" hidden>
-				<div class="w3-section">
-					<p>優先度：高，此寶物可以大幅降低未來篇的難度，在傳說關卡也會遇到異星戰士</p>
-					<h3>藍/紅 水晶</h3>
-					<h3>ブルー/レッド クリスタル</h3>
-					<h3>Aqua/Plasma Crystal</h3>
-					<h4>對異星戰士屬性的敵人發動大幅力量中！</h4>
-					<p>效果：異星戰士體力和攻擊力倍率 = 700% - 未來篇水晶(600%)</p>
-					<p>滿寶物時倍率為 100% ，即體力和攻擊力一樣</p>
-					<p>最大：600%(未來篇 一/二/三章)</p>
-					<input class="w3-input w3-border" type="number" name="t$21" value="600" min="0" max="600" required>
-				</div>
-				<div class="w3-section">
-					<p>優先度：高，此寶物可以大幅降低宇宙篇的難度</p>
-					<h3>綠/黃/橙/青/紫 水晶</h3>
-					<h3>グリーン/イエロー/オレンジ/ライトブルー/パープル クリスタル</h3>
-					<h3>Stellar Garnet/Phoebe Beryl/Lunar Citrine/Ganymede Topaz/Callisto Amethyst</h3>
-					<h4>對異星戰士(有星星)發動大幅力量中！</h4>
-					<p>效果：異星戰士(有星星)體力和攻擊力倍率 = 1600% - 宇宙篇水晶(1500%)</p>
-					<p>滿寶物時倍率為 100% ，即體力和攻擊力一樣</p>
-					<p>最大：1500%(宇宙篇 一/二/三章)</p>
-					<input class="w3-input w3-border" type="number" name="t$22" value="1500" min="0" max="1500" required>
-				</div>
-			</div>
-
-			<div id="b-trait" class="treasure" hidden>
-				<p>優先度：普通，應優先統率力和異星敵人寶物</p>
-				<p>特殊能力寶物是加強我方貓咪對特定屬性敵人的效果</p>
-				<p>以下的寶物對特定屬性的效果都是一樣的計算公式，寶物的成長為線性</p>
-				<ul>
-					<li>超大傷害從 3 倍到 4 倍傷害</li>
-					<li>極度傷害從 5 倍到 6 倍傷害</li>
-					<li>善於攻擊從 1.5 倍到 1.8 倍傷害</li>
-					<li>善於攻擊的減傷從1/2到 2/5 (0.4)倍</li>
-					<li>很耐打的減傷從 1/4 到 1/5</li>
-					<li>超耐打的減傷從 1/6 倍到 1/7</li>
-					<li>打飛敵人的擊退距離從100%到130%原距離</li>
-					<li>攻擊力下降、使動作停止、使動作變慢的時間從 100% 到 120% 原時間</li>
-				</ul>
-				<p>設定所有特殊能力寶物</p>
-				<input class="w3-input w3-border" type="number" name="t$23" value="300" min="0" max="300" required>
-				<div class="w3-section">
-					<h3>暗黑果實・暗黒の果実・Void Fruit </h3>
-					<h4>對黑色敵人發動特殊能力效果中！</h4>
-					<p>最大：300%(未來篇 一/二/三章)</p>
-				</div>
-				<div class="w3-section">
-					<h3>紅血果實・紅血の果実・Blood Fruit </h3>
-					<h4>對紅色敵人發動特殊能力效果中！</h4>
-					<p>最大：300%(未來篇 一/二/三章)</p>
-				</div>
-				<div class="w3-section">
-					<h3>飛翔果實・飛翔の果実・Sky Fruit</h3>
-					<h4>對飄浮敵人發動特殊能力效果中！</h4>
-					<p>最大：300%(未來篇 一/二/三章)</p>
-				</div>
-				<div class="w3-section">
-					<h3>天界果實・天界の果実・Heaven's Fruit</h4>
-					<h4>對天使敵人發動特殊能力效果中！</h3>
-					<p>最大：300%(未來篇 一/二/三章)</p>
-				</div>
-				<div class="w3-section">
-					<h3>鋼鐵果實・鋼鉄の果実・Titanium Fruit</h3>
-					<h4>對鋼鐵敵人發動特殊能力效果中！</h4>
-					<p>最大：300%(宇宙篇 一/二/三章)</p>
-				</div>
-				<div class="w3-section">
-					<h3>冥界果實・冥界の果実・Antimatter Fruit</h3>
-					<h4>對不死生物發動特殊能力效果中！</h4>
-					<p>最大：300%(宇宙篇 一/二/三章)</p>
-				</div>
-				<div class="w3-section">
-					<h3>異星果實・異星の果実・Enigma Fruit</h3>
-					<h4>對異星戰士發動特殊能力效果中！</h4>
-					<p>最大：300%(宇宙篇 一/二/三章)</p>
-				</div>
-			</div>
-
-			<div id="b-cannon" class="treasure" hidden>
-				<div class="w3-section">
-					<p>優先度：低，在初期貓咪砲不是很重要</p>
-					<h3>貓咪砲攻擊力・にゃんこ砲攻撃力・Cat Cannon Attack</h3>
-					<h4>加強攻擊力<br>但充電時間會稍微延長</h4>
-					<p>每提昇一級，貓咪砲攻擊力 +50，但充電時間 +50 F</p>
-					<p>最大：Lv20 + 10</p>
-					<input class="w3-input w3-border" type="number" name="t$11" value="30" min="1" max="30" required>
-
-					<h3>新能源核心・東北の魂・Energy Core</h3>
-					<h4>貓咪砲的攻擊力加強中！</h4>
-					<p>效果：貓咪砲攻擊力增加 1500 × (貓咪砲攻擊力寶物(300%) / 3)</p>
-					<p>最大：300%(世界篇 一/二/三章)</p>
-					<input class="w3-input w3-border" type="number" name="t$7" value="300" min="0" max="300" required>
-				</div>
-				<div class="w3-section">
-					<p>優先度：低，在初期貓咪砲不是很重要</p>
-					<h3>貓咪砲充電・にゃんこ砲チャージ・Cat Cannon Charge</h3>
-					<h4>加快充電至貓咪砲能發射的時間</h4>
-					<p>每提昇一級，貓咪砲充電減少 50F</p>
-					<p>最大：Lv30</p>
-					<input class="w3-input w3-border" type="number" name="t$13" value="30" min="1" max="30" required>
-
-					<h3>超強渦輪機・北海道のデカさ・Turbo Machine</h3>
-					<h4>貓咪砲的充電速度加快中！</h4>
-					<p>最大：300%(世界篇 一/二/三章)</p>
-					<input class="w3-input w3-border" type="number" name="t$6" value="30" min="0" max="300" required>
-
-					<h3>未知的力量・未知なる力・Mysterious Force</h3>
-					<h4>貓咪砲的充電速度加快中！</h4>
-					<p>最大：300%(未來篇 一/二/三章)</p>
-					<input class="w3-input w3-border" type="number" name="t$29" value="30" min="0" max="300" required>
-
-					<p>貓咪砲充電速度計算:</p>
-					<p>充電時間 = 1500 + 50 × (貓咪砲攻擊力科技 - 貓咪砲充電科技) - 寶物效果 + 450 × 關卡加權 - floor(聯組效果)，單位為F</p>
-					<p>寶物效果計算:</p>
-					<p>1. 世界篇 + 未來篇寶物 小於等於 300%
-						<br> 則 寶物效果 = 450 × ((世界篇 + 未來篇寶物) / 3)
-					</p>
-					<p>2. 世界篇 + 未來篇寶物 大於300%
-						<br> 則 寶物效果 = 900 × ((世界篇 + 未來篇寶物) / 3) - 450
-					</p>
-					<p>關卡加權: 詳見 <a href="https://forum.gamer.com.tw/G2.php?bsn=23772&sn=397">XLSkyの貓戰教室</a></p>
-					<p>最快充電時間為 950F，大約 31.6 秒</p>
-				</div>
-				<div class="w3-section">
-					<h3>貓咪砲射程・にゃんこ砲射程・Cat Cannon Range</h3>
-					<h4>加長射程距離</h4>
-					<p>每提昇一級，貓咪砲波動多一級(Lv1時是 Lv3 波動，Lv10時 Lv12 波動)</p>
-					<p>最大：Lv10</p>
-					<input class="w3-input w3-border" type="number" name="t$12" value="10" min="1" max="10" required>
-				</div>
-			</div>
-
-			<div id="b-energy" class="treasure" hidden>
-				<div class="w3-section">
-					<p>優先度：高，首領旗子恢復統率力時的效益增加</p>
-					<h3>統率力・統率力・Cat Energy</h3>
-					<h4>可以提高闖關時所需的統率力</h4>
-					<p>每提昇一級，統率力的最大值增加 10，最大 +300 統率力最大值(包含第一級)</p>
-					<p>最大：Lv20 + 10</p>
-					<input class="w3-input w3-border" type="number" name="t$25" value="10" min="1" max="30" required>
-
-					<h3>經營聖經・南国の風・Management Bible</h3>
-					<h4>統率力的最大值提高中！</h4>
-					<p>效果：300% 時可增加 60 × 3 = 180 統率力的最大值</p>
-					<p>最大：300%(世界篇 一/二/三章)</p>
-					<input class="w3-input w3-border" type="number" name="t$26" value="300" min="0" max="300" required>
-
-					<h3>未來科技・ 未来テクノロジー・Future Tech</h3>
-					<h4>統率力最大值發動中！</h4>
-					<p>效果：300% 時可增加 30 × 3 = 90 統率力的最大值</p>
-					<p>最大：300%(未來篇 一/二/三章)</p>
-					<input class="w3-input w3-border" type="number" name="t$27" value="300" min="0" max="300" required>
-
-					<h3>⿊暗物質・ダークマター・Dark Matter</h3>
-					<h4>統率⼒最⼤值提升中！</h4>
-					<p>效果：300% 時可增加 30 × 3 = 90 統率力的最大值</p>
-					<p>最大：300%(宇宙篇 一/二/三章)</p>
-					<input class="w3-input w3-border" type="number" name="t$28" value="300" min="0" max="300" required>
-
-					<p>統率力的最大值 = 100 +</p>
-					<div style="padding-left: 2em;">
-						10 × (統率力科技(30) - 1) +
-						<br> 60 × 統率力世界篇寶物(300%) +
-						<br> 30 × 未來篇統率力寶物(300%) +
-						<br> 30 × 宇宙篇統率力寶物(300%) +
-						<br> 世界篇不死生物來襲(50 × 3) +
-						<br> 未來篇不死生物來襲(50 × 3) +
-						<br> 宇宙篇不死生物來襲(50 × 3)</div>
-					<p>最大1200統率力</p>
-				</div>
-			</div>
-
-			<div id="b-other" class="treasure" hidden>
-				<div class="w3-section">
-					<p>優先度：高，除了工作狂貓以外，敵人掉落的金錢是很重要的收入來源</p>
-					<h3>會計能力・会計力・Accountant</h3>
-					<h4>可以提高每次打倒敵人時所獲得的金錢</h4>
-					<p>最大：Lv20 + 10</p>
-					<input class="w3-input w3-border" type="number" name="t$18" value="30" min="1" max="30" required>
-
-					<h3>無敵收銀機・東海のがめつさ・Super Register</h3>
-					<h4>每次打倒敵人時能得到的金錢正在增加中！</h4>
-					<p>最大：300%(世界篇 一/二/三章)</p>
-					<input class="w3-input w3-border" type="number" name="t$3" value="300" min="0" max="300" required>
-					<p>效果：打倒敵人時獲得金錢 = 原掉落金錢 × (0.95 + 0.05 × 科技 + 0.5 × 寶物(300%)</p>
-					<p>滿寶物和科技時掉落金錢為原本的 3.95 倍</p>
-				</div>
-				<div class="w3-section">
-					<p>優先度：高，世界篇二、三章貓咪的成召喚金額分別提高 1.5 和 2倍，有錢才能召喚貓咪</p>
-					<h3>工作狂貓的工作效率・働きネコ仕事効率・Worker Cat Rate</h3>
-					<h4>提高工作狂貓的工作效率<br>金錢增加的速度變快</h4>
-					<p>最大：Lv20 + 10</p>
-					<input class="w3-input w3-border" type="number" name="t$14" value="30" min="1" max="30" required>
-
-					<h3>提神飲料・九州の男らしさ・Energy Drink</h3>
-					<h4>戰鬥中工作狂貓的金錢生產量大幅提高中！</h4>
-					<p>最大：300%(世界篇 一/二/三章)</p>
-					<input class="w3-input w3-border" type="number" name="t$4" value="300" min="0" max="300" required>
-
-					<p>工作狂貓工作效率計算</p>
-					<p>每F的金錢產量 = (0.15 + 0.1 × 科技) × (0.9 + 0.1 × 戰鬥中工作狂貓等級) + 寶物(300%)</p>
-				</div>
-				<div class="w3-section">
-					<p>優先度：普通，但打 BOSS 時(如世界篇第三章噴噴老師)時刷滿可以在 BOSS 登場時叫出更多的貓來對付 BOSS</p>
-					<h3>工作狂貓錢包・働きネコお財布・Worker Cat Wallet</h3>
-					<h4>加大工作狂貓錢包的大小<br>增加戰鬥中可持有的金錢</h4>
-					<p>最大：Lv20 + 10</p>
-					<input class="w3-input w3-border" type="number" name="t$15" value="30" min="1" max="30" required>
-
-					<h3>巨大金庫・四国のうまいもん・Giant Safe</h3>
-					<h4>戰鬥中工作狂貓的錢包容量大幅提高中！</h4>
-					<p>最大：300%(世界篇 一/二/三章)</p>
-					<p>效果：錢包容量增加 3000 × (錢包容量寶物(300%) / 3)</p>
-					<input class="w3-input w3-border" type="number" name="t$5" value="300" min="0" max="300" required>
-
-					<p>工作狂貓錢包容量計算</p>
-					<p>容量 = 50 × 工作狂貓錢包科技(30) × (戰鬥中工作狂貓等級 + 1) + 3000 × (錢包容量寶物(300%)/3)</p>
-					<p>若有聯組，是計算出來的容量再乘聯組效果</p>
-					<p>當滿寶物和科技、工作狂貓 Lv8 時，錢包容量為 16500元</p>
-				</div>
-				<div class="w3-section">
-					<p>優先度：低，城堡體力對世界篇的影響不大，基本上大部分關卡可以不被敵方碰到 我方塔就過關
-					</p>
-					<h3>お城体力・城堡體力・Base Defense</h3>
-					<h4>加強我方城堡的體力</h4>
-					<p>
-						1. 等級介於 Lv1 ~ Lv5 之間，每提昇一級（包含 Lv1），城堡體力增加 1000
-						<br> 2. 等級介於 Lv6 ~ Lv7 之間，每提昇一級，城堡體力增加 2000
-						<br> 3. 等級介於 Lv8 ~ Lv30 之間，每提昇一級，城堡體力增加 3000
-						<br>
-					</p>
-					<p>最大：Lv20 + 10</p>
-					<input class="w3-input w3-border" type="number" name="t$16" value="30" min="1" max="30" required>
-					<h3>銅牆鐵壁・北陸の豪邸・Smart Material Wall</h3>
-					<h4>城堡的體力大幅提高中！</h4>
-					<p>效果：城堡體力 + 21000 × (寶物(300%) / 3)</p>
-					<p>最大：300%(世界篇 一/二/三章)</p>
-					<h3>古代石版・古代の石板・Ancient Tablet</h3>
-					<h4>城堡的體力大幅提高中！</h4>
-					<p>效果：城堡體力 + 21000 × (寶物(300%) / 3)</p>
-					<p>最大：300%(未來篇 一/二/三章)</p>
-					<input class="w3-input w3-border" type="number" name="t$8" value="300" min="0" max="300" required>
-					<p>城堡體力計算方式較複雜</p>
-					<p>當科技Lv30時，城堡體力為 5 × 1000 + 2 × 2000 + 3000 × 23 = 78000</p>
-					<p>再來計算寶物的效果
-						<br>滿寶物時，城堡體力為 78000(科技) + 21000(世界篇) + 21000(未來篇) = 120000</p>
-					<p>再來計算城堡開發隊的影響
-						<br> 城堡開發隊的城堡體力於 Lv1~Lv10 時，每提昇一級，城堡體力增加 3600
-						<br> 城堡開發隊的城堡體力於 Lv11~Lv20 時，每提昇一級，城堡體力增加 4000
-						<br> 所以當且開發程度 Lv10 + 20 時，城堡體力為 120000 + 10 × 3600 + 20 × 4000 = 236000</p>
-				</div>
-				<div class="w3-section">
-					<p>優先度：高，除非你想挑戰自我，沒寶物過關</p>
-					<p>注意宇宙篇有三個神，他們的寶物不互相影響</p>
-					<h3>神秘面具・謎のお面・Mystery Mask</h3>
-					<h4>在宇宙篇第1章最後一關發揮效果的神秘面具</h4>
-					<p>宇宙篇第1章最後一關的 BOSS - <a href="/enemy.html?id=367">神</a>的倍率 = 1100% - 10 × 寶物(100%)</p>
-					<p>最大：100%(宇宙篇第一章)</p>
-					<input class="w3-input w3-border" type="number" name="t$20" value="100" min="0" max="100" required>
-					<h3>神秘面具・謎のお面・Mystery Mask</h3>
-					<h4>在宇宙篇第2章最後一關發揮效果的神秘面具</h4>
-					<p>宇宙篇第2章最後一關的 BOSS - <a href="/enemy.html?id=419">神（認真）</a>的倍率 = 1100% - 10 × 寶物(100%)</p>
-					<p>最大：100%(宇宙篇第二章)</p>
-					<input class="w3-input w3-border" type="number" name="t$24" value="100" min="0" max="100" required>
-					<h3>神秘面具・謎のお面・Mystery Mask</h3>
-					<h4>在宇宙篇第3章最後一關發揮效果的神秘面具</h4>
-					<p>宇宙篇第3章最後一關的 BOSS - <a href="/enemy.html?id=446">終極千兆宏偉神</a>的倍率 = 1100% - 10 × 寶物(100%)</p>
-					<p>最大：100%(宇宙篇第三章)</p>
-					<input class="w3-input w3-border" type="number" name="t$30" value="100" min="0" max="100" required>
-				</div>
-			</div>
-		</div>
-	</form>
 {{/inline}}
 
 {{/common.html}}

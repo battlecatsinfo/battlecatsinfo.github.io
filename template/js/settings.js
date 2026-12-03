@@ -1,9 +1,16 @@
 import {config, toggleTheme, resetTheme, saveBlob} from './common.mjs';
 
-function onSidebarAnchorClick(event) {
-	for (const node of document.getElementsByClassName('focus'))
+const sidebarLinks = [...document.querySelectorAll('.settings-nav a[href]')];
+
+function setActiveSidebarLink(targetLink) {
+	for (const node of sidebarLinks)
 		node.classList.remove('focus');
-	event.currentTarget.classList.add('focus');
+	if (targetLink)
+		targetLink.classList.add('focus');
+}
+
+function onSidebarAnchorClick(event) {
+	setActiveSidebarLink(event.currentTarget);
 }
 
 function onTabLinkClick(event) {
@@ -17,6 +24,14 @@ function onTabLinkClick(event) {
 	tabElem.classList.add("atab");
 }
 
+function renderEmptyFavorites() {
+	const card = document.getElementById('my-stars-card');
+	const p = document.createElement('p');
+	p.className = 'fav-empty';
+	p.textContent = '你還沒有收藏的貓咪，在貓咪檢視畫面按下「★加入我的最愛」或貓咪圖鑑收藏貓咪。';
+	card.replaceChildren(p);
+}
+
 function onStarCatDeleteClick(event) {
 	event.preventDefault();
 	const tr = event.target.parentNode.parentNode;
@@ -24,13 +39,29 @@ function onStarCatDeleteClick(event) {
 	myFavCats = myFavCats.filter(x => x.id != id);
 	config.starCats = myFavCats;
 	tr.remove();
+	if (!myFavCats.length) {
+		renderEmptyFavorites();
+	}
 	return false;
+}
+
+function syncRadioGroupState(name) {
+	for (const input of document.querySelectorAll(`input[type="radio"][name="${name}"]`)) {
+		const label = input.closest('.option-item');
+		if (label) {
+			label.classList.toggle('is-checked', input.checked);
+		}
+	}
 }
 
 function onSettingChange(event) {
 	const elem = event.currentTarget;
 	const name = elem.name;
 	const value = elem.value;
+
+	if (elem.type === 'radio') {
+		syncRadioGroupState(name);
+	}
 
 	if (!elem.validity.valid) {
 		return;
@@ -58,14 +89,43 @@ function onSettingChange(event) {
 	config[name] = value;
 }
 
-for (const elem of document.querySelectorAll('.w3-sidebar a[href]')) {
+for (const elem of sidebarLinks) {
 	elem.addEventListener('click', onSidebarAnchorClick);
+}
+
+if ('IntersectionObserver' in window && sidebarLinks.length) {
+	const linkById = new Map();
+	const sections = [];
+	for (const link of sidebarLinks) {
+		const id = link.getAttribute('href').slice(1);
+		const heading = document.getElementById(id);
+		const section = heading ? heading.closest('.settings-group') : null;
+		if (section) {
+			linkById.set(section, link);
+			sections.push(section);
+		}
+	}
+	const observer = new IntersectionObserver((entries) => {
+		for (const entry of entries) {
+			if (entry.isIntersecting) {
+				setActiveSidebarLink(linkById.get(entry.target));
+				break;
+			}
+		}
+	}, {
+		rootMargin: '-15% 0px -70% 0px',
+		threshold: 0,
+	});
+	for (const section of sections) {
+		observer.observe(section);
+	}
 }
 
 for (const elem of document.getElementsByClassName('tablink')) {
 	elem.addEventListener('click', onTabLinkClick);
 }
 
+const radioNames = new Set();
 for (const elem of document.getElementById('settings').elements) {
 	if (!elem.name) { continue; }
 	elem.addEventListener('change', onSettingChange);
@@ -82,16 +142,21 @@ for (const elem of document.getElementById('settings').elements) {
 		value = config[name];
 	}
 
-	if (elem.type === 'radio')
+	if (elem.type === 'radio') {
 		elem.checked = elem.value == value;
-	else
+		radioNames.add(name);
+	} else {
 		elem.value = value;
+	}
+}
+for (const name of radioNames) {
+	syncRadioGroupState(name);
 }
 
-const myFavCatsEl = document.getElementById('my-stars');
+const myFavCatsEl = document.querySelector('#my-stars tbody');
 let myFavCats = config.starCats;
 if (!myFavCats.length) {
-	myFavCatsEl.parentNode.innerHTML = '你還沒有收藏的貓咪，在貓咪檢視畫面按下「★加入我的最愛」或貓咪圖鑑收藏貓咪。';
+	renderEmptyFavorites();
 } else {
 	for (let cat of myFavCats) {
 		const tr = myFavCatsEl.appendChild(document.createElement('tr'));
@@ -109,8 +174,7 @@ if (!myFavCats.length) {
 		const td4 = tr.appendChild(document.createElement('td'));
 		const a3 = td4.appendChild(document.createElement('a'));
 		a3.innerText = '移除';
-		a3.style.setProperty('color', '#ff5722', 'important');
-		a3.style.cursor = 'pointer';
+		a3.className = 'btn-remove';
 		a3.onclick = onStarCatDeleteClick;
 	}
 }
