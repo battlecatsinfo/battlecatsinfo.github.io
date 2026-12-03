@@ -44,12 +44,12 @@ Note: Clone https://github.com/battlecatsinfo/img to `img/` to display reference
 ├── template/             # Front-end templates and assets
 │   ├── layouts/          # Handlebars layout files (*.html.hbs)
 │   ├── html/             # Page templates
-│   ├── css/               # Stylesheets
-│   ├── js/                # Client-side JavaScript
-│   └── raw/               # Static assets (favicons, images)
-├── tests/                 # Browser-based test suite
-├── _out/                  # Build output (gitignored)
-└── img/                   # Game images (separate repo, gitignored)
+│   ├── css/              # Stylesheets
+│   ├── js/               # Client-side JavaScript
+│   └── raw/              # Static assets (favicons, images)
+├── tests/                # Browser-based test suite
+├── _out/                 # Build output (gitignored)
+└── img/                  # Game images (separate repo, gitignored)
 ```
 
 ## Coding style
