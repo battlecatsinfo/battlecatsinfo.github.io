@@ -1,5 +1,10 @@
 # battlecatsinfo.github.io | 貓咪大戰爭 中文資訊網站
 
+[![Run Tests](https://github.com/battlecatsinfo/battlecatsinfo.github.io/actions/workflows/test.yml/badge.svg)](https://github.com/battlecatsinfo/battlecatsinfo.github.io/actions/workflows/test.yml)
+[![Node.js](https://img.shields.io/badge/Node.js-24%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
+[![ESLint](https://img.shields.io/badge/Code%20Style-ESLint-4B32C3?logo=eslint&logoColor=white)](https://eslint.org/)
+[![License](https://img.shields.io/github/license/battlecatsinfo/battlecatsinfo.github.io)](LICENSE)
+
 Traditional Chinese information website for the mobile game *The Battle Cats* (貓咪大戰爭).
 
 ## Installation
@@ -39,12 +44,12 @@ Note: Clone https://github.com/battlecatsinfo/img to `img/` to display reference
 ├── template/             # Front-end templates and assets
 │   ├── layouts/          # Handlebars layout files (*.html.hbs)
 │   ├── html/             # Page templates
-│   ├── css/              # Stylesheets
-│   ├── js/               # Client-side JavaScript
-│   └── raw/              # Static assets (favicons, images)
-├── tests/                # Browser-based test suite
-├── _out/                 # Build output (gitignored)
-└── img/                  # Game images (separate repo, gitignored)
+│   ├── css/               # Stylesheets
+│   ├── js/                # Client-side JavaScript
+│   └── raw/               # Static assets (favicons, images)
+├── tests/                 # Browser-based test suite
+├── _out/                  # Build output (gitignored)
+└── img/                   # Game images (separate repo, gitignored)
 ```
 
 ## Coding style
