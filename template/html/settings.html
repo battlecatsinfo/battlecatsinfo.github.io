@@ -595,6 +595,10 @@
 		border-radius: 8px;
 		background-color: var(--s-card-bg);
 		border: 1px solid var(--s-border);
+		font-variant-numeric: tabular-nums;
+	}
+	.treasure-item .treasure-formula {
+		margin: 10px 0;
 	}
 	.treasure-formula p:first-child {
 		margin-top: 0;
@@ -889,11 +893,13 @@
 							<div class="treasure-item">
 								<h3>傳說的貓之盾<span class="ss-sub">甲信越の雪景色</span></h3>
 								<h4>角色的體力超大幅提高中！</h4>
-								<p>效果：體力 = 原始體力 × (1 + 1.5 × (體力寶物（300%） / 3))</p>
 								<div class="treasure-input-row">
 									<input class="w3-input w3-border" type="number" name="t$1" value="300" min="0" max="300" required>
 									<span class="treasure-max">最大：300%（世界篇 一/二/三章）</span>
 								</div>
+							</div>
+							<div class="treasure-formula">
+								<p>效果：體力 = 原始體力 × (1 + 1.5 × (體力寶物（300%） / 3))</p>
 							</div>
 						</div>
 					</div>
@@ -904,11 +910,13 @@
 							<div class="treasure-item">
 								<h3>傳說的貓咪神劍<span class="ss-sub">関東のカリスマ</span></h3>
 								<h4>角色的攻擊力超大幅增強中！</h4>
-								<p>效果：攻擊力 = 原始攻擊力 × (1 + 1.5 × (攻擊力寶物（300%） / 3))</p>
 								<div class="treasure-input-row">
 									<input class="w3-input w3-border" type="number" name="t$0" value="300" min="0" max="300" required>
 									<span class="treasure-max">最大：300%（世界篇 一/二/三章）</span>
 								</div>
+							</div>
+							<div class="treasure-formula">
+								<p>效果：攻擊力 = 原始攻擊力 × (1 + 1.5 × (攻擊力寶物（300%） / 3))</p>
 							</div>
 						</div>
 					</div>
@@ -982,12 +990,14 @@
 							<div class="treasure-item">
 								<h3>藍/紅 水晶<span class="ss-sub">ブルー/レッド クリスタル</span></h3>
 								<h4>對異星戰士屬性的敵人發動大幅力量中！</h4>
-								<p>效果：異星戰士體力和攻擊力倍率 = 700% - 未來篇水晶（600%）</p>
-								<p>滿寶物時倍率為 100%，即體力和攻擊力一樣</p>
 								<div class="treasure-input-row">
 									<input class="w3-input w3-border" type="number" name="t$21" value="600" min="0" max="600" required>
 									<span class="treasure-max">最大：600%（未來篇 一/二/三章）</span>
 								</div>
+							</div>
+							<div class="treasure-formula">
+								<p>效果：異星戰士體力和攻擊力倍率 = 700% - 未來篇水晶（600%）</p>
+								<p>滿寶物時倍率為 100%，即體力和攻擊力一樣</p>
 							</div>
 						</div>
 						<div class="treasure-block">
@@ -995,12 +1005,14 @@
 							<div class="treasure-item">
 								<h3>綠/黃/橙/青/紫 水晶<span class="ss-sub">グリーン/イエロー/オレンジ/ライトブルー/パープル クリスタル</span></h3>
 								<h4>對異星戰士（有星星）發動大幅力量中！</h4>
-								<p>效果：異星戰士（有星星）體力和攻擊力倍率 = 1600% - 宇宙篇水晶（1500%）</p>
-								<p>滿寶物時倍率為 100%，即體力和攻擊力一樣</p>
 								<div class="treasure-input-row">
 									<input class="w3-input w3-border" type="number" name="t$22" value="1500" min="0" max="1500" required>
 									<span class="treasure-max">最大：1500%（宇宙篇 一/二/三章）</span>
 								</div>
+							</div>
+							<div class="treasure-formula">
+								<p>效果：異星戰士（有星星）體力和攻擊力倍率 = 1600% - 宇宙篇水晶（1500%）</p>
+								<p>滿寶物時倍率為 100%，即體力和攻擊力一樣</p>
 							</div>
 						</div>
 					</div>
@@ -1079,7 +1091,9 @@
 							<div class="treasure-item">
 								<h3>新能源核心<span class="ss-sub">東北の魂</span></h3>
 								<h4>貓咪砲的攻擊力加強中！</h4>
-								<p>效果：貓咪砲攻擊力增加 1500 × (貓咪砲攻擊力寶物（300%） / 3)</p>
+								<div class="treasure-formula">
+									<p>效果：貓咪砲攻擊力增加 1500 × (貓咪砲攻擊力寶物（300%） / 3)</p>
+								</div>
 								<div class="treasure-input-row">
 									<input class="w3-input w3-border" type="number" name="t$7" value="300" min="0" max="300" required>
 									<span class="treasure-max">最大：300%（世界篇 一/二/三章）</span>
@@ -1151,7 +1165,9 @@
 							<div class="treasure-item">
 								<h3>經營聖經<span class="ss-sub">南国の風</span></h3>
 								<h4>統率力的最大值提高中！</h4>
-								<p>效果：300% 時可增加 60 × 3 = 180 統率力的最大值</p>
+								<div class="treasure-formula">
+									<p>效果：300% 時可增加 60 × 3 = 180 統率力的最大值</p>
+								</div>
 								<div class="treasure-input-row">
 									<input class="w3-input w3-border" type="number" name="t$26" value="300" min="0" max="300" required>
 									<span class="treasure-max">最大：300%（世界篇 一/二/三章）</span>
@@ -1160,7 +1176,9 @@
 							<div class="treasure-item">
 								<h3>未來科技<span class="ss-sub">未来テクノロジー</span></h3>
 								<h4>統率力最大值發動中！</h4>
-								<p>效果：300% 時可增加 30 × 3 = 90 統率力的最大值</p>
+								<div class="treasure-formula">
+									<p>效果：300% 時可增加 30 × 3 = 90 統率力的最大值</p>
+								</div>
 								<div class="treasure-input-row">
 									<input class="w3-input w3-border" type="number" name="t$27" value="300" min="0" max="300" required>
 									<span class="treasure-max">最大：300%（未來篇 一/二/三章）</span>
@@ -1169,7 +1187,9 @@
 							<div class="treasure-item">
 								<h3>黑暗物質<span class="ss-sub">ダークマター</span></h3>
 								<h4>統率力最大值提升中！</h4>
-								<p>效果：300% 時可增加 30 × 3 = 90 統率力的最大值</p>
+								<div class="treasure-formula">
+									<p>效果：300% 時可增加 30 × 3 = 90 統率力的最大值</p>
+								</div>
 								<div class="treasure-input-row">
 									<input class="w3-input w3-border" type="number" name="t$28" value="300" min="0" max="300" required>
 									<span class="treasure-max">最大：300%（宇宙篇 一/二/三章）</span>
@@ -1253,7 +1273,9 @@
 							<div class="treasure-item">
 								<h3>巨大金庫<span class="ss-sub">四国のうまいもん</span></h3>
 								<h4>戰鬥中工作狂貓的錢包容量大幅提高中！</h4>
-								<p>效果：錢包容量增加 3000 × (錢包容量寶物（300%） / 3)</p>
+								<div class="treasure-formula">
+									<p>效果：錢包容量增加 3000 × (錢包容量寶物（300%） / 3)</p>
+								</div>
 								<div class="treasure-input-row">
 									<input class="w3-input w3-border" type="number" name="t$5" value="300" min="0" max="300" required>
 									<span class="treasure-max">最大：300%（世界篇 一/二/三章）</span>
@@ -1285,13 +1307,17 @@
 							<div class="treasure-item">
 								<h3>銅牆鐵壁<span class="ss-sub">北陸の豪邸</span></h3>
 								<h4>城堡的體力大幅提高中！</h4>
-								<p>效果：城堡體力 + 21000 × (寶物（300%） / 3)</p>
+								<div class="treasure-formula">
+									<p>效果：城堡體力 + 21000 × (寶物（300%） / 3)</p>
+								</div>
 								<p>最大：300%（世界篇 一/二/三章）</p>
 							</div>
 							<div class="treasure-item">
 								<h3>古代石版<span class="ss-sub">古代の石板</span></h3>
 								<h4>城堡的體力大幅提高中！</h4>
-								<p>效果：城堡體力 + 21000 × (寶物（300%） / 3)</p>
+								<div class="treasure-formula">
+									<p>效果：城堡體力 + 21000 × (寶物（300%） / 3)</p>
+								</div>
 								<div class="treasure-input-row">
 									<input class="w3-input w3-border" type="number" name="t$8" value="300" min="0" max="300" required>
 									<span class="treasure-max">最大：300%（未來篇 一/二/三章）</span>
@@ -1314,7 +1340,9 @@
 							<div class="treasure-item">
 								<h3>神秘面具<span class="ss-sub">謎のお面</span></h3>
 								<h4>在宇宙篇第1章最後一關發揮效果的神秘面具</h4>
-								<p>宇宙篇第1章最後一關的 BOSS - <a href="/enemy.html?id=367">神</a>的倍率 = 1100% - 10 × 寶物（100%）</p>
+								<div class="treasure-formula">
+									<p>宇宙篇第1章最後一關的 BOSS - <a href="/enemy.html?id=367">神</a>的倍率 = 1100% - 10 × 寶物（100%）</p>
+								</div>
 								<div class="treasure-input-row">
 									<input class="w3-input w3-border" type="number" name="t$20" value="100" min="0" max="100" required>
 									<span class="treasure-max">最大：100%（宇宙篇第一章）</span>
@@ -1323,7 +1351,9 @@
 							<div class="treasure-item">
 								<h3>神秘面具<span class="ss-sub">謎のお面</span></h3>
 								<h4>在宇宙篇第2章最後一關發揮效果的神秘面具</h4>
-								<p>宇宙篇第2章最後一關的 BOSS - <a href="/enemy.html?id=419">神（認真）</a>的倍率 = 1100% - 10 × 寶物（100%）</p>
+								<div class="treasure-formula">
+									<p>宇宙篇第2章最後一關的 BOSS - <a href="/enemy.html?id=419">神（認真）</a>的倍率 = 1100% - 10 × 寶物（100%）</p>
+								</div>
 								<div class="treasure-input-row">
 									<input class="w3-input w3-border" type="number" name="t$24" value="100" min="0" max="100" required>
 									<span class="treasure-max">最大：100%（宇宙篇第二章）</span>
@@ -1332,7 +1362,9 @@
 							<div class="treasure-item">
 								<h3>神秘面具<span class="ss-sub">謎のお面</span></h3>
 								<h4>在宇宙篇第3章最後一關發揮效果的神秘面具</h4>
-								<p>宇宙篇第3章最後一關的 BOSS - <a href="/enemy.html?id=446">終極千兆宏偉神</a>的倍率 = 1100% - 10 × 寶物（100%）</p>
+								<div class="treasure-formula">
+									<p>宇宙篇第3章最後一關的 BOSS - <a href="/enemy.html?id=446">終極千兆宏偉神</a>的倍率 = 1100% - 10 × 寶物（100%）</p>
+								</div>
 								<div class="treasure-input-row">
 									<input class="w3-input w3-border" type="number" name="t$30" value="100" min="0" max="100" required>
 									<span class="treasure-max">最大：100%（宇宙篇第三章）</span>
