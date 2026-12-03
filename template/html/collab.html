@@ -25,6 +25,7 @@
 		max-width: 100%;
 	}
 	.MC {
+		max-width: 1400px;
 		margin: 0 auto;
 		padding: 4em;
 	}
@@ -80,7 +81,7 @@
 		{{/with}}
 	</h1>
 	{{#if collab.img}}
-	<img style="display: block;margin: 0 auto;max-width: 100%;" src="{{collab.img}}">
+	<img style="display: block;margin: 0 auto;max-width: min(100%, 1400px);" src="{{collab.img}}">
 	{{/if}}
 	<div class="MC">
 		{{#if collab.pools}}
