@@ -1,4 +1,4 @@
-import {config, toggleTheme, resetTheme, saveBlob} from './common.mjs';
+import {DB_NAME, DB_VERSION, config, toggleTheme, resetTheme, saveBlob} from './common.mjs';
 
 const sidebarLinks = [...document.querySelectorAll('.settings-nav a[href]')];
 
@@ -179,78 +179,247 @@ if (!myFavCats.length) {
 	}
 }
 
-const cacheStatusEl = document.getElementById('cache-status');
-const cacheListEl = document.getElementById('cache-list');
-const cacheRefreshButton = document.getElementById('cache-refresh');
+const storageStatusEl = document.getElementById('storage-status');
+const storageMeterEl = document.getElementById('storage-meter');
+const storageBarEl = document.getElementById('storage-bar');
+const storageBarFillEl = document.getElementById('storage-bar-fill');
+const storageDetailsEl = document.getElementById('storage-details');
+
+const idbStatusEl = document.getElementById('idb-status');
 const cacheClearButton = document.getElementById('cache-clear');
+
+const STORAGE_DETAIL_LABELS = {
+	indexedDB: 'IndexedDB',
+	caches: 'Cache Storage',
+	serviceWorkerRegistrations: 'Service Worker',
+	fileSystem: 'File System',
+};
 
 function formatBytes(bytes) {
 	if (!Number.isFinite(bytes) || bytes < 1024)
 		return `${bytes || 0} B`;
 	if (bytes < 1024 * 1024)
 		return `${(bytes / 1024).toFixed(1)} KB`;
-	return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+	if (bytes < 1024 * 1024 * 1024)
+		return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+	return `${(bytes / (1024 * 1024 * 1024)).toFixed(2)} GB`;
 }
 
-async function refreshCacheInfo() {
-	cacheStatusEl.textContent = '正在讀取快取資訊……';
-	cacheListEl.textContent = '';
+function formatPercent(ratio) {
+	const pct = Math.min(100, Math.max(0, ratio * 100));
+	if (ratio > 0 && pct < 0.01)
+		return '< 0.01%';
+	if (pct < 1)
+		return `${pct.toFixed(2)}%`;
+	return `${pct.toFixed(1)}%`;
+}
 
-	if (!('caches' in window)) {
-		cacheStatusEl.textContent = '此瀏覽器不支援 Cache Storage。';
+async function refreshStorageEstimate() {
+	storageStatusEl.textContent = '正在讀取儲存空間資訊……';
+	storageMeterEl.hidden = true;
+	storageDetailsEl.hidden = true;
+	storageDetailsEl.replaceChildren();
+
+	if (!('storage' in navigator) || typeof navigator.storage.estimate !== 'function') {
+		storageStatusEl.textContent = '此瀏覽器不支援 Storage API（navigator.storage.estimate）。';
 		return;
 	}
 
-	const names = (await caches.keys()).filter((name) =>
-		name.startsWith('battlecatsinfo-'));
-	if (!names.length) {
-		cacheStatusEl.textContent = '目前沒有網站快取。';
+	let estimate;
+	try {
+		estimate = await navigator.storage.estimate();
+	} catch {
+		storageStatusEl.textContent = '無法讀取儲存空間使用量（可能在無痕模式或權限受限）。';
 		return;
 	}
 
-	let entryCount = 0;
-	let byteCount = 0;
-	for (const name of names) {
-		const cache = await caches.open(name);
-		const entries = await cache.keys();
-		entryCount += entries.length;
-		for (const request of entries) {
-			const response = await cache.match(request);
-			if (response) {
-				try {
-					byteCount += (await response.clone().blob()).size;
-				} catch {
-					// Cache entries should normally remain readable.
-				}
+	const usage = estimate.usage ?? 0;
+	const quota = estimate.quota ?? 0;
+
+	if (Number.isFinite(quota) && quota > 0) {
+		const ratio = usage / quota;
+		const pct = Math.min(100, Math.max(0, ratio * 100));
+		storageStatusEl.textContent =
+			`儲存空間：已使用 ${formatBytes(usage)} / 可用配額 ${formatBytes(quota)}（${formatPercent(ratio)}）。`;
+		storageBarEl.setAttribute('aria-valuenow', String(Math.round(pct)));
+		storageBarFillEl.style.width = usage > 0 ? `${Math.max(pct, 0.5)}%` : '0%';
+		storageMeterEl.hidden = false;
+	} else {
+		storageStatusEl.textContent = `儲存空間：已使用 ${formatBytes(usage)}。`;
+	}
+
+	const details = estimate.usageDetails;
+	if (details && typeof details === 'object') {
+		const orderedKeys = ['indexedDB', 'caches', 'serviceWorkerRegistrations', 'fileSystem'];
+		const seen = new Set();
+		const entries = [];
+
+		for (const key of orderedKeys) {
+			if (key in details && Number.isFinite(details[key])) {
+				seen.add(key);
+				if (key === 'indexedDB' || key === 'caches' || details[key] > 0)
+					entries.push([key, details[key]]);
 			}
 		}
-	}
+		for (const [key, val] of Object.entries(details)) {
+			if (!seen.has(key) && Number.isFinite(val) && val > 0)
+				entries.push([key, val]);
+		}
 
-	cacheStatusEl.textContent =
-		`網站快取：${names.length} 個快取，共 ${entryCount} 個項目，約 ${formatBytes(byteCount)}。`;
-	cacheListEl.append('快取名稱：');
-	const cacheNames = document.createElement('code');
-	cacheNames.className = 'cache-names';
-	cacheNames.textContent = names.join('、');
-	cacheListEl.append(cacheNames);
+		if (entries.length) {
+			for (const [key, val] of entries) {
+				const li = document.createElement('li');
+				const label = document.createElement('span');
+				label.className = 'storage-details-label';
+				label.textContent = STORAGE_DETAIL_LABELS[key] ?? key;
+				const value = document.createElement('span');
+				value.className = 'storage-details-value';
+				value.textContent = formatBytes(val);
+				li.append(label, value);
+				storageDetailsEl.append(li);
+			}
+			storageDetailsEl.hidden = false;
+		}
+	}
 }
 
-async function clearSiteCache() {
-	if (!('caches' in window))
+function probeIndexedDb(name) {
+	return new Promise((resolve) => {
+		let existed = true;
+		let req;
+		try {
+			req = indexedDB.open(name);
+		} catch {
+			resolve(null);
+			return;
+		}
+		req.onupgradeneeded = (event) => {
+			if (event.oldVersion === 0) {
+				existed = false;
+				event.target.transaction.abort();
+			}
+		};
+		req.onsuccess = (event) => {
+			const db = event.target.result;
+			const version = db.version;
+			db.close();
+			resolve(existed ? {name, version} : null);
+		};
+		req.onerror = () => resolve(null);
+		req.onblocked = () => resolve({name, version: null});
+	});
+}
+
+async function listIndexedDbs() {
+	if (typeof indexedDB.databases === 'function') {
+		const raw = await indexedDB.databases();
+		return raw
+			.filter((db) => db && db.name)
+			.sort((a, b) => {
+				if (a.name === DB_NAME) return -1;
+				if (b.name === DB_NAME) return 1;
+				return a.name.localeCompare(b.name);
+			});
+	}
+
+	const probed = await probeIndexedDb(DB_NAME);
+	return probed ? [probed] : [];
+}
+
+function deleteIndexedDb(name, onBlocked) {
+	return new Promise((resolve, reject) => {
+		const req = indexedDB.deleteDatabase(name);
+		req.onsuccess = () => resolve();
+		req.onerror = () => reject(req.error || new Error(`無法刪除資料庫「${name}」`));
+		req.onblocked = () => {
+			if (onBlocked)
+				onBlocked(name);
+		};
+	});
+}
+
+async function refreshIdbInfo() {
+	idbStatusEl.replaceChildren();
+
+	if (!('indexedDB' in window)) {
+		idbStatusEl.textContent = 'IndexedDB 版本：此瀏覽器不支援 IndexedDB。';
 		return;
-	if (!window.confirm('確定要清除網站快取嗎？清除後頁面會重新載入。'))
+	}
+
+	let dbs;
+	try {
+		dbs = await listIndexedDbs();
+	} catch {
+		idbStatusEl.textContent = 'IndexedDB 版本：無法讀取（可能在無痕模式或權限受限）。';
+		return;
+	}
+
+	if (!dbs.length) {
+		idbStatusEl.textContent = `IndexedDB 版本：尚未建立（網站版本 ${DB_VERSION}）。`;
+		return;
+	}
+
+	idbStatusEl.append('IndexedDB 版本：');
+	dbs.forEach((db, idx) => {
+		if (idx > 0)
+			idbStatusEl.append('、');
+		const code = document.createElement('code');
+		code.className = 'cache-names';
+		code.textContent = db.version != null ? `v${db.version}` : `${db.name}（版本未知）`;
+		idbStatusEl.append(code);
+	});
+}
+
+async function clearSiteData() {
+	if (!window.confirm('確定要清除網站快取與 IndexedDB 資料嗎？清除後頁面會重新載入。'))
 		return;
 
 	cacheClearButton.disabled = true;
 	cacheClearButton.textContent = '清除中……';
 
-	const names = await caches.keys();
-	await Promise.all(names
-		.filter((name) => name.startsWith('battlecatsinfo-'))
-		.map((name) => caches.delete(name)));
+	try {
+		const tasks = [];
 
-	cacheStatusEl.textContent = '網站快取已清除，正在重新載入……';
-	window.location.reload();
+		if ('caches' in window) {
+			tasks.push(caches.keys().then((names) =>
+				Promise.all(names
+					.filter((name) => name.startsWith('battlecatsinfo-'))
+					.map((name) => caches.delete(name)))));
+		}
+
+		if ('indexedDB' in window) {
+			let dbNames = [DB_NAME];
+			try {
+				const dbs = await listIndexedDbs();
+				const namesSet = new Set(dbs.map((db) => db.name));
+				namesSet.add(DB_NAME);
+				dbNames = [...namesSet];
+			} catch {
+				// Fall back to deleting the primary site database.
+			}
+			for (const name of dbNames) {
+				tasks.push(deleteIndexedDb(name, (blockedName) => {
+					idbStatusEl.textContent =
+						`刪除「${blockedName}」時受到其他分頁佔用，請關閉本站其他分頁以完成清除……`;
+				}));
+			}
+		}
+
+		await Promise.all(tasks);
+		storageStatusEl.textContent = '網站資料已清除，正在重新載入……';
+		window.location.reload();
+	} catch (err) {
+		cacheClearButton.disabled = false;
+		cacheClearButton.textContent = '清除網站資料';
+		storageStatusEl.textContent = `清除網站資料失敗：${err.message || err}`;
+	}
+}
+
+function refreshAllStorageInfo() {
+	return Promise.all([
+		refreshStorageEstimate(),
+		refreshIdbInfo(),
+	]);
 }
 
 const exportStatusEl = document.getElementById('export-status');
@@ -275,6 +444,5 @@ function exportSettings() {
 
 settingsExportButton.addEventListener('click', exportSettings);
 
-cacheRefreshButton.addEventListener('click', refreshCacheInfo);
-cacheClearButton.addEventListener('click', clearSiteCache);
-refreshCacheInfo();
+cacheClearButton.addEventListener('click', clearSiteData);
+refreshAllStorageInfo();

@@ -363,13 +363,6 @@
 		outline: 2px solid var(--s-accent);
 		outline-offset: 2px;
 	}
-	.settings-btn.cache-refresh {
-		color: #ffffff;
-		background-color: #1565c0;
-	}
-	.settings-btn.cache-refresh:hover:not(:disabled) {
-		background-color: #0d47a1;
-	}
 	.settings-btn.cache-clear {
 		color: #ffffff;
 		background-color: #c62828;
@@ -409,6 +402,52 @@
 		border: 1px solid var(--s-border);
 		font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 		font-size: 0.86rem;
+	}
+
+	/* Storage Usage & IndexedDB */
+	.storage-meter {
+		margin: 10px 0 12px;
+	}
+	.storage-bar {
+		width: 100%;
+		height: 10px;
+		border-radius: 999px;
+		background-color: var(--s-hover-bg);
+		border: 1px solid var(--s-border);
+		overflow: hidden;
+	}
+	.storage-bar-fill {
+		height: 100%;
+		width: 0%;
+		border-radius: 999px;
+		background-color: var(--s-accent-cache);
+		transition: width 0.25s ease;
+	}
+	.storage-details {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		list-style: none;
+		margin: 0 0 12px;
+		padding: 0;
+		font-variant-numeric: tabular-nums;
+	}
+	.storage-details li {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		padding: 5px 11px;
+		border-radius: 8px;
+		background-color: var(--s-subtle-bg);
+		border: 1px solid var(--s-border);
+		font-size: 0.88rem;
+		color: var(--s-text);
+	}
+	.storage-details-label {
+		color: var(--s-muted);
+	}
+	.storage-details-value {
+		font-weight: 600;
 	}
 
 	/* Favorites Table */
@@ -469,16 +508,22 @@
 		border: 1px solid var(--s-danger-border);
 		background-color: var(--s-danger-bg);
 		color: var(--s-danger-text) !important;
+		font-family: inherit;
 		font-size: 0.88rem;
 		font-weight: 600;
+		line-height: 1.4;
 		text-decoration: none;
 		cursor: pointer;
-		transition: background-color 0.15s ease, border-color 0.15s ease;
+		transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
 	}
-	.btn-remove:hover {
+	.btn-remove:hover:not(:disabled) {
 		background-color: #c62828;
 		border-color: #c62828;
 		color: #ffffff !important;
+	}
+	.btn-remove:disabled {
+		opacity: 0.6;
+		cursor: not-allowed;
 	}
 
 	/* Treasure Settings */
@@ -843,12 +888,17 @@
 			<section class="settings-group group-cache">
 				<h2 id="cache" class="settings-section-title">快取設定</h2>
 				<div class="setting-card">
-					<h3>網站快取</h3>
-					<p class="cache-status" id="cache-status">正在讀取快取資訊……</p>
-					<p class="cache-status" id="cache-list"></p>
+					<h3>網站快取與資料</h3>
+					<p class="cache-status" id="storage-status">正在讀取儲存空間資訊……</p>
+					<div class="storage-meter" id="storage-meter" hidden>
+						<div class="storage-bar" id="storage-bar" role="progressbar" aria-label="儲存空間使用率" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+							<div class="storage-bar-fill" id="storage-bar-fill"></div>
+						</div>
+					</div>
+					<ul class="storage-details" id="storage-details" hidden></ul>
+					<p class="cache-status" id="idb-status"></p>
 					<div class="cache-actions">
-						<button id="cache-refresh" class="settings-btn cache-refresh" type="button">重新整理資訊</button>
-						<button id="cache-clear" class="settings-btn cache-clear" type="button">清除網站快取</button>
+						<button id="cache-clear" class="settings-btn cache-clear" type="button">清除快取資料</button>
 					</div>
 				</div>
 			</section>
