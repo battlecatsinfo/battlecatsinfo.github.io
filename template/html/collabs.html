@@ -36,6 +36,15 @@
 		text-align: center;
 		padding-top: 0.5em;
 	}
+	#menu_list li {
+		list-style-position: outside;
+		margin-left: 2em;
+		margin-bottom: 0.35em;
+	}
+	#menu_list a {
+		display: inline-block;
+		vertical-align: top;
+	}
 	</style>
 {{/inline}}
 
@@ -45,7 +54,12 @@
 		<ol id="menu_list">
 			{{#each nav_menu as |menu|}}
 			<li>
-				<a href="{{menu.path}}">{{menu.name}}</a>
+				<a href="{{menu.path}}">
+					{{menu.name}}
+					{{#if (and menu.jp_name (op menu.jp_name '!==' menu.name))}}
+					<span class="ss-sub">{{menu.jp_name}}</span>
+					{{/if}}
+				</a>
 			</li>
 			{{/each}}
 		</ol>

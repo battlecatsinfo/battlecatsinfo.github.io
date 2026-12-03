@@ -69,13 +69,13 @@
 	<h1 style="font-size:1.5em;text-align:center;margin: 1em;">
 		{{#with collab as |collab|}}
 		{{#if collab.tw_name}}
-		{{collab.tw_name}}<br>
+		{{collab.tw_name}}
 		{{/if}}
 		{{#if (and collab.jp_name (op collab.jp_name '!==' collab.tw_name))}}
-		<small>{{collab.jp_name}}</small><br>
+		<span class="ss-sub">{{collab.jp_name}}</span>
 		{{/if}}
 		{{#if (and collab.en_name (op collab.en_name '!==' collab.tw_name) (op collab.en_name '!==' collab.jp_name))}}
-		<small>{{collab.en_name}}</small><br>
+		<span class="ss-sub">{{collab.en_name}}</span>
 		{{/if}}
 		{{/with}}
 	</h1>
@@ -88,6 +88,9 @@
 		{{#each pools as |pool|}}
 		<a target="_blank" style="display:block;text-align:center;" href="/gacha/{{pool.path}}.html">
 			{{pool.tw_name}}
+			{{#if (and pool.jp_name (op pool.jp_name '!==' pool.tw_name))}}
+			<span class="ss-sub-large">{{pool.jp_name}}</span>
+			{{/if}}
 			<img class="I" src="{{pool.img}}" width="{{pool.width}}" height="{{pool.height}}" loading="lazy">
 		</a>
 		{{/each}}
@@ -136,7 +139,7 @@
 				<tbody>
 				{{#each stages as |stage|}}
 					<tr>
-						<td><a href="/stage.html?s={{stage.stage}}" target="_blank">{{stage.name}}</a></td>
+						<td><a href="/stage.html?s={{stage.stage}}" target="_blank">{{stage.name}}{{#if stage.jp_name}}<span class="ss-sub-large">{{stage.jp_name}}</span>{{/if}}</a></td>
 						<td>{{stage.len}}</td>
 						<td>{{stage.stars.[0]}}</td>
 						<td>{{stage.stars.[1]}}</td>

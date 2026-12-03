@@ -150,6 +150,7 @@ module.exports = class extends RewardSiteGenerator {
 			gachas.push({
 				path,
 				name: pool.tw_name,
+				jp_name: pool.jp_name,
 				img: pool.img,
 				width,
 				height,

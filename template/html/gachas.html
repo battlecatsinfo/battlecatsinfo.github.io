@@ -54,7 +54,12 @@
 
 	{{#each gachas as |gacha|}}
 	<h2 id="{{sum @index 1}}">
-		<a class="B" href="{{gacha.path}}" target="_blank">{{gacha.name}}</a>
+		<a class="B" href="{{gacha.path}}" target="_blank">
+			{{gacha.name}}
+			{{#if (and gacha.jp_name (op gacha.jp_name '!==' gacha.name))}}
+			<span class="ss-sub">{{gacha.jp_name}}</span>
+			{{/if}}
+		</a>
 	</h2>
 	<a class="B" href="{{gacha.path}}">
 		<img class="A" src="{{gacha.img}}" loading="lazy" width="{{gacha.width}}" height="{{gacha.height}}">

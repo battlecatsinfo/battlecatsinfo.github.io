@@ -126,15 +126,21 @@ class UnitPage {
 		const catNames = this.cat.forms.map(x => x.name).filter(x => x).join(' → ');
 
 		if (layout !== 2) {
-			document.getElementById('ch_name').textContent = catNames;
-			document.getElementById('jp_name').textContent = catNamesJp;
+			const nameEl = document.getElementById('ch_name');
+			nameEl.textContent = catNames || catNamesJp;
+			if (catNames && catNamesJp) {
+				const jpName = document.createElement('span');
+				jpName.className = 'ss-sub';
+				jpName.textContent = catNamesJp;
+				nameEl.appendChild(jpName);
+			}
 		}
 
 		this.renderForms();
 
 		document.getElementById('loader').style.display = 'none';
 		document.getElementById('main').style.display = 'block';
-		document.title = catNames.replaceAll(' → ', ' ') + ' - 貓咪資訊';
+		document.title = (catNames || catNamesJp).replaceAll(' → ', ' ') + ' - 貓咪資訊';
 
 		this.renderDropdown();
 	}

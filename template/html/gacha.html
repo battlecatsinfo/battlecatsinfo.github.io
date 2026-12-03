@@ -130,13 +130,13 @@
 	<h1 style="font-size:1.5em;">
 		{{#with pool as |pool|}}
 		{{#if pool.tw_name}}
-		{{pool.tw_name}}<br>
+		{{pool.tw_name}}
 		{{/if}}
 		{{#if (and pool.jp_name (op pool.jp_name '!==' pool.tw_name))}}
-		<small>{{pool.jp_name}}</small><br>
+		<span class="ss-sub">{{pool.jp_name}}</span>
 		{{/if}}
 		{{#if (and pool.en_name (op pool.en_name '!==' pool.tw_name) (op pool.en_name '!==' pool.jp_name))}}
-		<small>{{pool.en_name}}</small><br>
+		<span class="ss-sub">{{pool.en_name}}</span>
 		{{/if}}
 		{{/with}}
 	</h1>

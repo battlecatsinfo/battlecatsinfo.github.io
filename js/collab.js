@@ -24,6 +24,14 @@ module.exports = class extends RewardSiteGenerator {
 			return rv;
 		}, {});
 
+		this.mapNamesJp = mapTable.reduce((rv, entry, i) => {
+			let {id, name_tw, name_jp} = entry;
+			id = parseInt(id, 36);
+			if (name_tw && name_jp && name_tw !== name_jp)
+				rv[id] = name_jp;
+			return rv;
+		}, {});
+
 		this.mapStars = mapTable.reduce((rv, entry, i) => {
 			let {id, stars} = entry;
 			id = parseInt(id, 36);
@@ -91,6 +99,7 @@ module.exports = class extends RewardSiteGenerator {
 			navMenu.push({
 				path: fn,
 				name: collab.tw_name,
+				jp_name: collab.jp_name,
 			});
 			if (collab['stages']) {
 				collabStages.push({
@@ -122,6 +131,7 @@ module.exports = class extends RewardSiteGenerator {
 				const [A, B] = s.split('-');
 				const m = parseInt(A, 10) * 1000 + parseInt(B, 10);
 				const name = this.mapNames[m];
+				const jp_name = this.mapNamesJp[m];
 				const stars = this.mapStars[m] ?
 						(this.mapStars[m]).split(',').map(x => parseInt(x, 10) / 100) :
 						[];
@@ -151,6 +161,7 @@ module.exports = class extends RewardSiteGenerator {
 				return {
 					stage: s,
 					name,
+					jp_name,
 					len,
 					stars,
 					rewards,

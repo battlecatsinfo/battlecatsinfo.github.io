@@ -166,7 +166,14 @@ class EnemyStatsTable {
 		if (setTitle) {
 			document.title = title;
 		}
-		document.getElementById('enemy-id').textContent = title;
+		const enemyIdEl = document.getElementById('enemy-id');
+		enemyIdEl.textContent = this.enemy.name || this.enemy.jpName || '?';
+		if (this.enemy.name && this.enemy.jpName) {
+			const jpName = document.createElement('span');
+			jpName.className = 'ss-sub-large';
+			jpName.textContent = this.enemy.jpName;
+			enemyIdEl.appendChild(jpName);
+		}
 		const traits = [];
 		for (let x = 1, i = 0; x <= TB_LAST; x <<= 1, i++) {
 			if (this.enemy.trait & x) {
