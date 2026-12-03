@@ -9,6 +9,7 @@ const sources = [
 	'menu.css',
 
 	'index.html',
+	'404.html',
 	'unit.html',
 	'enemy.html',
 	'esearch.html',

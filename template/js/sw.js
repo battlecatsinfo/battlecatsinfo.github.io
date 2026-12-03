@@ -8,11 +8,19 @@ const CACHE_NAME = `battlecatsinfo-v${DEPLOYMENT_ID}-${APP_VERSION}`;
 // App shell: static assets that rarely change between deployments.
 // These are precached on install for offline support.
 //
-// Note: HTML/JS/CSS pages are deliberately NOT precached —
+// Note: Most HTML/JS/CSS pages are deliberately NOT precached —
 // this site's real data lives in the IndexedDB, which is only seeded by the
 // one-shot data files below.  A cached shell with no data would just render
-// blank pages, so only these durable assets are worth caching.
+// blank pages, so only these durable assets, the home page shell, and the
+// offline 404 fallback page are precached.
+const OFFLINE_PAGE = '/404.html';
 const PRECACHE_URLS = [
+	'/index.html',
+	'/dracula.css',
+	'/w3.css',
+	'/common.js',
+	'/navbar.js',
+	OFFLINE_PAGE,
 	'/manifest.json',
 	'/favicon.ico',
 	'/favicon-16x16.png',
@@ -136,8 +144,12 @@ self.addEventListener('fetch', (event) => {
 		caches.open(CACHE_NAME).then((cache) => {
 			// Strip query string — it has no effect on these static
 			// responses, so normalise the URL to avoid duplicate cache entries.
+			// Also normalise '/' to '/index.html' so both hit the same cache entry.
 			const cacheUrl = new URL(event.request.url);
 			cacheUrl.search = '';
+			if (cacheUrl.origin === self.location.origin && cacheUrl.pathname === '/') {
+				cacheUrl.pathname = '/index.html';
+			}
 			const cacheKey = new Request(cacheUrl);
 
 			return cache.match(cacheKey).then((cachedResponse) => {
@@ -151,6 +163,18 @@ self.addEventListener('fetch', (event) => {
 						cache.put(cacheKey, networkResponse.clone());
 					}
 					return networkResponse;
+				}).catch((err) => {
+					// When offline and the page is not cached, return the precached
+					// 404 page for document navigation requests.
+					if (event.request.mode === 'navigate') {
+						return cache.match(OFFLINE_PAGE).then((offlineResponse) => {
+							if (offlineResponse) {
+								return offlineResponse;
+							}
+							throw err;
+						});
+					}
+					throw err;
 				});
 			});
 		}),

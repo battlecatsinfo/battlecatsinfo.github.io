@@ -1,0 +1,88 @@
+{{#> blank.html}}
+
+{{#*inline "title"}}離線中{{/inline}}
+
+{{#*inline "styles-inline"}}
+<style>
+	* {
+		box-sizing: border-box;
+	}
+	html, body {
+		margin: 0;
+		height: 100%;
+	}
+	body {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 24px;
+		font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+		background-color: #ffffff;
+		color: #222222;
+		text-align: center;
+	}
+	main {
+		max-width: 420px;
+	}
+	.kaomoji {
+		font-size: clamp(2.5rem, 10vw, 4rem);
+		line-height: 1.2;
+		margin: 0 0 20px;
+		letter-spacing: 0.04em;
+		user-select: none;
+	}
+	h1 {
+		font-size: 1.5rem;
+		font-weight: 600;
+		margin: 0 0 12px;
+	}
+	p {
+		font-size: 1rem;
+		line-height: 1.6;
+		margin: 0 0 24px;
+		color: #666666;
+	}
+	.home-btn {
+		display: inline-block;
+		padding: 10px 24px;
+		border-radius: 6px;
+		background-color: #4caf50;
+		color: #ffffff;
+		text-decoration: none;
+		font-size: 1rem;
+		font-weight: 500;
+		transition: background-color 0.15s ease;
+	}
+	.home-btn:hover {
+		background-color: #009688;
+	}
+	@media (prefers-color-scheme: dark) {
+		body {
+			background-color: #282a36;
+			color: #f8f8f2;
+		}
+		p {
+			color: #b4b9d1;
+		}
+		.home-btn {
+			background-color: #44475a;
+			color: #50fa7b;
+		}
+		.home-btn:hover {
+			background-color: #6272a4;
+			color: #f8f8f2;
+		}
+	}
+</style>
+{{/inline}}
+
+{{#*inline "content"}}
+<main>
+	<div class="kaomoji" aria-hidden="true">(=；ェ；=)</div>
+	<h1>你目前已經離線</h1>
+	<p>這個頁面尚未快取，請在恢復網路連線後重新載入。</p>
+	<a class="home-btn" href="/index.html">回主頁</a>
+</main>
+{{/inline}}
+
+{{/blank.html}}
