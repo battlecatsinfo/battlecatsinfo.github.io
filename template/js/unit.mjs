@@ -516,6 +516,14 @@ class Unit {
 		return this.info.jpName;
 	}
 
+	get enName() {
+		return this.info.enName;
+	}
+
+	get krName() {
+		return this.info.krName;
+	}
+
 	get desc() {
 		return this.info.desc;
 	}

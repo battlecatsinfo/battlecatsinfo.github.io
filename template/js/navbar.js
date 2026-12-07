@@ -33,39 +33,23 @@
 				import('./search.mjs'),
 				import('./common.mjs'),
 			]).then(async ([searchMod, common]) => {
-				const loadStore = async (storeName, src) => {
-					const Store = class extends common.AutoIdb {
-						static storeName = storeName;
-						static src = src;
-					};
-					const db = await Store.open();
-					try {
-						return await Store.getAll(db);
-					} finally {
-						db.close();
-					}
-				};
-
-				const [cats, enemies, maps, stages, catTranslations, enemyTranslations, stageTranslations, gachaData, collabData] = await Promise.all([
-					loadStore('cats', '/cat.json'),
-					loadStore('enemy', '/enemy.json'),
-					loadStore('map', '/map.json'),
-					loadStore('stage', '/stage.json'),
-					loadStore('tcat', '/tcat.json'),
-					loadStore('tenemy', '/tenemy.json'),
-					loadStore('tstage', '/tstage.json'),
+				const [cats, enemies, maps, stages, gachaData, collabData] = await Promise.all([
+					common.loadAutoStore('cats', '/cat.json'),
+					common.loadAutoStore('enemy', '/enemy.json'),
+					common.loadAutoStore('map', '/map.json'),
+					common.loadAutoStore('stage', '/stage.json'),
 					common.loadScheme('gacha_search', ['gachas']),
 					common.loadScheme('collab_search', ['collabs']),
 				]);
 				return {
 					TextSearcher: searchMod.TextSearcher,
+					searchFields: searchMod.searchFields,
+					matchesCat: searchMod.matchesCat,
+					matchesIdOrSearch: searchMod.matchesIdOrSearch,
 					cats,
 					enemies,
 					maps,
 					stages,
-					catTranslations: new Map(catTranslations.map(item => [item.i, item])),
-					enemyTranslations,
-					stageTranslations,
 					gachas: gachaData.gachas,
 					collabs: collabData.collabs,
 				};
@@ -193,13 +177,13 @@
 		try {
 			const {
 				TextSearcher,
+				searchFields,
+				matchesCat,
+				matchesIdOrSearch,
 				cats,
 				enemies,
 				maps,
 				stages,
-				catTranslations,
-				enemyTranslations,
-				stageTranslations,
 				gachas,
 				collabs,
 			} = await loadSearchData();
@@ -207,37 +191,14 @@
 				return;
 			}
 
-			const searcher = new TextSearcher(q, {
-				fields: [['name', 'zh-tw'], ['nameJp', 'ja'], ['en', 'en'], ['kr', 'ko']],
-			});
-			const translationSearcher = new TextSearcher(q, {
-				fields: [['tw', 'zh-tw'], ['jp', 'ja'], ['en', 'en'], ['kr', 'ko']],
-			});
-			const catsFound = cats.filter(cat =>
-				(catTranslations.has(cat.i) && translationSearcher.search(catTranslations.get(cat.i))) || cat.forms.some(form =>
-					searcher.search({name: form.name, nameJp: form.jpName}),
-				),
-			);
-			const matchedEnemyNames = new Set(enemyTranslations
-				.filter(item => translationSearcher.search(item))
-				.flatMap(item => [item.tw, item.jp])
-				.filter(Boolean));
-			const enemiesFound = enemies.filter(enemy =>
-				searcher.search(enemy) || matchedEnemyNames.has(enemy.name) || matchedEnemyNames.has(enemy.jpName),
-			);
-			const matchedStageNames = new Set(stageTranslations
-				.filter(item => translationSearcher.search(item))
-				.flatMap(item => [item.tw, item.jp])
-				.filter(Boolean));
-			const mapsFound = maps.filter(map =>
-				searcher.search(map) || matchedStageNames.has(map.name) || matchedStageNames.has(map.nameJp),
-			);
-			const stagesFound = stages.filter(stage =>
-				searcher.search(stage) || matchedStageNames.has(stage.name) || matchedStageNames.has(stage.nameJp),
-			);
-			const gachaSearcher = new TextSearcher(q, {
-				fields: [['tw_name', 'zh-tw'], ['jp_name', 'ja'], ['en_name', 'en']],
-			});
+			const catSearcher = new TextSearcher(q, {fields: searchFields.cat});
+			const enemySearcher = new TextSearcher(q, {fields: searchFields.enemy});
+			const stageSearcher = new TextSearcher(q, {fields: searchFields.stage});
+			const catsFound = cats.filter(cat => matchesCat(cat, catSearcher));
+			const enemiesFound = enemies.filter(enemy => matchesIdOrSearch(enemy, enemySearcher));
+			const mapsFound = maps.filter(map => stageSearcher.search(map));
+			const stagesFound = stages.filter(stage => stageSearcher.search(stage));
+			const gachaSearcher = new TextSearcher(q, {fields: searchFields.gacha});
 			const gachasFound = gachas.filter(item => gachaSearcher.search(item));
 			const collabsFound = collabs.filter(item => gachaSearcher.search(item));
 
@@ -260,8 +221,8 @@
 				const stageId = item.id % 1000;
 				return {
 					href: `/stage.html?s=${categoryId}-${mapId}${isMap ? '' : `-${stageId}`}`,
-					main: item.name || item.nameJp || `#${item.id}`,
-					sub: item.nameJp || '',
+					main: item.name || item.jpName || `#${item.id}`,
+					sub: item.jpName || '',
 				};
 			});
 			appendSection('轉蛋', '/gachas.html', gachasFound, item => ({

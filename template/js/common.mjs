@@ -287,6 +287,19 @@ class SchemeIdb extends AutoIdb {
 	}
 }
 
+async function loadAutoStore(storeName, src) {
+	const Store = class extends AutoIdb {
+		static storeName = storeName;
+		static src = src;
+	};
+	const db = await Store.open();
+	try {
+		return db._data ? Object.values(db._data) : await Store.getAll(db);
+	} finally {
+		db.close();
+	}
+}
+
 async function loadScheme(domain, fields) {
 	const db = await SchemeIdb.open(domain);
 	try {
@@ -703,6 +716,7 @@ export {
 	IdbBase,
 	Idb,
 	AutoIdb,
+	loadAutoStore,
 	loadScheme,
 	config,
 	toggleTheme,

@@ -1,6 +1,6 @@
 import {numStr, numStrT, round, pagination} from './common.mjs';
 import {loadAllEnemies} from './unit.mjs';
-import {TextSearcher} from './search.mjs';
+import {TextSearcher, matchesIdOrSearch, searchFields} from './search.mjs';
 
 const filterExprEl = document.getElementById('filter-expr');
 const sortExprEl = document.getElementById('sort-expr');
@@ -42,11 +42,10 @@ function filterByNameOrId(results) {
 	const key = nameSearchEl.value.toLowerCase().trim();
 	if (!key)
 		return results;
-	const qid = /^\d+$/.test(key) ? parseInt(key, 10) : null;
-	const searcher = new TextSearcher(key);
+	const searcher = new TextSearcher(key, {fields: searchFields.enemy});
 	return results.filter(result => {
 		const f = result[1];
-		return (f.id === qid) || searcher.search(f);
+		return matchesIdOrSearch(f, searcher, f.id);
 	});
 }
 

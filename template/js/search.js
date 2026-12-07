@@ -1,6 +1,6 @@
 import {config, numStr, numStrT, round, pagination} from './common.mjs';
 import {loadAllCats} from './unit.mjs';
-import {TextSearcher} from './search.mjs';
+import {TextSearcher, matchesIdOrSearch, matchesCat, searchFields} from './search.mjs';
 
 const oriExpr = document.getElementById('ori-expr');
 const filterExpr = document.getElementById("filter-expr");
@@ -61,22 +61,15 @@ function filterByNameOrId(results) {
 	const key = nameSearchEl.value.toLowerCase().trim();
 	if (!key)
 		return results;
-	const qid = /^\d+$/.test(key) ? parseInt(key, 10) : null;
-	const searcher = new TextSearcher(key);
+	const searcher = new TextSearcher(key, {fields: searchFields.cat});
 
 	if (formSelect === 0) {
-		return results.filter(result => {
-			const f = result[1];
-			return (f.id === qid) || searcher.search(f);
-		});
+		return results.filter(result => matchesIdOrSearch(result[1], searcher, result[1].id));
 	}
 
 	const cats = new Set(results.map(r => r[1].base));
 	for (const cat of cats) {
-		if (!(
-			cat.id === qid ||
-			cat.forms.some(f => searcher.search(f))
-		)) {
+		if (!matchesCat(cat, searcher)) {
 			cats.delete(cat);
 		}
 	}

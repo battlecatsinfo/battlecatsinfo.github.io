@@ -1,6 +1,6 @@
 import {loadScheme, config} from './common.mjs';
 import {loadAllCats, units_scheme} from './unit.mjs';
-import {TextSearcher} from './search.mjs';
+import {TextSearcher, matchesCat, searchFields} from './search.mjs';
 const {limited_cats, cat_guide_ids} = await loadScheme('units', ['limited_cats', 'cat_guide_ids']);
 
 const favList = new Set(config.starCats.map(x => x.id));
@@ -497,24 +497,12 @@ function favorite(e) {
 		catsEl.textContent = '';
 		lastRarity = null;
 		if (!q) return;
-		let digit = q.length >= 1;
-		for (const c of q) {
-			let x = c.codePointAt(0);
-			(x < 48 || 57 < x) && (digit = false);
-		}
-		if (digit) {
-			const x = cats[parseInt(q)];
-			x && (found = true, addUnit(x, false));
-		}
-		const searcher = new TextSearcher(q);
+		const searcher = new TextSearcher(q, {fields: searchFields.cat});
 		for (let i = 0; i < cats.length; ++i) {
 			const c = cats[i];
-			for (let f of c.forms) {
-				if (searcher.search(f)) {
-					addUnit(c, false);
-					found = true;
-					break;
-				}
+			if (matchesCat(c, searcher)) {
+				addUnit(c, false);
+				found = true;
 			}
 		}
 		if (!found)

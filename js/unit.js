@@ -1,5 +1,5 @@
 const {SiteGenerator} = require('./base.js');
-const {normalizePath} = require('./util.js');
+const {normalizePath, findTranslations} = require('./util.js');
 
 const littleCats = new Set([209, 210, 211, 245, 246, 247, 311, 312, 313]);
 const basicCats = new Set([0, 1, 2, 3, 4, 5, 6, 7, 8, 643]);
@@ -9,6 +9,8 @@ module.exports = class extends SiteGenerator {
 		const catTable = this.parseTsv(this.load('cat.tsv'));
 		const catstatTable = this.parseTsv(this.load('catstat.tsv'));
 		const enemyTable = this.parseTsv(this.load('enemy.tsv'));
+		const catTranslations = this.parseTsv(this.load('tcat.tsv'));
+		const enemyTranslations = this.parseTsv(this.load('tenemy.tsv'));
 		const pools = JSON.parse(this.load('pools.json'));
 		const collabs = JSON.parse(this.load('collab.json')).collabs;
 		const gachaScheme = JSON.parse(this.load('gacha_scheme.json'));
@@ -18,12 +20,12 @@ module.exports = class extends SiteGenerator {
 			return rv;
 		}, new Set());
 
-		this.generateCats({catTable, catstatTable, pools, collabs, gachaScheme, categoryUnits});
-		this.generateEnemy({enemyTable});
+		this.generateCats({catTable, catstatTable, catTranslations, pools, collabs, gachaScheme, categoryUnits});
+		this.generateEnemy({enemyTable, enemyTranslations});
 		this.generateDataFiles({catTable});
 	}
 
-	generateCats({catTable, catstatTable, pools, collabs, gachaScheme, categoryUnits}) {
+	generateCats({catTable, catstatTable, catTranslations, pools, collabs, gachaScheme, categoryUnits}) {
 		// format cats
 		const cats = catTable.map((cat, i) => {
 			const [obtn, collab] = this.generateObtain({id: i, cat, pools, collabs, gachaScheme, categoryUnits});
@@ -55,10 +57,15 @@ module.exports = class extends SiteGenerator {
 		});
 
 		for (const form of catstatTable) {
+			const translations = catTranslations[form.id] || {};
+			const enName = (translations.en || '').split('|')[cats[form.id].forms.length] || undefined;
+			const krName = (translations.kr || '').split('|')[cats[form.id].forms.length] || undefined;
 			cats[form.id].forms.push({
 				lvc: cats[form.id].forms.length,
 				name: form.name_tw,
 				jpName: form.name_jp,
+				enName,
+				krName,
 				price: form.price,
 				desc: form.description,
 				hp: Number(form.health_point),
@@ -250,13 +257,16 @@ module.exports = class extends SiteGenerator {
 		return undefined;
 	}
 
-	generateEnemy({enemyTable}) {
+	generateEnemy({enemyTable, enemyTranslations}) {
 		// format enemies
 		const enemies = enemyTable.map(enemy => {
+			const translations = findTranslations(enemyTranslations, enemy.name_tw, enemy.name_jp);
 			return {
 				i: Number(enemy.id),
 				name: enemy.name_tw,
 				jpName: enemy.name_jp,
+				enName: translations.enName || enemy.name_fandom || undefined,
+				krName: translations.krName,
 				fandom: enemy.name_fandom,
 				desc: enemy.description,
 				hp: Number(enemy.health_point),

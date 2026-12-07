@@ -1,6 +1,6 @@
 import * as Stage from './stage.mjs';
 import {loadAllEnemies} from './unit.mjs';
-import {TextSearcher} from './search.mjs';
+import {TextSearcher, searchFields} from './search.mjs';
 
 const chapterSel = document.getElementById('chapter');
 const slotsDiv = document.getElementById('enemy-slots');
@@ -27,7 +27,7 @@ let sortCol = null; // null | 'energy'
 async function getMapName(mapId) {
 	if (mapId in mapNameCache) return mapNameCache[mapId];
 	const map = await Stage.getMap(mapId);
-	return (mapNameCache[mapId] = map ? (map.name || map.nameJp || QQ) : QQ);
+	return (mapNameCache[mapId] = map ? (map.name || map.jpName || QQ) : QQ);
 }
 
 function computeEnergy(stage) {
@@ -81,7 +81,7 @@ function renderTable() {
 		const tdName = tr.appendChild(document.createElement('td'));
 		const a = tdName.appendChild(document.createElement('a'));
 		a.href = `/stage.html?s=${mc}-${sm}-${st}`;
-		a.textContent = stage.name || stage.nameJp || QQ;
+		a.textContent = stage.name || stage.jpName || QQ;
 		a.target = '_blank';
 
 		const tdEnemies = tr.appendChild(document.createElement('td'));
@@ -180,11 +180,7 @@ function makeSlot(index) {
 		const usedIds = new Set(
 			Array.from(slotsDiv.children).map(s => s.getEnemyId()).filter(id => id !== null),
 		);
-		const searcher = new TextSearcher(q, {fields: [
-			['name', 'zh-tw'],
-			['jpName', 'ja'],
-			['fandom', 'en'],
-		]});
+		const searcher = new TextSearcher(q, {fields: searchFields.enemy});
 		const hits = (q ? candidates.filter(e =>
 			!usedIds.has(e.id) && searcher.search(e),
 		) : candidates.filter(e => !usedIds.has(e.id)));

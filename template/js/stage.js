@@ -3,7 +3,7 @@ import * as Stage from './stage.mjs';
 import {loadAllRewards} from './reward.mjs';
 import {EnemyIdb, loadCat, loadAllCats, catEnv, loadEnemy} from './unit.mjs';
 import {EnemyStatsTable} from "./enemy_stat_table.mjs";
-import {TextSearcher} from './search.mjs';
+import {TextSearcher, searchFields} from './search.mjs';
 
 const loader = document.getElementById('loader');
 
@@ -77,7 +77,7 @@ function fromV(s) {
 }
 
 function namefor(v) {
-	return v.name || v.nameJp || QQ;
+	return v.name || v.jpName || QQ;
 }
 
 function createReward(tr, v) {
@@ -198,7 +198,7 @@ async function search_mapflag(flag) {
 			a.href = `/stage.html?s=${mc}`;
 			a.onclick = onStageAnchorClick;
 			const a2 = tr.appendChild(document.createElement('td')).appendChild(document.createElement('a'));
-			a2.textContent = v.name || v.nameJp;
+			a2.textContent = v.name || v.jpName;
 			a2.href = a.href + '-' + sm;
 			a2.onclick = onStageAnchorClick;
 		}
@@ -227,7 +227,7 @@ async function search_costmulti() {
 			a.href = `/stage.html?s=${mc}`;
 			a.onclick = onStageAnchorClick;
 			const a2 = tr.appendChild(document.createElement('td')).appendChild(document.createElement('a')); // stage
-			a2.textContent = v.name || v.nameJp;
+			a2.textContent = v.name || v.jpName;
 			a2.href = a.href + '-' + sm;
 			a2.onclick = onStageAnchorClick;
 			tr.appendChild(document.createElement('td')).textContent = v.costmulti;
@@ -260,7 +260,7 @@ async function search_stageflag(flag) {
 			a.href = `/stage.html?s=${mc}-${sm}`;
 			a.onclick = onStageAnchorClick;
 			const a2 = tr.appendChild(document.createElement('td')).appendChild(document.createElement('a'));
-			a2.textContent = v.name || v.nameJp;
+			a2.textContent = v.name || v.jpName;
 			a2.href = a.href + '-' + st;
 			a2.onclick = onStageAnchorClick;
 		}
@@ -292,7 +292,7 @@ async function search_enemy(T) {
 			a.href = `/stage.html?s=${mc}-${sm}`;
 			a.onclick = onStageAnchorClick;
 			const a2 = tr.appendChild(document.createElement('td')).appendChild(document.createElement('a'));
-			a2.textContent = v.name || v.nameJp;
+			a2.textContent = v.name || v.jpName;
 			a2.href = a.href + '-' + st;
 			a2.onclick = onStageAnchorClick;
 		}
@@ -332,7 +332,7 @@ async function search_gold() { // CatCPU fast clear disabled
 			a.href = `/stage.html?s=${mc}`;
 			a.onclick = onStageAnchorClick;
 			const a2 = tr.appendChild(document.createElement('td')).appendChild(document.createElement('a'));
-			a2.textContent = v.name || v.nameJp;
+			a2.textContent = v.name || v.jpName;
 			a2.href = a.href + '-' + sm;
 			a2.onclick = onStageAnchorClick;
 		}
@@ -368,7 +368,7 @@ async function search_reward(r) {
 					const st = v.id % 1000;
 					const sm = ~~((v.id - mc * 1000000) / 1000);
 					const a2 = tr.appendChild(document.createElement('td')).appendChild(document.createElement('a'));
-					a2.textContent = v.name || v.nameJp;
+					a2.textContent = v.name || v.jpName;
 					a2.href = `/stage.html?s=${mc}-${sm}-${st}`;
 					a2.onclick = onStageAnchorClick;
 					tr.appendChild(document.createElement('td')).textContent = createEnergy(v.energy);
@@ -741,13 +741,13 @@ async function refresh_1(sts) {
 			_map = map;
 		let name;
 		if (stageL) {
-			const jp = map.nameJp;
+			const jp = map.jpName;
 			if (stageL == 1)
 				name = jp || QQ;
 			else
 				name = [map.name, jp].filter(x => x).join('/');
 		} else {
-			name = map.name || map.nameJp || QQ;
+			name = map.name || map.jpName || QQ;
 		}
 
 		// auto map indices
@@ -780,13 +780,13 @@ async function process_2(stageIdx) {
 		if (c === stageIdx)
 			_stage = stage;
 		if (stageL) {
-			const jp = stage.nameJp;
+			const jp = stage.jpName;
 			if (stageL == 1)
 				o.textContent = jp || QQ;
 			else
 				o.textContent = [stage.name, jp].filter(x => x).join('/');
 		} else {
-			o.textContent = stage.name || stage.nameJp || QQ;
+			o.textContent = stage.name || stage.jpName || QQ;
 		}
 		c += 1;
 	}
@@ -915,12 +915,12 @@ async function render_stage() {
 
 	if (info1.dataset.maps) {
 		stName.textContent = [info2.name || QQ, info3.name || QQ].join(" - ");
-		stName2.textContent = [info2.nameJp || QQ, info3.nameJp || QQ].join(" - ");
+		stName2.textContent = [info2.jpName || QQ, info3.jpName || QQ].join(" - ");
 	} else {
 		stName.textContent = [info1.textContent || QQ, info2.name || QQ, info3.name || QQ].join(" - ");
-		stName2.textContent = [info1.dataset.nameJp || QQ, info2.nameJp || QQ, info3.nameJp || QQ].join(" - ");
+		stName2.textContent = [info1.dataset.nameJp || QQ, info2.jpName || QQ, info3.jpName || QQ].join(" - ");
 	}
-	document.title = (info2.name || info2.nameJp || QQ) + ' - ' + (info3.name || info3.nameJp || QQ);
+	document.title = (info2.name || info2.jpName || QQ) + ' - ' + (info3.name || info3.jpName || QQ);
 
 	const stars_tr = document.getElementById("stars-tr");
 	if (stars_tr)
@@ -1435,7 +1435,7 @@ function add_result_stage(id, name) {
 	a.onclick = onStageAnchorClick;
 	const groupName = M1.children[mc].textContent;
 	Stage.getMap(mc * 1000 + sm).then(map => {
-		a.innerHTML = groupName + ' - ' + namefor(map) + ' - ' + name;
+		a.innerHTML = escapeHTML(groupName) + ' - ' + escapeHTML(namefor(map)) + ' - ' + name;
 	});
 }
 
@@ -1447,7 +1447,16 @@ function add_result_map(id, name) {
 	a.href = `/stage.html?s=${mc}-${sm}`;
 	a.id = id;
 	a.onclick = onStageAnchorClick;
-	a.innerHTML = M1.children[mc].textContent + ' - ' + name;
+	a.innerHTML = escapeHTML(M1.children[mc].textContent) + ' - ' + name;
+}
+
+function escapeHTML(text) {
+	return String(text).replace(/[&<>"]/g, char => ({
+		'&': '&amp;',
+		'<': '&lt;',
+		'>': '&gt;',
+		'"': '&quot;',
+	})[char]);
 }
 
 async function doSearch(t) {
@@ -1462,11 +1471,7 @@ async function doSearch(t) {
 	search_result.textContent = '';
 	const searcher = new TextSearcher(v, {
 		withDetails: true,
-		matchCase: true,
-		fields: [
-			['name', 'zh-tw'],
-			['nameJp', 'ja'],
-		],
+		fields: searchFields.stage,
 	});
 	for await (const stage of Stage.forEachStage()) {
 		const hit = searcher.search(stage);

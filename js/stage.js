@@ -1,43 +1,48 @@
 const {SiteGenerator} = require('./base.js');
+const {findTranslations} = require('./util.js');
 
 module.exports = class extends SiteGenerator {
 	run() {
 		const mapTable = this.parseTsv(this.load('map.tsv'));
 		const stageTable = this.parseTsv(this.load('stage.tsv'));
+		const stageTranslations = this.parseTsv(this.load('tstage.tsv'));
 
 		const stageScheme = JSON.parse(this.load('stage_scheme.json'));
 		const gachaScheme = JSON.parse(this.load('gacha_scheme.json'));
 		const ototo = JSON.parse(this.load('ototo.json'));
 		const combosScheme = JSON.parse(this.load('combos_scheme.json'));
 
-		this.generateDataFiles({mapTable, stageTable, stageScheme, gachaScheme, ototo, combosScheme});
+		this.generateDataFiles({mapTable, stageTable, stageTranslations, stageScheme, gachaScheme, ototo, combosScheme});
 		this.generatePages({stageScheme});
 		this.generateCrown({mapTable, stageScheme});
 		this.generateMaterials({mapTable, stageTable});
 		this.generateDifficulty({stageTable});
 	}
 
-	generateDataFiles({mapTable, stageTable, stageScheme, gachaScheme, ototo, combosScheme}) {
+	generateDataFiles({mapTable, stageTable, stageTranslations, stageScheme, gachaScheme, ototo, combosScheme}) {
 		const {categories, conditions, material_drops, reset_modes, limit_groups, fixed_lineup, stage_tips} = stageScheme;
 
 		const map = mapTable.reduce((rv, entry, i) => {
 			let name = entry.name_tw || undefined;
-			let nameJp = entry.name_jp || undefined;
+			let jpName = entry.name_jp || undefined;
+			const translations = findTranslations(stageTranslations, entry.name_tw, entry.name_jp);
 
 			const id = parseInt(entry.id, 36);
 
 			// auto number map names
 			if (id >= 17000 && id < 18000) { // Colosseum
-				if (name || nameJp) {
-					name = (name || nameJp) + ' ' + ((id % 1000) + 1).toString();
-					nameJp = (nameJp || name) + ' ' + ((id % 1000) + 1).toString();
+				if (name || jpName) {
+					name = (name || jpName) + ' ' + ((id % 1000) + 1).toString();
+					jpName = (jpName || name) + ' ' + ((id % 1000) + 1).toString();
 				}
 			}
 
 			rv[id] = {
 				id,
 				name,
-				nameJp,
+				jpName,
+				enName: translations.enName,
+				krName: translations.krName,
 				stars: entry.stars ? entry.stars.split(',').map(x => parseInt(x, 10)) : undefined,
 				mapCond: entry.mapcond ? parseInt(entry.mapcond, 36) : undefined,
 				stageCond: entry.stagecond ? parseInt(entry.stagecond, 36) : undefined,
@@ -58,10 +63,13 @@ module.exports = class extends SiteGenerator {
 
 		const stage = stageTable.reduce((rv, entry, i) => {
 			const id = parseInt(entry.id, 36);
+			const translations = findTranslations(stageTranslations, entry.name_tw, entry.name_jp);
 			rv[id] = {
 				id,
 				name: entry.name_tw || undefined,
-				nameJp: entry.name_jp || undefined,
+				jpName: entry.name_jp || undefined,
+				enName: translations.enName,
+				krName: translations.krName,
 				xp: parseInt(entry.xp, 36),
 				hp: parseInt(entry.health, 10),
 				energy: parseInt(entry.energy, 36),

@@ -1,20 +1,11 @@
-import {IdbBase, AutoIdb, translatorStores} from './common.mjs';
+import {loadAutoStore, translatorStores} from './common.mjs';
 import {TextSearcher} from './search.mjs';
 
-let db;
+let translations;
 
-async function loadAllTranslations() {
-	for (const name of translatorStores) {
-		db = await (class extends AutoIdb {
-			static storeName = name;
-			static src = `/${name}.json`;
-		}).open();
-		db._data = null;
-	}
-}
-
-
-await loadAllTranslations();
+translations = Object.fromEntries(await Promise.all(
+	translatorStores.map(async name => [name, await loadAutoStore(name, `/${name}.json`)]),
+));
 
 const searchText = document.getElementById('search-text');
 searchText.focus();
@@ -50,13 +41,12 @@ async function doSearch() {
 			storeNames = [target];
 
 		const searcher = new TextSearcher(v, {
-			matchCase: true,
-			fields: [[lang, lang === 'tw' ? 'zh-tw' : lang]],
+			fields: [lang],
 		});
 		for (const storeName of storeNames) {
 			let first = true;
 
-			for await (const value of IdbBase.forEachValue(db, storeName)) {
+			for (const value of translations[storeName]) {
 				if (!searcher.search(value))
 					continue;
 
@@ -94,7 +84,7 @@ async function doSearch() {
 
 		const storeNames = target === 'all' ? ["tterm"] : [target]; // default to tterm if "All" is selected
 		for (const storeName of storeNames) {
-			for await (const value of IdbBase.forEachValue(db, storeName)) {
+			for (const value of translations[storeName]) {
 				const tr = document.createElement('tr');
 				for (const lang of ['tw', 'jp', 'en', 'kr']) {
 					const td = document.createElement('td');
