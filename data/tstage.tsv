@@ -57,7 +57,7 @@ ITカタコンベ	IT地下墓穴	IT Catacombs	IT카타콤
 にゃんチケ★チャンス！	貓咪券★機會！	Cat Ticket Chance!	냥코티켓★찬스!
 逆襲のカバちゃん	逆襲的河馬將	Siege of Hippoe!	역습의 하마양
 秋だよ運動会！(旧)	秋天運動會！	Autumn = Sports Day	가을은 역시 운동회지!
-勤労感謝スペシャル！	勞動感謝特別活動！	Loving Labour	칼퇴근의 꿈
+勤労感謝スペシャル！	勞動感謝特別活動！	Loving Labor	칼퇴근의 꿈
 なんとクリスマスが来た！	聖誕節居然來了！	Jingle Cat Bell	징글벨 징글벨
 新年、あけました！おめっ...	新年快樂？	Happy New Year ?	오늘도 달린다!
 召喚された福！	被召喚的福！	Ritual Happiness	오컬트 축제
@@ -461,10 +461,10 @@ Weekend～告白リベンジ～	Weekend～再次告白～	Weekend ~Another Confe
 大花火大会開催！	大煙火大會開幕！	Fireworks Spectacular!	대형 불꽃축제
 ここはにゃんこ大商店！			
 第1話 正義のヒーロー参上！	第1話 正義英雄參戰！	Ep. 1: Heroes of Justice!	제1화 정의의 히어로 등장!
-第4話 秘密特訓(旧)	第4話 秘密的特訓	Ep. 4: Secret Training	제4화 비밀 특훈
-第5話 宿敵再び(旧)	第5話 與宿敵重逢	Ep. 5: The Archrivals' Return	제5화 숙적 재회
+第4話 秘密特訓(旧)	第4話 秘密特訓(旧)	第4話 秘密特訓(旧)	第4話 秘密特訓(旧)
+第5話 宿敵再び(旧)	第5話 宿敵再び(旧)	第5話 宿敵再び(旧)	第5話 宿敵再び(旧)
 第6話 襲い来る黒幕	第6話 來襲的黑幕	Ep. 6: An Encroaching Darkness	제6화 덮쳐 오는 흑막
-最終話 悪の終着点(旧)	最終話 邪惡的終點	Finale: Evil's Last Stand	최종화 악의 종착점
+最終話 悪の終着点(旧)	最終話 悪の終着点(旧)	最終話 悪の終着点(旧)	最終話 悪の終着点(旧)
 バースデープレゼント！	生日禮物！	Birthday Present!	생일 선물!
 2025年思い出アルバム	2025回憶相簿	Memories of 2025	2025년 추억 앨범
 2025年最多出演敵ベスト５！	2025年度最多演出敵人前五名！	Top 5 Most Seen Enemies, 2025!	2025 최다 출현 적 베스트 5
@@ -476,11 +476,11 @@ After School～恋文～	After School～情書～	After School: Love Letters	Aft
 After School～恋文～	After School～情書～	After School: Love Letters	After School ~러브레터~
 イースターふしぎ発掘！	復活節秘密好吃驚！	Discover Easter's Wonders!	이스터 수수께끼 발굴!
 1億1111万ダウンロード記念 ハッピープレゼント！	1億1111萬下載紀念HAPPY大禮！	111M Celebration Gifts Galore!	1억 1111만 다운로드 기념! 해피 선물!
-真の平和をかけた戦い			
+真の平和をかけた戦い	賭上真正和平的戰役	Battle for True Peace	진정한 평화를 건 싸움
 パズルで豊作！にゃんこ村			
-第4話 秘密特訓			
-第5話 宿敵再び			
-最終話 悪の終着点			
+第4話 秘密特訓	第4話 秘密的特訓	Ep. 4: Secret Training	제4화 비밀 특훈
+第5話 宿敵再び	第5話 與宿敵重逢	Ep. 5: The Archrivals' Return	제5화 숙적 재회
+最終話 悪の終着点	最終話 邪惡的終點	Finale: Evil's Last Stand	최종화 악의 종착점
 絶・ブルーインパクト	絕・藍色衝擊	Azure Annihilation	블루 더블 임팩트
 ワンチャンス遊技場	逆轉人生遊樂園	Jackpot Junction	한탕 오락실
 夏の終わり、宿題	暑假的最後趕作業	The School Bell Tolls	여름의 끝, 방학 숙제
@@ -866,7 +866,7 @@ New Challenger	New Challenger	New Challenger	New Challenger
 にゃんこ別塔【悪】	喵別塔【惡】	Aku Citadel	악마 냥코별탑
 にゃんこ別塔【古】	喵別塔【古】	Relic Citadel	고대 냥코별탑
 黄金にゃんこ塔	黃金貓咪塔	Golden Tower	황금 냥코탑
-魅惑の堕天楼			
+魅惑の堕天楼	魅惑的墮天樓	Temptation's Tower	매혹의 타천루
 ランキングの間	排行賽會場	Arena of Honor	랭킹의 방
 ランキングの間	排行賽會場	Arena of Honor	랭킹의 방
 ランキングの間	排行賽會場	Arena of Honor	랭킹의 방
@@ -1106,7 +1106,7 @@ Season1 ～学園生活～	Season1～學園生活～	Season 1: School Days	Seaso
 ねこのなつやすみ パラダイス	貓咪的暑假 享樂天堂	Summer Break Cats: Paradise	고양이의 여름 방학 파라다이스
 1億2000万ダウンロード記念 セレブレーション！	1億2000萬下載紀念 大慶祝！	120M Download Celebration!	1억 2000만 다운로드 기념 축하 파티!
 第2話 悪の巨顔	第2話 邪惡的巨顏	Ep. 2: The Face of Evil	제2화 악의 대두
-第3話 黒き貴婦人(旧)	第3話 漆黑的貴婦	Ep. 3: Lady of Darkness	제3화 검은 귀부인
+第3話 黒き貴婦人(旧)	第3話 黒き貴婦人(旧)	第3話 黒き貴婦人(旧)	第3話 黒き貴婦人(旧)
 ことよろにゃ強襲！(ΦωΦ)	今年也請多指教強襲！	A Colossal New Year!	새해 복 강습!
 ネコたちの大逆襲	貓咪們的大逆襲	Horde of Cats	고양이들의 대역습
 強襲！いたずらウッディ			
@@ -1255,7 +1255,7 @@ VS範馬刃牙	VS範馬刃牙	Vs Baki Hanma	VS한마 바키
 偏愛化学実験場	偏愛化學實驗場	Yandere Chemistry	편애 화학 실험장
 シュガーハイランド	糖分超標遊樂園	Six Flans	슈가랜드
 理想郷ビバラメン	完美拉麵烏托邦	Noodle Nirvana	Viva La myun
-ダンシング解放区			
+ダンシング解放区	舞動解放區	Boogie Boroughs	댄싱 해방구
 異次元コロシアム	異次元競技場	Otherworld Colosseum	이차원 콜로세움
 異次元コロシアム	異次元競技場	Otherworld Colosseum	이차원 콜로세움
 異次元コロシアム	異次元競技場	Otherworld Colosseum	이차원 콜로세움
@@ -1285,7 +1285,7 @@ VS範馬刃牙	VS範馬刃牙	Vs Baki Hanma	VS한마 바키
 異次元コロシアム	異次元競技場	Otherworld Colosseum	이차원 콜로세움
 異次元コロシアム	異次元競技場	Otherworld Colosseum	이차원 콜로세움
 異次元コロシアム	異次元競技場	Otherworld Colosseum	이차원 콜로세움
-異次元コロシアム			
+異次元コロシアム	異次元競技場	Otherworld Colosseum	이차원 콜로세움
 にゃんこ道検定 初段	貓咪道檢定 一段	Catclaw Championships Rank 1	냥코도 승단 시험 초단
 にゃんこ道検定 二段	貓咪道檢定 二段	Catclaw Championships Rank 2	냥코도 승단 시험 2단
 にゃんこ道検定 三段	貓咪道檢定 三段	Catclaw Championships Rank 3	냥코도 승단 시험 3단
@@ -2758,7 +2758,7 @@ Be Bee クイーン 超極ムズ	Be Bee Queen 超極難	Be Bee Queen (Merciless)
 悪は決して許さない！	邪惡絕不可饒恕	No Quarter For Evil	악은 절대 용서하지 않겠다!
 木の修行	木之修行	Tree Strike Trial	vs 통나무
 風の修行	風之修行	Wind Slash Trial	vs 강풍
-玉の修行	玉之修行	Iron Orb Trial	vs 구슬
+玉の修行	球之修行	Iron Orb Trial	vs 구슬
 拳の修行	拳之修行	Brute Force Trial	vs 주먹
 愛の修行	愛之修行	Tough Love Trial	with 애정
 手を組んだ二人	強強聯手的兩人	Two Become One	두 괴인의 협공
@@ -2781,7 +2781,7 @@ Be Bee クイーン 超極ムズ	Be Bee Queen 超極難	Be Bee Queen (Merciless)
 希望を纏う大きな影	承載希望的巨影	Shadow of Hope	희망을 두른 거대한 그림자
 交差する猫と闇	交叉線的貓與闇	Clash with Darkness	교차하는 고양이와 어둠
 にゃんこレンジャーよ、永遠に	貓咪戰隊永不滅	Nyanko Rangers Forever!	냥코 레인저여, 영원하라
-祝！13と1/2周年！！	賀！13週年！！	13 Years of Fun!	축! 13주년!!
+祝！13と1/2周年！！	賀！13.5週年！！	13.5 Years of Fun!	축! 13.5주년!!
 春の思い出	春天的回憶	Memories of Spring	봄의 추억
 夏の思い出	夏天的回憶	Memories of Summer	여름의 추억
 秋の思い出	秋天的回憶	Memories of Fall	가을의 추억
@@ -2815,26 +2815,26 @@ Be Bee クイーン 超極ムズ	Be Bee Queen 超極難	Be Bee Queen (Merciless)
 モアイの目には霊力が宿る	摩艾石像的眼有靈力	Moai's Mystic Eyes	영력이 깃든 모아이의 눈
 最後のミステリー	這是最後的不可思議	The Final Enigma	마지막 미스터리
 祝！1億1111万人達成！	賀！突破1億1111萬人	111M Celebration Gifts Galore!	축! 1억 1111만명 달성!
-怪人の悪あがき			
-輝く7色の正義			
+怪人の悪あがき	怪人的垂死掙扎	Last Gasp of Evil	괴인의 발악
+輝く7色の正義	閃耀的七彩正義	Rainbow Justice Incarnate	빛나는 일곱 빛깔 저스티스
 手軽に遊べるマッチ3パズル			
 個性豊かな住人たちと村おこし			
 農園ライフを楽しもう！			
-木の修行			
-風の修行			
-玉の修行			
-拳の修行			
-愛の修行			
-手を組んだ二人			
-悪夢のタッグ			
-鳴り響く地響き			
-圧倒的な体格差			
-規格外の決戦			
-絶望の始まり			
-折れかけた心			
-希望を纏う大きな影			
-交差する猫と闇			
-にゃんこレンジャーよ、永遠に			
+木の修行	木之修行	Tree Strike Trial	vs 통나무
+風の修行	風之修行	Wind Slash Trial	vs 강풍
+玉の修行	球之修行	Iron Orb Trial	vs 구슬
+拳の修行	拳之修行	Brute Force Trial	vs 주먹
+愛の修行	愛之修行	Tough Love Trial	with 애정
+手を組んだ二人	強強聯手的兩人	Two Become One	두 괴인의 협공
+悪夢のタッグ	如惡夢般的組合	Nightmare Tag-Team	악몽의 이인조
+鳴り響く地響き	震耳欲聾的地鳴	Earth-Shattering Howl	울려 퍼지는 땅울림
+圧倒的な体格差	壓倒性的體格差	Different Beasts	압도적인 체급 차
+規格外の決戦	群雄並起的決戰	Climactic Showdown	차원이 다른 결전
+絶望の始まり	槁木死灰的開始	Dawn of Despair	절망의 시작
+折れかけた心	幾近崩潰的內心	Broken Spirits	흔들리는 마음
+希望を纏う大きな影	承載希望的巨影	Shadow of Hope	희망을 두른 거대한 그림자
+交差する猫と闇	交叉線的貓與闇	Clash with Darkness	교차하는 고양이와 어둠
+にゃんこレンジャーよ、永遠に	貓咪戰隊永不滅	Nyanko Rangers Forever!	냥코 레인저여, 영원하라
 リバーピッグプラネテス 超極ムズ	河豚座行星群　超極難	Pufferfish Pulsar (Merciless)	리버 피그 플라네테스 초극난도
 河豚座流星群 超極ムズ	河豚座流星群　超極難	Spiky Supercluster (Merciless)	복어자리 유성군 초극난도
 運試し	試試手氣	Press Your Luck	복불복
@@ -2931,10 +2931,10 @@ GOOD CATS，BAD CATS	GOOD CATS, BAD CATS
 女王、降臨す【下位】			
 碧落に見えし、空の王者！【上位】			
 空と陸の火竜を狩れ【Ｇ級】			
-オニ軍曹 アレン・オニール	鬼軍曹 艾倫‧歐尼爾	Immortal Allen O'Neill	귀신잡는 교관, 알렌 오닐
+オニ軍曹 アレン・オニール	鬼軍曹 艾倫・歐尼爾	Immortal Allen O'Neill	귀신잡는 교관, 알렌 오닐
 進撃のヒュージハーミット	超巨型戰車大進擊	Attack on Huge Hermit	진격의 휴즈 허미트
 ジュピターキングの護衛	鐵桶護衛之木星王者	Jupiter King Convoy	주피터 킹의 호위
-デビルリバース・モーデン 超激ムズ	惡魔化身‧莫丁 超級難	Devils on the Doorstep (Insane)	데빌 리버스 모덴 초고난도
+デビルリバース・モーデン 超激ムズ	惡魔化身・莫丁 超級難	Devils on the Doorstep (Insane)	데빌 리버스 모덴 초고난도
 新たなる神話、始まる			새로운 신들의 이야기
 王都バルディア			왕도 발디아
 神々の遊び			신들의 놀이
@@ -4119,36 +4119,36 @@ in MOON	in THE MOON	in THE MOON	in THE MOON
 48階	48樓	Floor 48	48층
 49階	49樓	Floor 49	49층
 50階	50樓	Floor 50	50층
-1階			
-2階			
-3階			
-4階			
-5階			
-6階			
-7階			
-8階			
-9階			
-10階			
-11階			
-12階			
-13階			
-14階			
-15階			
-16階			
-17階			
-18階			
-19階			
-20階			
-21階			
-22階			
-23階			
-24階			
-25階			
-26階			
-27階			
-28階			
-29階			
-最上階			
+1階	1樓	Floor 1	1층
+2階	2樓	Floor 2	2층
+3階	3樓	Floor 3	3층
+4階	4樓	Floor 4	4층
+5階	5樓	Floor 5	5층
+6階	6樓	Floor 6	6층
+7階	7樓	Floor 7	7층
+8階	8樓	Floor 8	8층
+9階	9樓	Floor 9	9층
+10階	10樓	Floor 10	10층
+11階	11樓	Floor 11	11층
+12階	12樓	Floor 12	12층
+13階	13樓	Floor 13	13층
+14階	14樓	Floor 14	14층
+15階	15樓	Floor 15	15층
+16階	16樓	Floor 16	16층
+17階	17樓	Floor 17	17층
+18階	18樓	Floor 18	18층
+19階	19樓	Floor 19	19층
+20階	20樓	Floor 20	20층
+21階	21樓	Floor 21	21층
+22階	22樓	Floor 22	22층
+23階	23樓	Floor 23	23층
+24階	24樓	Floor 24	24층
+25階	25樓	Floor 25	25층
+26階	26樓	Floor 26	26층
+27階	27樓	Floor 27	27층
+28階	28樓	Floor 28	28층
+29階	29樓	Floor 29	29층
+最上階	頂樓	Top Floor	최상층
 排行關卡	ネコ道場ランキング	Ranking Dojo Stages	랭킹 도장 스테이지
  赤てん大会	紅天使大會	Crimson Trial	레드엔젤 대회
  メン・イン・ブラック大会	黑星人大會	Shadow Trial	맨・인・블랙 대회
@@ -4189,7 +4189,7 @@ in MOON	in THE MOON	in THE MOON	in THE MOON
  闘争本能大会	鬥爭本能大會	Talent for Battle	투쟁 본능 대회
  俺より強いやつに会いに行く	去見比我更強的傢伙	I Seek the Strongest	나보다 강한 녀석과 만나러 간다
  闘争本能大会	鬥爭本能大會	Talent for Battle	투쟁 본능 대회
- 13と1/2周年記念大会	13週年紀念大會	Lucky Thirteen	13주년 기념 대회
+ 13と1/2周年記念大会	13.5週年紀念大會	Officially Teenage!	13.5주년 기념 대회
 闘争本能大会	鬥爭本能大會	Talent Tournament	투쟁 본능 대회
 闘争本能大会	鬥爭本能大會	Talent Tournament	투쟁 본능 대회
  特別招集！最強隊士決定戦	特別召集！決定最強隊士之戰	Demon Slayer Elites	특별 소집! 최강 대원 결정전
@@ -5687,16 +5687,16 @@ Revengers Lv.MAX	Revengers Lv.MAX	In the City Lv.MAX	Revengers Lv.MAX
 いたずら Lv.18			
 いたずら Lv.19			
 いたずら Lv.MAX			
-非道なる鞭 Lv.1			
-非道なる鞭 Lv.2			
-非道なる鞭 Lv.3			
-非道なる鞭 Lv.4			
-非道なる鞭 Lv.5			
-非道なる鞭 Lv.6			
-非道なる鞭 Lv.7			
-非道なる鞭 Lv.8			
-非道なる鞭 Lv.9			
-非道なる鞭 Lv.MAX			
+非道なる鞭 Lv.1	殘酷的鞭子 Lv.1	Cruelty's Lash Lv. 1	잔악무도한 채찍 Lv.1
+非道なる鞭 Lv.2	殘酷的鞭子 Lv.2	Cruelty's Lash Lv. 2	잔악무도한 채찍 Lv.2
+非道なる鞭 Lv.3	殘酷的鞭子 Lv.3	Cruelty's Lash Lv. 3	잔악무도한 채찍 Lv.3
+非道なる鞭 Lv.4	殘酷的鞭子 Lv.4	Cruelty's Lash Lv. 4	잔악무도한 채찍 Lv.4
+非道なる鞭 Lv.5	殘酷的鞭子 Lv.5	Cruelty's Lash Lv. 5	잔악무도한 채찍 Lv.5
+非道なる鞭 Lv.6	殘酷的鞭子 Lv.6	Cruelty's Lash Lv. 6	잔악무도한 채찍 Lv.6
+非道なる鞭 Lv.7	殘酷的鞭子 Lv.7	Cruelty's Lash Lv. 7	잔악무도한 채찍 Lv.7
+非道なる鞭 Lv.8	殘酷的鞭子 Lv.8	Cruelty's Lash Lv. 8	잔악무도한 채찍 Lv.8
+非道なる鞭 Lv.9	殘酷的鞭子 Lv.9	Cruelty's Lash Lv. 9	잔악무도한 채찍 Lv.9
+非道なる鞭 Lv.MAX	殘酷的鞭子 Lv.MAX	Cruelty's Lash Lv. MAX	잔악무도한 채찍 Lv.MAX
 大富豪の暇つぶし	大富豪打發時間	The Idling Rich	재벌의 심심풀이
 ディザイア刺激物	強烈慾望刺激物	Money On The Table	욕망을 자극하는 상품
 一歩も退かぬ競り合い	寸步不讓競標戰	Bidder's High	물러설 수 없는 경쟁
@@ -6633,12 +6633,12 @@ ROUND 10	ROUND 10	ROUND 10	ROUND 10
 混沌コーンゾーン	黑白玉米大領地	Kernel Chaos	황금빛 면발의 소나타
 ナルー塔	粉色漩渦魚板塔	Fishcake Fortress	진홍빛 국물의 클라이맥스
 一杯の幸せ	一碗拉麵的幸福	Bowl of Bliss	찬란한 한 그릇의 피날레
-ルンバ酒場			
-土下座のワルツ			
-酸欠の舞			
-ヒップホップ国会答弁			
-職質ステップ			
-徹夜明けのサンバ			
+ルンバ酒場	倫巴風情酒吧	Rumba Saloon	룸bar
+土下座のワルツ	土下座華爾滋	Groveling in 3/4	사죄의 왈츠
+酸欠の舞	缺氧窒息之舞	Two-Step Choke	숨 막히는 춤사위
+ヒップホップ国会答弁	嘻哈國會質詢	Hip-Hop Congress	힙합 대정부질문
+職質ステップ	臨檢盤查舞步	Shakedown Shuffle	불심 검문 스텝
+徹夜明けのサンバ	熬夜後跳森巴	Sleepless Samba	밤샘 삼바
 異次元競技場	異次元コロシアム	Otherworld Colosseum	이차원 콜로세움
 Round 1	Round 1	Round 1	Round 1
 Round 2	Round 2	Round 2	Round 2
@@ -6785,11 +6785,11 @@ Round 2	Round 2	Round 2	Round 2
 Round 3	Round 3	Round 3	Round 3
 Round 4	Round 4	Round 4	Round 4
 Round 5	Round 5	Round 5	Round 5
-Round 1			
-Round 2			
-Round 3			
-Round 4			
-Round 5			
+Round 1	Round 1	Round 1	Round 1
+Round 2	Round 2	Round 2	Round 2
+Round 3	Round 3	Round 3	Round 3
+Round 4	Round 4	Round 4	Round 4
+Round 5	Round 5	Round 5	Round 5
 基本	基本	Basic	기본
 EX	EX	Special	EX
 レア	稀有	Rare	레어
