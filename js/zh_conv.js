@@ -6,7 +6,7 @@
  *   - STCharacters.txt     Simplified -> Traditional
  *   - TWVariants.txt       Traditional -> Taiwan standard
  */
-const {SiteGenerator} = require('./base.js');
+import {SiteGenerator} from './base.js';
 
 /** Parse OpenCC's `key<TAB>value [value...]` format. */
 function parse(text) {
@@ -23,12 +23,12 @@ function parse(text) {
 }
 
 class ZhTableGenerator extends SiteGenerator {
-	run({minify = false} = {}) {
+	async run({minify = false} = {}) {
 		const table = this.buildTable(this);
 		let contents = this.template(this.loadTemplate('js/zh_conv_table.mjs'), {s2tw: table});
 
 		if (minify) {
-			const UglifyJS = require('uglify-js');
+			const {default: UglifyJS} = await import('uglify-js');
 			const result = UglifyJS.minify(contents, {'mangle': {}});
 			if (result.error)
 				throw result.error;
@@ -73,4 +73,4 @@ class ZhTableGenerator extends SiteGenerator {
 	}
 }
 
-module.exports = ZhTableGenerator;
+export default ZhTableGenerator;

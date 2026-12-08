@@ -1,6 +1,6 @@
-const {SiteGenerator} = require('./base.js');
+import {SiteGenerator} from './base.js';
 
-module.exports = class extends SiteGenerator {
+export default class extends SiteGenerator {
 	run() {
 		const combosScheme = JSON.parse(this.load('combos_scheme.json'));
 		const combos = this.parseTsv(this.load('combos.tsv'));
@@ -56,4 +56,4 @@ module.exports = class extends SiteGenerator {
 
 		this.writeTemplate('html/combos.html', 'combos.html', {combos: combosFormatted});
 	}
-};
+}

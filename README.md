@@ -56,7 +56,7 @@ Note: Clone https://github.com/battlecatsinfo/img to `img/` to display reference
 
 - Always indent using **tabs** (except for `package.json`, `package-lock.json`, and `*.yml`)
 - Always use **LF** line ending
-- Use **`require`** instead of `import` in JavaScript build scripts
+- Use **ESM (`import`/`export`)** in Node.js build and test scripts
 - Follow **ESLint** rules for all JavaScript code; run `npm run lint` before committing (use `npm run lint:fix` to auto-fix).
 
 ## Layouts

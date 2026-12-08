@@ -1,6 +1,6 @@
-const fs = require('node:fs');
-const {resolve} = require('node:path');
-const {TEMPLATE_DIR, OUTPUT_DIR, SiteGenerator} = require('./base.js');
+import fs from 'node:fs';
+import {resolve} from 'node:path';
+import {TEMPLATE_DIR, OUTPUT_DIR, SiteGenerator} from './base.js';
 
 const sources = [
 	'unit.css',
@@ -91,14 +91,14 @@ const sources = [
 	'sw.js',
 ];
 
-module.exports = class extends SiteGenerator {
-	run({minify = false}) {
+export default class extends SiteGenerator {
+	async run({minify = false}) {
 		let UglifyJS, CleanCSS, htmlmin;
 
 		if (minify) {
-			UglifyJS = require("uglify-js");
-			CleanCSS = require('clean-css');
-			htmlmin = require('html-minifier');
+			UglifyJS = (await import("uglify-js")).default;
+			CleanCSS = (await import('clean-css')).default;
+			htmlmin = await import('html-minifier');
 		}
 		for (const file of sources) {
 			let base = 'raw';
@@ -145,7 +145,7 @@ module.exports = class extends SiteGenerator {
 			} else if (file.endsWith('.html')) {
 				contents = this.template(contents);
 				if (htmlmin) {
-					contents = htmlmin.minify(contents, {
+					contents = await htmlmin.minify(contents, {
 						collapseBooleanAttributes: true,
 						collapseWhitespace: true,
 						conservativeCollapse: true,
@@ -178,4 +178,4 @@ module.exports = class extends SiteGenerator {
 				this.writeRaw(file, contents);
 		}
 	}
-};
+}

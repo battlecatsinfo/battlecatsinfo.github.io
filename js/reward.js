@@ -1,4 +1,4 @@
-const {SiteGenerator} = require('./base.js');
+import {SiteGenerator} from './base.js';
 
 class RewardSiteGenerator extends SiteGenerator {
 	run() {
@@ -74,4 +74,4 @@ class RewardSiteGenerator extends SiteGenerator {
 	}
 }
 
-module.exports = RewardSiteGenerator;
+export default RewardSiteGenerator;

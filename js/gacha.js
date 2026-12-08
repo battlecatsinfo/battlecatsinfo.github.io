@@ -1,9 +1,9 @@
-const Fraction = require('fraction.js');
-const fs = require('node:fs');
-const {resolve} = require('node:path');
-const {OUTPUT_DIR} = require('./base.js');
-const RewardSiteGenerator = require('./reward.js');
-const {normalizePath} = require('./util.js');
+import Fraction from 'fraction.js';
+import fs from 'node:fs';
+import {resolve} from 'node:path';
+import {OUTPUT_DIR} from './base.js';
+import RewardSiteGenerator from './reward.js';
+import {normalizePath} from './util.js';
 
 // calculate average reward per stage
 function averageReward(drop, rand) {
@@ -56,7 +56,7 @@ function averageReward(drop, rand) {
 	return avg;
 }
 
-module.exports = class extends RewardSiteGenerator {
+export default class extends RewardSiteGenerator {
 	run() {
 		try {
 			fs.mkdirSync(resolve(OUTPUT_DIR, 'gacha'));
@@ -606,4 +606,4 @@ module.exports = class extends RewardSiteGenerator {
 			}
 		}
 	}
-};
+}

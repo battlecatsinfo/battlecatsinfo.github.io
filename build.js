@@ -1,8 +1,9 @@
-const {parseArgs} = require('node:util');
-const fs = require('node:fs');
-const {execFileSync} = require('node:child_process');
-const {resolve} = require('node:path');
-const {SCRIPTS_DIR, OUTPUT_DIR} = require('./js/base.js');
+import {parseArgs} from 'node:util';
+import fs from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {SCRIPTS_DIR, OUTPUT_DIR} from './js/base.js';
 
 function createBuildVersion() {
 	const runId = process.env.GITHUB_RUN_ID;
@@ -108,7 +109,7 @@ const parts = ((_parts) => {
 
 	for (const part of parts) {
 		console.log(`Running ${part}.js`);
-		const mod = require(resolve(SCRIPTS_DIR, `${part}.js`));
+		const {default: mod} = await import(pathToFileURL(resolve(SCRIPTS_DIR, `${part}.js`)));
 		await (new mod).run({
 			minify: args.values.minify,
 		});

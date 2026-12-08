@@ -1,6 +1,6 @@
-const {SiteGenerator} = require('./base.js');
+import {SiteGenerator} from './base.js';
 
-module.exports = class extends SiteGenerator {
+export default class extends SiteGenerator {
 	run() {
 		const mapTable = this.parseTsv(this.load('map.tsv'));
 		const stageTable = this.parseTsv(this.load('stage.tsv'));
@@ -330,4 +330,4 @@ module.exports = class extends SiteGenerator {
 			]),
 		});
 	}
-};
+}

@@ -1,11 +1,11 @@
-const Handlebars = require('handlebars');
-const fs = require('node:fs');
-const {resolve, extname} = require('node:path');
+import Handlebars from 'handlebars';
+import fs from 'node:fs';
+import {resolve, extname} from 'node:path';
 
-const SCRIPTS_DIR = __dirname;
-const DATA_DIR = resolve(__dirname, '..', 'data');
-const TEMPLATE_DIR = resolve(__dirname, '..', 'template');
-const OUTPUT_DIR = resolve(__dirname, '..', '_out');
+const SCRIPTS_DIR = import.meta.dirname;
+const DATA_DIR = resolve(SCRIPTS_DIR, '..', 'data');
+const TEMPLATE_DIR = resolve(SCRIPTS_DIR, '..', 'template');
+const OUTPUT_DIR = resolve(SCRIPTS_DIR, '..', '_out');
 
 // register partials for template/layouts/*.hbs
 const layoutDir = resolve(TEMPLATE_DIR, 'layouts');
@@ -363,7 +363,7 @@ class SiteGenerator {
 	}
 }
 
-module.exports = {
+export {
 	SCRIPTS_DIR,
 	DATA_DIR,
 	TEMPLATE_DIR,

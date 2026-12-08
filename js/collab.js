@@ -1,10 +1,10 @@
-const fs = require('node:fs');
-const {resolve} = require('node:path');
-const {OUTPUT_DIR} = require('./base.js');
-const RewardSiteGenerator = require('./reward.js');
-const {normalizePath} = require('./util.js');
+import fs from 'node:fs';
+import {resolve} from 'node:path';
+import {OUTPUT_DIR} from './base.js';
+import RewardSiteGenerator from './reward.js';
+import {normalizePath} from './util.js';
 
-module.exports = class extends RewardSiteGenerator {
+export default class extends RewardSiteGenerator {
 	run() {
 		try {
 			fs.mkdirSync(resolve(OUTPUT_DIR, 'collab'));
@@ -185,4 +185,4 @@ module.exports = class extends RewardSiteGenerator {
 			collab_stages: collabStages,
 		});
 	}
-};
+}

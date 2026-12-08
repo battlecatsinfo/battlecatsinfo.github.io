@@ -1,10 +1,10 @@
-const {SiteGenerator} = require('./base.js');
-const {normalizePath} = require('./util.js');
+import {SiteGenerator} from './base.js';
+import {normalizePath} from './util.js';
 
 const littleCats = new Set([209, 210, 211, 245, 246, 247, 311, 312, 313]);
 const basicCats = new Set([0, 1, 2, 3, 4, 5, 6, 7, 8, 643]);
 
-module.exports = class extends SiteGenerator {
+export default class extends SiteGenerator {
 	run() {
 		const catTable = this.parseTsv(this.load('cat.tsv'));
 		const catstatTable = this.parseTsv(this.load('catstat.tsv'));
@@ -330,4 +330,4 @@ module.exports = class extends SiteGenerator {
 		}
 		return rv;
 	}
-};
+}

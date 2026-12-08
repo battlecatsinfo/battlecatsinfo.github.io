@@ -116,7 +116,7 @@ Custom helpers registered in `base.js`:
 
 - **Indentation**: Always use **tabs** (except `package.json`, `package-lock.json`, and `*.yml` files)
 - **Line endings**: Always use **LF** (enforced via `.gitattributes`)
-- **Module system**: Use `require`/`module.exports` (CommonJS) in `js/` build scripts. ESM (`import`/`export`) is used only in `eslint.config.mjs`, `tests/browser-runner.mjs`, and client-side `.mjs` files.
+- **Module system**: Use ESM (`import`/`export`) across Node.js build scripts, test scripts, and client-side `.mjs` files (`"type": "module"` in `package.json`).
 - **Language**: The website content and UI text are in **Traditional Chinese** (繁體中文). Code comments and documentation are in English.
 - **Linting**: ESLint is configured in `eslint.config.mjs` with `@stylistic/eslint-plugin` (tab indent, semicolons required, no tab warnings).
 

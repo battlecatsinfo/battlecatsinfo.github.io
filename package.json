@@ -1,6 +1,7 @@
 {
   "name": "static-maker",
   "version": "1.0.0",
+  "type": "module",
   "scripts": {
     "lint": "eslint",
     "build": "node build.js",

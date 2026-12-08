@@ -1,6 +1,6 @@
-const {SiteGenerator} = require('./base.js');
+import {SiteGenerator} from './base.js';
 
-module.exports = class extends SiteGenerator {
+export default class extends SiteGenerator {
 	run() {
 		const targets = ["stage", "cat", "enemy", "term", "combo", "item", "medal"];
 		for (const item of targets) {
@@ -10,4 +10,4 @@ module.exports = class extends SiteGenerator {
 			}));
 		}
 	}
-};
+}

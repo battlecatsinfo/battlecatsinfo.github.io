@@ -1,10 +1,11 @@
-const mime = require('mime-types');
-const fs = require('fs');
+import fs from 'node:fs';
+import http from 'node:http';
+import mime from 'mime-types';
 
 let verbose = false;
 
 function main(chalk) {
-	const server = require('http').createServer(function (req, res) {
+	const server = http.createServer(function (req, res) {
 		let pathname = `.${(new URL(req.url, 'http://localhost')).pathname}`;
 		if (pathname == './')
 			pathname = './index.html';
