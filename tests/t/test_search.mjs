@@ -207,6 +207,77 @@ describe('search.mjs', function () {
 
 		});
 
+		describe('#highlight()', function () {
+
+			context('basic', function () {
+				it('should wrap matched substrings with default span tag', function () {
+					var searcher = new TextSearcher('貓');
+					assert.strictEqual(searcher.highlight('小貓與大貓'), '小<span>貓</span>與大<span>貓</span>');
+
+					var searcher = new TextSearcher('貓咪');
+					assert.strictEqual(searcher.highlight('小貓咪和大貓咪'), '小<span>貓咪</span>和大<span>貓咪</span>');
+
+					var searcher = new TextSearcher('狗');
+					assert.strictEqual(searcher.highlight('小貓咪'), '小貓咪');
+				});
+
+				it('should support custom tag', function () {
+					var searcher = new TextSearcher('貓咪');
+					assert.strictEqual(searcher.highlight('小貓咪', 'mark'), '小<mark>貓咪</mark>');
+				});
+
+				it('should preserve special replacement characters like $', function () {
+					var searcher = new TextSearcher('$&');
+					assert.strictEqual(searcher.highlight('a$&b'), 'a<span>$&</span>b');
+				});
+
+			});
+
+			context('matchCase', function () {
+				it('should ignore case when matchCase option is falsy (default)', function () {
+					var searcher = new TextSearcher('cat');
+					assert.strictEqual(searcher.highlight('Cat CAT cat'), '<span>Cat</span> <span>CAT</span> <span>cat</span>');
+				});
+
+				it('should check case when matchCase option is truthy', function () {
+					var searcher = new TextSearcher('cat', {matchCase: true});
+					assert.strictEqual(searcher.highlight('Cat CAT cat'), 'Cat CAT <span>cat</span>');
+				});
+
+			});
+
+			context('hansCrossSearch', function () {
+				it('should not highlight tw variants when hansCrossSearch is falsy', function () {
+					const options = {hansCrossSearch: false};
+
+					var searcher = new TextSearcher('干', options);
+					assert.strictEqual(searcher.highlight('乾豆干'), '乾豆<span>干</span>');
+
+					var searcher = new TextSearcher('姜母猫', options);
+					assert.strictEqual(searcher.highlight('薑母貓'), '薑母貓');
+				});
+
+				it('should highlight all matched tw variants when hansCrossSearch is truthy', function () {
+					const options = {hansCrossSearch: true};
+
+					var searcher = new TextSearcher('干', options);
+					assert.strictEqual(searcher.highlight('乾豆干'), '<span>乾</span>豆<span>干</span>');
+
+					var searcher = new TextSearcher('姜母猫', options);
+					assert.strictEqual(searcher.highlight('好吃的薑母貓'), '好吃的<span>薑母貓</span>');
+				});
+
+				it('should highlight correctly for a text with Unicode surrogates', function () {
+					const options = {hansCrossSearch: true};
+
+					var searcher = new TextSearcher('𫵷', options);
+					assert.strictEqual(searcher.highlight('AB㠣CD𫵷EF'), 'AB<span>㠣</span>CD<span>𫵷</span>EF');
+				});
+
+			});
+
+		});
+
 	});
 
 });

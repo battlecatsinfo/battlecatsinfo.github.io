@@ -54,7 +54,7 @@ class TextSearcher {
 	}
 
 	highlight(text, tag = 'span') {
-		return text.replace(this._query, m => `<${tag}>${m[0]}</${tag}>`);
+		return text.replace(this._query, m => `<${tag}>${m}</${tag}>`);
 	}
 }
 
