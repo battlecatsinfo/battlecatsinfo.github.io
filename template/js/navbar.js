@@ -208,14 +208,14 @@
 			}
 
 			const searcher = new TextSearcher(q, {
-				fields: [['name', 'zh-tw'], ['nameJp', 'ja'], ['en', 'en'], ['kr', 'ko']],
+				fields: [['name', 'zh-tw'], ['jpName', 'ja'], ['nameJp', 'ja'], ['en', 'en'], ['kr', 'ko']],
 			});
 			const translationSearcher = new TextSearcher(q, {
 				fields: [['tw', 'zh-tw'], ['jp', 'ja'], ['en', 'en'], ['kr', 'ko']],
 			});
 			const catsFound = cats.filter(cat =>
 				(catTranslations.has(cat.i) && translationSearcher.search(catTranslations.get(cat.i))) || cat.forms.some(form =>
-					searcher.search({name: form.name, nameJp: form.jpName}),
+					searcher.search(form),
 				),
 			);
 			const matchedEnemyNames = new Set(enemyTranslations
