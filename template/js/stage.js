@@ -1435,7 +1435,7 @@ function add_result_stage(id, name) {
 	a.onclick = onStageAnchorClick;
 	const groupName = M1.children[mc].textContent;
 	Stage.getMap(mc * 1000 + sm).then(map => {
-		a.innerHTML = groupName + ' - ' + namefor(map) + ' - ' + name;
+		a.append(groupName + ' - ' + namefor(map) + ' - ', name);
 	});
 }
 
@@ -1447,7 +1447,7 @@ function add_result_map(id, name) {
 	a.href = `/stage.html?s=${mc}-${sm}`;
 	a.id = id;
 	a.onclick = onStageAnchorClick;
-	a.innerHTML = M1.children[mc].textContent + ' - ' + name;
+	a.append(M1.children[mc].textContent + ' - ', name);
 }
 
 async function doSearch(t) {

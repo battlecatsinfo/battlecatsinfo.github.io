@@ -54,10 +54,28 @@ class TextSearcher {
 	}
 
 	highlight(text, tag = 'span') {
+		const frag = document.createDocumentFragment();
 		if (!this._query.source || this._query.source === '(?:)') {
-			return text;
+			if (text) {
+				frag.append(text);
+			}
+			return frag;
 		}
-		return text.replace(this._query, m => `<${tag}>${m}</${tag}>`);
+		this._query.lastIndex = 0;
+		let lastIndex = 0;
+		for (const m of text.matchAll(this._query)) {
+			if (m.index > lastIndex) {
+				frag.append(text.slice(lastIndex, m.index));
+			}
+			const el = document.createElement(tag);
+			el.textContent = m[0];
+			frag.append(el);
+			lastIndex = m.index + m[0].length;
+		}
+		if (lastIndex < text.length) {
+			frag.append(text.slice(lastIndex));
+		}
+		return frag;
 	}
 }
 
