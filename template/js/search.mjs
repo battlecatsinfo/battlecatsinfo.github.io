@@ -54,6 +54,9 @@ class TextSearcher {
 	}
 
 	highlight(text, tag = 'span') {
+		if (!this._query.source || this._query.source === '(?:)') {
+			return text;
+		}
 		return text.replace(this._query, m => `<${tag}>${m}</${tag}>`);
 	}
 }

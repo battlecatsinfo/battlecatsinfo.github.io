@@ -231,6 +231,21 @@ describe('search.mjs', function () {
 					assert.strictEqual(searcher.highlight('a$&b'), 'a<span>$&</span>b');
 				});
 
+				it('should not highlight when query is empty', function () {
+					var searcher = new TextSearcher('');
+					assert.strictEqual(searcher.highlight('小貓咪'), '小貓咪');
+					assert.strictEqual(searcher.highlight(''), '');
+
+					var searcher = new TextSearcher(null);
+					assert.strictEqual(searcher.highlight('小貓咪'), '小貓咪');
+
+					var searcher = new TextSearcher(undefined);
+					assert.strictEqual(searcher.highlight('小貓咪'), '小貓咪');
+
+					var searcher = new TextSearcher('(?:)');
+					assert.strictEqual(searcher.highlight('a(?:)b'), 'a<span>(?:)</span>b');
+				});
+
 			});
 
 			context('matchCase', function () {
