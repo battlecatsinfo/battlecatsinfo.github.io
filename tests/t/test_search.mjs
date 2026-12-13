@@ -1,5 +1,5 @@
 import {assert} from './lib/chai.js';
-import {TextSearcher} from '../search.mjs';
+import {TextSearcher, stagePageHref} from '../search.mjs';
 
 describe('search.mjs', function () {
 
@@ -203,6 +203,21 @@ describe('search.mjs', function () {
 					assert.deepEqual(searcher.search({name: 'AB𫵷CD'}), {value: 'AB𫵷CD', key: 'C'});
 				});
 
+			});
+
+		});
+
+		describe('stagePageHref()', function () {
+
+			it('should link map results with category and map index', function () {
+				assert.strictEqual(stagePageHref({id: 0}, true), '/stage.html?s=0-0');
+				assert.strictEqual(stagePageHref({id: 1305}, true), '/stage.html?s=1-305');
+				assert.strictEqual(stagePageHref({id: 9000}, true), '/stage.html?s=9-0');
+			});
+
+			it('should link stage results with category, map and stage index', function () {
+				assert.strictEqual(stagePageHref({id: 0}, false), '/stage.html?s=0-0-0');
+				assert.strictEqual(stagePageHref({id: 1305000}, false), '/stage.html?s=1-305-0');
 			});
 
 		});

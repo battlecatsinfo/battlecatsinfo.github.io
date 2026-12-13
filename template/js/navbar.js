@@ -59,6 +59,7 @@
 				]);
 				return {
 					TextSearcher: searchMod.TextSearcher,
+					stagePageHref: searchMod.stagePageHref,
 					cats,
 					enemies,
 					maps,
@@ -193,6 +194,7 @@
 		try {
 			const {
 				TextSearcher,
+				stagePageHref,
 				cats,
 				enemies,
 				maps,
@@ -257,16 +259,11 @@
 				...stagesFound.map(item => ({item, isMap: false})),
 				...mapsFound.map(item => ({item, isMap: true})),
 			];
-			appendSection('關卡', `/stage.html?q=${encoded}`, stageResults, ({item, isMap}) => {
-				const categoryId = isMap ? Math.floor(item.id / 1000) : Math.floor(item.id / 1000000);
-				const mapId = isMap ? item.id % 1000 : Math.floor((item.id % 1000000) / 1000);
-				const stageId = item.id % 1000;
-				return {
-					href: `/stage.html?s=${categoryId}-${mapId}${isMap ? '' : `-${stageId}`}`,
-					main: item.name || item.nameJp || `#${item.id}`,
-					sub: item.nameJp || '',
-				};
-			});
+			appendSection('關卡', `/stage.html?q=${encoded}`, stageResults, ({item, isMap}) => ({
+				href: stagePageHref(item, isMap),
+				main: item.name || item.nameJp || `#${item.id}`,
+				sub: item.nameJp || '',
+			}));
 			appendSection('轉蛋', '/gachas.html', gachasFound, item => ({
 				href: `/${item.path}`,
 				main: item.tw_name || item.jp_name || item.en_name,
