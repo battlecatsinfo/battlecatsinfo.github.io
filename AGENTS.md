@@ -12,7 +12,7 @@ The build system uses **Node.js** with **Handlebars** templates to transform gam
 
 - **Runtime**: Node.js (v24+)
 - **Templating**: Handlebars (`.hbs` layouts, `.html` partials)
-- **Minification**: UglifyJS (JS), html-minifier (HTML), clean-css (CSS)
+- **Minification**: esbuild (JS), html-minifier (HTML), clean-css (CSS)
 - **Linting**: ESLint with `@stylistic/eslint-plugin`
 - **Testing**: Mocha + Selenium WebDriver (browser-based tests)
 - **Deployment**: GitHub Pages via GitHub Actions (`workflow_dispatch`)
