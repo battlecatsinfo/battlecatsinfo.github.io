@@ -79,6 +79,17 @@ class TextSearcher {
 	}
 }
 
+// Map ids encode `category * 1000 + map`, stage ids encode `category * 1e6 + map * 1000 + stage`.
+function stagePageHref(item, isMap) {
+	const categoryId = isMap ? Math.floor(item.id / 1000) : Math.floor(item.id / 1000000);
+	const mapId = isMap ? item.id % 1000 : Math.floor((item.id % 1000000) / 1000);
+	const stageId = item.id % 1000;
+	const url = new URL('/stage.html', location.href);
+	url.searchParams.set('s', `${categoryId}-${mapId}${isMap ? '' : `-${stageId}`}`);
+	return url;
+}
+
 export {
 	TextSearcher,
+	stagePageHref,
 };

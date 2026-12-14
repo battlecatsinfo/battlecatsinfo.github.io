@@ -3,7 +3,7 @@ import * as Stage from './stage.mjs';
 import {loadAllRewards} from './reward.mjs';
 import {EnemyIdb, loadCat, loadAllCats, catEnv, loadEnemy} from './unit.mjs';
 import {EnemyStatsTable} from "./enemy_stat_table.mjs";
-import {TextSearcher} from './search.mjs';
+import {TextSearcher, stagePageHref} from './search.mjs';
 
 const loader = document.getElementById('loader');
 
@@ -193,13 +193,12 @@ async function search_mapflag(flag) {
 			const td = tr.appendChild(document.createElement('td'));
 			const a = td.appendChild(document.createElement('a'));
 			const mc = ~~(v.id / 1000);
-			const sm = v.id % 1000;
 			a.textContent = M1.children[mc].textContent;
 			a.href = `/stage.html?s=${mc}`;
 			a.onclick = onStageAnchorClick;
 			const a2 = tr.appendChild(document.createElement('td')).appendChild(document.createElement('a'));
 			a2.textContent = v.name || v.nameJp;
-			a2.href = a.href + '-' + sm;
+			a2.href = stagePageHref(v, true).href;
 			a2.onclick = onStageAnchorClick;
 		}
 	}
@@ -222,13 +221,12 @@ async function search_costmulti() {
 			const tr = tbl.appendChild(document.createElement('tr'));
 			const a = tr.appendChild(document.createElement('td')).appendChild(document.createElement('a'));
 			const mc = ~~(v.id / 1000);
-			const sm = v.id % 1000;
 			a.textContent = M1.children[mc].textContent; // map
 			a.href = `/stage.html?s=${mc}`;
 			a.onclick = onStageAnchorClick;
 			const a2 = tr.appendChild(document.createElement('td')).appendChild(document.createElement('a')); // stage
 			a2.textContent = v.name || v.nameJp;
-			a2.href = a.href + '-' + sm;
+			a2.href = stagePageHref(v, true).href;
 			a2.onclick = onStageAnchorClick;
 			tr.appendChild(document.createElement('td')).textContent = v.costmulti;
 		}
@@ -250,18 +248,15 @@ async function search_stageflag(flag) {
 		if (v.flags & flag) {
 			const tr = tbl.appendChild(document.createElement('tr'));
 			const a = tr.appendChild(document.createElement('td')).appendChild(document.createElement('a'));
-			Stage.getMap(~~(v.id / 1000)).then(map => {
+			const mapId = ~~(v.id / 1000);
+			Stage.getMap(mapId).then(map => {
 				a.textContent = namefor(map);
 			});
-			const mc = ~~(v.id / 1000000);
-			const st = v.id % 1000;
-			const sm = ~~((v.id - mc * 1000000) / 1000);
-			const sts = [mc, sm, st];
-			a.href = `/stage.html?s=${mc}-${sm}`;
+			a.href = stagePageHref({id: mapId}, true).href;
 			a.onclick = onStageAnchorClick;
 			const a2 = tr.appendChild(document.createElement('td')).appendChild(document.createElement('a'));
 			a2.textContent = v.name || v.nameJp;
-			a2.href = a.href + '-' + st;
+			a2.href = stagePageHref(v, false).href;
 			a2.onclick = onStageAnchorClick;
 		}
 	}
@@ -282,18 +277,15 @@ async function search_enemy(T) {
 		if (v.enemyLines.startsWith(T)) {
 			const tr = tbl.appendChild(document.createElement('tr'));
 			const a = tr.appendChild(document.createElement('td')).appendChild(document.createElement('a'));
-			Stage.getMap(~~(v.id / 1000)).then(map => {
+			const mapId = ~~(v.id / 1000);
+			Stage.getMap(mapId).then(map => {
 				a.textContent = namefor(map);
 			});
-			const mc = ~~(v.id / 1000000);
-			const st = v.id % 1000;
-			const sm = ~~((v.id - mc * 1000000) / 1000);
-			const sts = [mc, sm, st];
-			a.href = `/stage.html?s=${mc}-${sm}`;
+			a.href = stagePageHref({id: mapId}, true).href;
 			a.onclick = onStageAnchorClick;
 			const a2 = tr.appendChild(document.createElement('td')).appendChild(document.createElement('a'));
 			a2.textContent = v.name || v.nameJp;
-			a2.href = a.href + '-' + st;
+			a2.href = stagePageHref(v, false).href;
 			a2.onclick = onStageAnchorClick;
 		}
 	}
@@ -327,13 +319,12 @@ async function search_gold() { // CatCPU fast clear disabled
 			const tr = tbl.appendChild(document.createElement('tr'));
 			const a = tr.appendChild(document.createElement('td')).appendChild(document.createElement('a'));
 			const mc = ~~(v.id / 1000);
-			const sm = v.id % 1000;
 			a.textContent = M1.children[mc].textContent;
 			a.href = `/stage.html?s=${mc}`;
 			a.onclick = onStageAnchorClick;
 			const a2 = tr.appendChild(document.createElement('td')).appendChild(document.createElement('a'));
 			a2.textContent = v.name || v.nameJp;
-			a2.href = a.href + '-' + sm;
+			a2.href = stagePageHref(v, true).href;
 			a2.onclick = onStageAnchorClick;
 		}
 	}
@@ -364,12 +355,9 @@ async function search_reward(r) {
 					Stage.getMap(~~(v.id / 1000)).then(map => {
 						td0.textContent = namefor(map);
 					});
-					const mc = ~~(v.id / 1000000);
-					const st = v.id % 1000;
-					const sm = ~~((v.id - mc * 1000000) / 1000);
 					const a2 = tr.appendChild(document.createElement('td')).appendChild(document.createElement('a'));
 					a2.textContent = v.name || v.nameJp;
-					a2.href = `/stage.html?s=${mc}-${sm}-${st}`;
+					a2.href = stagePageHref(v, false).href;
 					a2.onclick = onStageAnchorClick;
 					tr.appendChild(document.createElement('td')).textContent = createEnergy(v.energy);
 					tr.appendChild(document.createElement('td')).textContent = P + ' ×' + num;
@@ -559,10 +547,11 @@ function getConditionHTML(obj) {
 		const div = document.createElement("div");
 		div.append("通過");
 		const a = div.appendChild(document.createElement("a"));
-		Stage.getMap(mc * 1000 + sm).then(map => {
+		const mapId = mc * 1000 + sm;
+		Stage.getMap(mapId).then(map => {
 			a.textContent = namefor(map);
 		});
-		a.href = `/stage.html?s=${mc}-${sm}`;
+		a.href = stagePageHref({id: mapId}, true).href;
 		a.onclick = onStageAnchorClick;
 		return div;
 	} else {
@@ -577,11 +566,12 @@ function getConditionHTML(obj) {
 		const div = document.createElement("div");
 		div.append("通過");
 		const a = div.appendChild(document.createElement("a"));
-		Stage.getMap(mc * 1000 + sm).then(map => {
+		const mapId = mc * 1000 + sm;
+		Stage.getMap(mapId).then(map => {
 			a.textContent = namefor(map) + a.n;
 		});
 		const st = obj.stage;
-		a.href = `/stage.html?s=${mc}-${sm}-${st}`;
+		a.href = stagePageHref({id: mapId * 1000 + st}, false).href;
 		a.n = "第" + (st + 1).toString() + "關";
 		a.onclick = onStageAnchorClick;
 		return div;
@@ -610,8 +600,9 @@ function getConditionHTML(obj) {
 		if (i) div.append(Math.sign(y) !== Math.sign(last) ? "或" : "及");
 		div.append(ay > 200000 ? "通過" : "玩過");
 		const a = div.appendChild(document.createElement("a"));
-		a.href = `/stage.html?s=${mc}-${sm}`;
-		Stage.getMap(mc * 1000 + sm).then(map => {
+		const mapId = mc * 1000 + sm;
+		a.href = stagePageHref({id: mapId}, true).href;
+		Stage.getMap(mapId).then(map => {
 			a.textContent = namefor(map);
 		});
 		a.onclick = onStageAnchorClick;
@@ -1303,10 +1294,7 @@ async function render_stage() {
 			)) {
 				const td = ex_stages.appendChild(document.createElement("div"));
 				const a = td.appendChild(document.createElement("a"));
-				const k = stage.id - 4000000;
-				const sm = ~~(k / 1000);
-				const si = k - sm * 1000;
-				a.href = `/stage.html?s=4-${sm}-${si}`;
+				a.href = stagePageHref(stage, false).href;
 				a.textContent = namefor(stage);
 				a.onclick = onStageAnchorClick;
 			}
@@ -1322,12 +1310,9 @@ async function render_stage() {
 			exChance = exChance.split(',');
 			for (let i = 0; i < exStage.length; ++i) {
 				const s = parseInt(exStage[i], 36);
-				const mc = ~~(s / 1000000);
-				const st = s % 1000;
-				const sm = ~~((s - mc * 1000000) / 1000);
 				const tr = tbody.appendChild(document.createElement("tr"));
 				const a = tr.appendChild(document.createElement("td")).appendChild(document.createElement("a"));
-				a.href = `/stage.html?s=${mc}-${sm}-${st}`;
+				a.href = stagePageHref({id: s}, false).href;
 				a.onclick = onStageAnchorClick;
 				Stage.getStage(s).then(stage => {
 					a.textContent = namefor(stage);
@@ -1428,13 +1413,11 @@ function add_result_stage(id, name) {
 	const a = search_result.appendChild(document.createElement('a'));
 	a.classList.add("res");
 	const mc = ~~(id / 1000000);
-	const st = id % 1000;
-	const sm = ~~((id - mc * 1000000) / 1000);
-	a.href = `/stage.html?s=${mc}-${sm}-${st}`;
+	a.href = stagePageHref({id}, false).href;
 	a.id = id;
 	a.onclick = onStageAnchorClick;
 	const groupName = M1.children[mc].textContent;
-	Stage.getMap(mc * 1000 + sm).then(map => {
+	Stage.getMap(~~(id / 1000)).then(map => {
 		a.append(groupName + ' - ' + namefor(map) + ' - ', name);
 	});
 }
@@ -1442,9 +1425,8 @@ function add_result_stage(id, name) {
 function add_result_map(id, name) {
 	const a = search_result.appendChild(document.createElement('a'));
 	a.classList.add("res");
-	const sm = id % 1000;
 	const mc = ~~(id / 1000);
-	a.href = `/stage.html?s=${mc}-${sm}`;
+	a.href = stagePageHref({id}, true).href;
 	a.id = id;
 	a.onclick = onStageAnchorClick;
 	a.append(M1.children[mc].textContent + ' - ', name);
