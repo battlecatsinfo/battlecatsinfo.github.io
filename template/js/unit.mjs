@@ -102,6 +102,7 @@ const AB_KAIJIN = 46;      // 怪人特效
 const AB_DRAIN = 47;       // Drain 延遲
 const AB_SHORTENED_CD = 48;// Shortened Cooldown 縮短生產時間
 const AB_CAT_COMBO = 49;   // New Cat Combo 新增貓咪聯組
+const AB_DEBUF_UP = 50;    // Debuff Up 妨害效果增強
 
 // Resist
 const RES_WEAK = 0;        // Resist to Weaken 抗擊耐性
@@ -785,6 +786,15 @@ class Unit {
 
 				case AB_EXPLOSION:
 					params = [v[0], v[1], v[1] === v[2] ? '' : `~${v[2]}`];
+					break;
+
+				case AB_DEBUF_UP:
+					params = [
+						v[0],
+						units_scheme.abilities.short_names[v[1]],
+						v[2],
+						v[3],
+					];
 					break;
 			}
 			const entry = units_scheme.abilities.descriptions[abNo];

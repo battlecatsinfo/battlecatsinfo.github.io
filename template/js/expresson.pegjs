@@ -103,6 +103,7 @@ const constants = {
 	ab_drain: 47,
 	ab_shortened_cd: 48,
 	ab_cat_combo: 49,
+	ab_debuff_up: 50,
 
 	res_weak: 0,
 	res_stop: 1,

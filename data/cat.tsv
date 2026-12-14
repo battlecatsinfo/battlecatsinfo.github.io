@@ -315,7 +315,7 @@ rarity	form_count	obtain	evol	max_base_level	max_plus_level	egg_id	evol_require	
 1	3			50	60				0|58|10|3|30|0|0|0|0|0|0|78|4|-1|0|44|0|0|0|0|0|0|0|0|0|53|6|-1|0|54|10|5|50|0|0|0|0|0|0|66|5|-1|0|32|10|2|20|0|0|0|0|0|0|27|5|-1|0|31|10|2|20|0|0|0|0|0|0|28|5|-1|0	50700	1	1400|2450|4340|6860|10010|13790|18200|23240|28910|35210			0		1|138|0	Li%27l_Titan_Cat_(Special_Cat)	60
 3	3			50	70		500000!0|3!33|3!30|3!34|1!43|1!160			50700		2	第3進化後<br>攻擊次數上升<br>再生產的時間也會縮短！		2			Years-End_Neneko_(Super_Rare_Cat)	70
 2	2			50	0					50700		5			3	2|38|0		PIKOTARO_(Rare_Cat)	0
-4	3			60	70		1000000!0|5!37|1!43		0|51|10|20|20|23|50|0|0|0|0|60|7|-1|0|19|10|16|70|0|0|0|0|0|0|19|8|-1|0|50|10|3|30|200|200|0|0|0|0|59|7|-1|0|32|10|2|20|0|0|0|0|0|0|27|8|-1|0|31|10|2|20|0|0|0|0|0|0|28|8|-1|0	50700	1	1	第3進化後體力、<br>移動速度、攻擊力皆會獲得提升！		2			Wrathful_Poseidon_(Uber_Rare_Cat)	70
+4	3			60	70		1000000!0|5!37|1!43		0|51|10|20|20|23|50|0|0|0|0|60|7|-1|0|19|10|16|70|0|0|0|0|0|0|19|8|-1|0|50|10|3|30|200|200|0|0|0|0|59|7|-1|0|32|10|2|20|0|0|0|0|0|0|27|8|-1|0|31|10|2|20|0|0|0|0|0|0|28|8|-1|0|37|0|0|0|0|0|0|0|0|0|37|10|-1|1|53|0|0|0|0|0|0|0|0|0|65|10|-1|1|71|5|10|50|0|0|0|0|0|0|103|14|-1|1	50700	2	1	第3進化後體力、<br>移動速度、攻擊力皆會獲得提升！		2			Wrathful_Poseidon_(Uber_Rare_Cat)	70
 1	2			50	0					50700		5			0			CPAC_(Special_Cat)	0
 4	2			60	70					50800		1			2			Miko_Mitama_(Uber_Rare_Cat)	70
 2	3			50	70		200000!0|3!167|3!168|3!169|3!170|3!171			50800		200|400|700|1100|1600|2200|2900|3700|4600|5600	第3進化後性能有很大變化！<br>更獲得了超獸特效！		3	11|78|4		Killer_Cat_(Rare_Cat)	70
@@ -450,7 +450,7 @@ rarity	form_count	obtain	evol	max_base_level	max_plus_level	egg_id	evol_require	
 5	3			50	9		3000000!0|5!37|1!181			80000		1	第3進化後體力與攻擊力上升！<br>取得超生命體特效能力，可將敵人的<br>動作變慢效果和攻擊力下降無效化！		2			Musashi_Miyamoto_(Legend_Rare_Cat)	9
 5	3			50	9		3000000!0|5!36|3!38|1!182			80000		1	第3進化後體力和攻擊力上升！<br>攻擊範圍擴大並取得超生命體特效能力！<br>還能使敵人的動作停止和爆波傷害無效化！		2			Jeanne_(Legend_Rare_Cat)	9
 5	3			50	9		3000000!0|5!38|5!36|1!180|1!182			80000		1	第3進化後體力上升！<br>可使敵人的打飛效果和毒擊傷害<br>無效化，還取得了超生命體特效能力！		2			High_Lord_Babel_(Legend_Rare_Cat)	9
-5	2			50	9					80100		1			2			Ushiwakamaru_(Legend_Rare_Cat)	9
+5	3			50	9		3000000!0|5!39|5!40|3!171			80100		1	第３形態への進化で体力と攻撃力が上昇！<br>超生命体特効を取得し、敵の遅くする効果と<br>ふっとばし効果を無効化！		2			Ushiwakamaru_(Legend_Rare_Cat)	9
 2	3			50	0					80100		3			3	10|37|0	1|247|1	Primordial_Cat_(Rare_Cat)	0
 1	2			50	0					80100		5			0			Kitarou_(Special_Cat)	
 1	2			50	0					80100		5			0			Medama-Oyaji_(Special_Cat)	
@@ -681,7 +681,7 @@ rarity	form_count	obtain	evol	max_base_level	max_plus_level	egg_id	evol_require	
 1	2			50	0					110900		5			0			Chika_Amatori_%26_Cat_(Special_Cat)	0
 4	2			60	70					110900		1			2			Sakura_(Uber_Rare_Cat)	70
 4	2			60	70					110900		1			2			Luke_(Uber_Rare_Cat)	70
-4	3			60	70		1000000!0|2!35|2!36|2!37|2!38|2!39			110900		1	第3進化後體力與攻擊力上升！<br>同時取得終結不死的能力！		2			Spectral_Goth_Vega_(Uber_Rare_Cat)	70
+4	3			60	70		1000000!0|2!35|2!36|2!37|2!38|2!39		0|1|10|7|25|0|0|0|0|0|0|107|8|-1|0|29|0|0|0|0|0|0|0|0|0|25|9|-1|0|48|0|0|0|0|0|0|0|0|0|57|9|-1|0|32|10|2|20|0|0|0|0|0|0|27|8|-1|0|31|10|2|20|0|0|0|0|0|0|28|8|-1|0	110900	1	1	第3進化後體力與攻擊力上升！<br>同時取得終結不死的能力！		2			Spectral_Goth_Vega_(Uber_Rare_Cat)	70
 4	3			60	70		1000000!0|3!35|3!37|6!38|3!40			110900		1	第3進化後攻擊力上升！<br>同時移動速度也上升，<br>且必定能死前存活！		2			Count_Yukimura_(Uber_Rare_Cat)	70
 3	3			50	70					110900		2			2		1|356|0	Brainwashed_Fish_Cat_(Super_Rare_Cat)	70
 1	3			50	0	0,1	200000!0|12!167|11!168|10!169|9!170|8!171			110900		5	第3進化後展現其真正面貌！<br>必定能破壞惡魔盾和護盾		0	1|279|3		Ancient_Egg:_N004_(Special_Cat)	0
@@ -729,7 +729,7 @@ rarity	form_count	obtain	evol	max_base_level	max_plus_level	egg_id	evol_require	
 4	2			60	70					130100		1			2			SOL_DAE_ROKKER_(Uber_Rare_Cat)	70
 1	2			50	0					130100		1			0	16|8|5		Master_of_Mind_Soractes_(Special_Cat)	0
 1	1	可由貓咪召喚出		50	0					130100		1			0			Master_of_Mind_Soractes_(Special_Cat)	0
-1	3			50	20	0,2	200000!0|10!167|10!168			130100		5	第3進化後展現其真正面貌！<br>更獲得了超獸特效！		0			Ancient_Egg:_N204_(Special_Cat)	20
+1	3			50	25	0,2	200000!0|10!167|10!168			130100		5	第3進化後展現其真正面貌！<br>更獲得了超獸特效！		0			Ancient_Egg:_N204_(Special_Cat)	20
 5	2			50	9					130100		1			2			Daybreaker_Izanagi_(Legend_Rare_Cat)	9
 5	1	可由貓咪召喚出		50	0					130100		1			2			Daybreaker_Izanagi_(Legend_Rare_Cat)	0
 4	3			60	70		1000000!0|3!40|10!35|10!38			130200		1	第3進化後體力上升！<br>同時還能給予飄浮敵人與不死生物超大傷害<br>精靈的妨害時間也變長！		2			Pegasa_(Uber_Rare_Cat)	70
@@ -857,7 +857,7 @@ rarity	form_count	obtain	evol	max_base_level	max_plus_level	egg_id	evol_require	
 1	1	可由貓咪召喚出		50	0					150300		1			0			Master_of_Selection_Darvin_(Special_Cat)	0
 2	2			50	0					150300		3			3	1|429|2		Nyanko_Village_Cat_(Rare_Cat)	0
 1	2			50	0					150300		5			0	6|11|9		Barista_Cat_(Special_Cat)	0
-1	2			50	0					150300		5			0	6|11|19		Commander_Cat_(Special_Cat)	0
+1	2			50	0					150300		5			0	6|11|19		Squad_Leader_Cat_(Special_Cat)	0
 4	2			60	70					150300		1			2			Lone_Moon_Lunos_(Uber_Rare_Cat)	70
 4	1	可由貓咪召喚出		60	0					150300		1			2			Lone_Moon_Lunos_(Uber_Rare_Cat)	0
 4	2			60	70					150400		1			2			Vornado_(Uber_Rare_Cat)	70
@@ -887,3 +887,7 @@ rarity	form_count	obtain	evol	max_base_level	max_plus_level	egg_id	evol_require	
 1	2			50	0					160000		5			0				
 4	2			60	70					160000		1			2				70
 4	1	可由貓咪召喚出		60	0					160000		1			2				0
+4	2			60	70					160100		1			2				
+4	2			60	70					160100		1			2				
+1	2			50	0					160100		300|500|1400|2600|4100|5900|8000|10400|13100|16100			0				
+1	2			50	5					160100		5			0				
