@@ -260,7 +260,7 @@
 				...mapsFound.map(item => ({item, isMap: true})),
 			];
 			appendSection('關卡', `/stage.html?q=${encoded}`, stageResults, ({item, isMap}) => ({
-				href: stagePageHref(item, isMap),
+				href: stagePageHref(item, isMap).href,
 				main: item.name || item.nameJp || `#${item.id}`,
 				sub: item.nameJp || '',
 			}));

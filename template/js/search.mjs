@@ -84,7 +84,9 @@ function stagePageHref(item, isMap) {
 	const categoryId = isMap ? Math.floor(item.id / 1000) : Math.floor(item.id / 1000000);
 	const mapId = isMap ? item.id % 1000 : Math.floor((item.id % 1000000) / 1000);
 	const stageId = item.id % 1000;
-	return `/stage.html?s=${categoryId}-${mapId}${isMap ? '' : `-${stageId}`}`;
+	const url = new URL('/stage.html', location.href);
+	url.searchParams.set('s', `${categoryId}-${mapId}${isMap ? '' : `-${stageId}`}`);
+	return url;
 }
 
 export {

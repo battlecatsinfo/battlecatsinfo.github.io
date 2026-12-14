@@ -210,14 +210,26 @@ describe('search.mjs', function () {
 		describe('stagePageHref()', function () {
 
 			it('should link map results with category and map index', function () {
-				assert.strictEqual(stagePageHref({id: 0}, true), '/stage.html?s=0-0');
-				assert.strictEqual(stagePageHref({id: 1305}, true), '/stage.html?s=1-305');
-				assert.strictEqual(stagePageHref({id: 9000}, true), '/stage.html?s=9-0');
+				for (const [id, expected] of [
+					[0, '/stage.html?s=0-0'],
+					[1305, '/stage.html?s=1-305'],
+					[9000, '/stage.html?s=9-0'],
+				]) {
+					const url = stagePageHref({id}, true);
+					assert.instanceOf(url, URL);
+					assert.strictEqual(url.href, new URL(expected, location.href).href);
+				}
 			});
 
 			it('should link stage results with category, map and stage index', function () {
-				assert.strictEqual(stagePageHref({id: 0}, false), '/stage.html?s=0-0-0');
-				assert.strictEqual(stagePageHref({id: 1305000}, false), '/stage.html?s=1-305-0');
+				for (const [id, expected] of [
+					[0, '/stage.html?s=0-0-0'],
+					[1305000, '/stage.html?s=1-305-0'],
+				]) {
+					const url = stagePageHref({id}, false);
+					assert.instanceOf(url, URL);
+					assert.strictEqual(url.href, new URL(expected, location.href).href);
+				}
 			});
 
 		});
