@@ -7,6 +7,7 @@
  *   - TWVariants.txt       Traditional -> Taiwan standard
  */
 import {SiteGenerator} from './base.js';
+import {minifyJS} from './util.js';
 
 /** Parse OpenCC's `key<TAB>value [value...]` format. */
 function parse(text) {
@@ -28,13 +29,7 @@ class ZhTableGenerator extends SiteGenerator {
 		let contents = this.template(this.loadTemplate('js/zh_conv_table.mjs'), {s2tw: table});
 
 		if (minify) {
-			const {default: UglifyJS} = await import('uglify-js');
-			const result = UglifyJS.minify(contents, {'mangle': {}});
-			if (result.error)
-				throw result.error;
-			if (result.warnings)
-				console.warn('Warning on minifying JS:', 'zh_conv_table.mjs', result.warnings);
-			contents = result.code;
+			contents = await minifyJS(contents, 'zh_conv_table.mjs');
 		}
 
 		this.writeString('zh_conv_table.mjs', contents);

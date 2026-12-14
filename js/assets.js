@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import {resolve} from 'node:path';
 import {TEMPLATE_DIR, OUTPUT_DIR, SiteGenerator} from './base.js';
+import {minifyJS} from './util.js';
 
 const sources = [
 	'unit.css',
@@ -93,10 +94,9 @@ const sources = [
 
 export default class extends SiteGenerator {
 	async run({minify = false}) {
-		let UglifyJS, CleanCSS, htmlmin;
+		let CleanCSS, htmlmin;
 
 		if (minify) {
-			UglifyJS = (await import("uglify-js")).default;
 			CleanCSS = (await import('clean-css')).default;
 			htmlmin = await import('html-minifier');
 		}
@@ -160,15 +160,13 @@ export default class extends SiteGenerator {
 				// nothing todo
 			} else if (file.endsWith('.js') || file.endsWith('.mjs')) {
 				contents = this.template(contents, {});
-				if (UglifyJS) {
-					const r = UglifyJS.minify(contents, {'mangle': {}});
-					if (r.error) {
-						console.error('Error on minifying JS:', file, r.error);
+				if (minify) {
+					try {
+						contents = await minifyJS(contents, file);
+					} catch (e) {
+						console.error('Error on minifying JS:', file, e.message);
 						continue;
 					}
-					if (r.warnings)
-						console.warn('Warning on minifying JS:', file, r.warnings);
-					contents = r.code;
 				}
 			}
 
