@@ -210,10 +210,10 @@
 			}
 
 			const searcher = new TextSearcher(q, {
-				fields: [['name', 'zh-tw'], ['jpName', 'ja'], ['nameJp', 'ja'], ['en', 'en'], ['kr', 'ko']],
+				fields: ['name', 'jpName', 'nameJp', 'en', 'kr'],
 			});
 			const translationSearcher = new TextSearcher(q, {
-				fields: [['tw', 'zh-tw'], ['jp', 'ja'], ['en', 'en'], ['kr', 'ko']],
+				fields: ['tw', 'jp', 'en', 'kr'],
 			});
 			const catsFound = cats.filter(cat =>
 				(catTranslations.has(cat.i) && translationSearcher.search(catTranslations.get(cat.i))) || cat.forms.some(form =>
@@ -238,7 +238,7 @@
 				searcher.search(stage) || matchedStageNames.has(stage.name) || matchedStageNames.has(stage.nameJp),
 			);
 			const gachaSearcher = new TextSearcher(q, {
-				fields: [['tw_name', 'zh-tw'], ['jp_name', 'ja'], ['en_name', 'en']],
+				fields: ['tw_name', 'jp_name', 'en_name'],
 			});
 			const gachasFound = gachas.filter(item => gachaSearcher.search(item));
 			const collabsFound = collabs.filter(item => gachaSearcher.search(item));

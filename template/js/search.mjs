@@ -3,10 +3,7 @@ import {s2tw, escapeRegExp} from './zh_conv_table.mjs';
 
 class TextSearcher {
 	constructor(query, {
-		fields = [
-			['name', 'zh-tw'],
-			['jpName', 'ja'],
-		],
+		fields = ['name', 'jpName'],
 		withDetails = false,
 		hansCrossSearch = config.hansCrossSearch,
 	} = {}) {
@@ -23,7 +20,7 @@ class TextSearcher {
 	}
 
 	search(obj) {
-		for (const [field, lang] of this.fields) {
+		for (const field of this.fields) {
 			const value = obj[field];
 			if (value === undefined) { continue; }
 

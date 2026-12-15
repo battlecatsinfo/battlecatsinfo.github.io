@@ -180,11 +180,7 @@ function makeSlot(index) {
 		const usedIds = new Set(
 			Array.from(slotsDiv.children).map(s => s.getEnemyId()).filter(id => id !== null),
 		);
-		const searcher = new TextSearcher(q, {fields: [
-			['name', 'zh-tw'],
-			['jpName', 'ja'],
-			['fandom', 'en'],
-		]});
+		const searcher = new TextSearcher(q, {fields: ['name', 'jpName', 'fandom']});
 		const hits = (q ? candidates.filter(e =>
 			!usedIds.has(e.id) && searcher.search(e),
 		) : candidates.filter(e => !usedIds.has(e.id)));

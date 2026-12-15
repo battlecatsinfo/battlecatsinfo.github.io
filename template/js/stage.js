@@ -1445,10 +1445,7 @@ async function doSearch(t) {
 	search_result.textContent = '';
 	const searcher = new TextSearcher(v, {
 		withDetails: true,
-		fields: [
-			['name', 'zh-tw'],
-			['nameJp', 'ja'],
-		],
+		fields: ['name', 'nameJp'],
 	});
 	for await (const stage of Stage.forEachStage()) {
 		const hit = searcher.search(stage);

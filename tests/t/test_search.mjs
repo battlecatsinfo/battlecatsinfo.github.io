@@ -70,6 +70,18 @@ describe('search.mjs', function () {
 					assert.isNull(searcher.search({}));
 				});
 
+				it('should search specified fields', function () {
+					const object = {
+						name: '貓',
+						en: 'Cat',
+					};
+					var searcher = new TextSearcher('cat', {fields: ['en'], withDetails: true});
+					assert.deepEqual(searcher.search(object), {value: 'Cat', key: 'Cat'});
+
+					var searcher = new TextSearcher('貓', {fields: ['en'], withDetails: true});
+					assert.isNull(searcher.search(object));
+				});
+
 			});
 
 			context('withDetails', function () {
