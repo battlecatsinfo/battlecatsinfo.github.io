@@ -37,6 +37,83 @@
 		flex: 1;
 		margin: 0.7vh 0.3vw;
 	}
+	.ss-wrap {
+		position: relative;
+		flex: 1;
+		min-width: 0;
+		margin: 0.7vh 0.3vw;
+	}
+	.ss-input {
+		box-sizing: border-box;
+		width: 100%;
+		border: 1px solid #dde;
+		font-family: inherit;
+		font-size: 1.2em;
+		border-radius: 4px;
+		padding: .25em 2em .25em .6em;
+		color: var(--color);
+		text-overflow: ellipsis;
+	}
+	.ss-input:focus {
+		outline: 2px solid #4a90e2;
+		outline-offset: -1px;
+	}
+	.ss-toggle {
+		position: absolute;
+		top: 0;
+		right: 0;
+		bottom: 0;
+		width: 1.8em;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		color: var(--color);
+		font-size: 1.2em;
+		cursor: pointer;
+	}
+	.ss-list {
+		position: absolute;
+		z-index: 20;
+		top: 100%;
+		left: 0;
+		right: 0;
+		max-height: min(60vh, 320px);
+		margin: 0;
+		padding: 0;
+		overflow: auto;
+		list-style: none;
+		background-color: var(--bg);
+		color: var(--color);
+		border: 1px solid #dde;
+		border-radius: 4px;
+		font-size: 1.2em;
+		box-shadow: 0 4px 10px rgba(0, 0, 0, .2);
+	}
+	:root.dark .ss-list {
+		border-color: #555;
+	}
+	.ss-item {
+		padding: .3em .6em;
+		cursor: pointer;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	.ss-item:hover,
+	.ss-item.active {
+		background-color: #dbe9ff;
+	}
+	:root.dark .ss-item:hover,
+	:root.dark .ss-item.active {
+		background-color: #44475a;
+	}
+	.ss-item.selected {
+		font-weight: bold;
+	}
+	.ss-empty {
+		padding: .4em .6em;
+		color: #888;
+	}
 	th { font-weight: normal; }
 	.Co {
 		margin-top: 2vh;
