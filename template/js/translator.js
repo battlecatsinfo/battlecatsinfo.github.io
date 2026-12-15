@@ -50,7 +50,6 @@ async function doSearch() {
 			storeNames = [target];
 
 		const searcher = new TextSearcher(v, {
-			matchCase: true,
 			fields: [[lang, lang === 'tw' ? 'zh-tw' : lang]],
 		});
 		for (const storeName of storeNames) {

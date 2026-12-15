@@ -1445,7 +1445,6 @@ async function doSearch(t) {
 	search_result.textContent = '';
 	const searcher = new TextSearcher(v, {
 		withDetails: true,
-		matchCase: true,
 		fields: [
 			['name', 'zh-tw'],
 			['nameJp', 'ja'],

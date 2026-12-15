@@ -40,61 +40,34 @@ describe('search.mjs', function () {
 					assert.deepEqual(searcher.search(objects[1]), {value: 'ワンこ', key: 'ワンこ'});
 				});
 
+				it('should ignore case', function () {
+					const object = {
+						name: '貓cat',
+						jpName: 'ねこcat',
+					};
+
+					var searcher = new TextSearcher('貓cat', options);
+					assert.deepEqual(searcher.search(object), {value: '貓cat', key: '貓cat'});
+
+					var searcher = new TextSearcher('貓Cat', options);
+					assert.deepEqual(searcher.search(object), {value: '貓cat', key: '貓cat'});
+
+					var searcher = new TextSearcher('貓CAT', options);
+					assert.deepEqual(searcher.search(object), {value: '貓cat', key: '貓cat'});
+
+					var searcher = new TextSearcher('ねこcat', options);
+					assert.deepEqual(searcher.search(object), {value: 'ねこcat', key: 'ねこcat'});
+
+					var searcher = new TextSearcher('ねこCat', options);
+					assert.deepEqual(searcher.search(object), {value: 'ねこcat', key: 'ねこcat'});
+
+					var searcher = new TextSearcher('ねこCAT', options);
+					assert.deepEqual(searcher.search(object), {value: 'ねこcat', key: 'ねこcat'});
+				});
+
 				it('should never hit query on missing fields', function () {
 					var searcher = new TextSearcher('', options);
 					assert.isNull(searcher.search({}));
-				});
-
-			});
-
-			context('matchCase', function () {
-				const object = {
-					name: '貓cat',
-					jpName: 'ねこcat',
-				};
-
-				it('should ignore case when matchCase options is falsy (default)', function () {
-					const options = {withDetails: true};
-
-					var searcher = new TextSearcher('貓cat', options);
-					assert.deepEqual(searcher.search(object), {value: '貓cat', key: '貓cat'});
-
-					var searcher = new TextSearcher('貓Cat', options);
-					assert.deepEqual(searcher.search(object), {value: '貓cat', key: '貓cat'});
-
-					var searcher = new TextSearcher('貓CAT', options);
-					assert.deepEqual(searcher.search(object), {value: '貓cat', key: '貓cat'});
-
-					var searcher = new TextSearcher('ねこcat', options);
-					assert.deepEqual(searcher.search(object), {value: 'ねこcat', key: 'ねこcat'});
-
-					var searcher = new TextSearcher('ねこCat', options);
-					assert.deepEqual(searcher.search(object), {value: 'ねこcat', key: 'ねこcat'});
-
-					var searcher = new TextSearcher('ねこCAT', options);
-					assert.deepEqual(searcher.search(object), {value: 'ねこcat', key: 'ねこcat'});
-				});
-
-				it('should check case when matchCase options is truthy', function () {
-					const options = {withDetails: true, matchCase: true};
-
-					var searcher = new TextSearcher('貓cat', options);
-					assert.deepEqual(searcher.search(object), {value: '貓cat', key: '貓cat'});
-
-					var searcher = new TextSearcher('貓Cat', options);
-					assert.isNull(searcher.search(object));
-
-					var searcher = new TextSearcher('貓CAT', options);
-					assert.isNull(searcher.search(object));
-
-					var searcher = new TextSearcher('ねこcat', options);
-					assert.deepEqual(searcher.search(object), {value: 'ねこcat', key: 'ねこcat'});
-
-					var searcher = new TextSearcher('ねこCat', options);
-					assert.isNull(searcher.search(object));
-
-					var searcher = new TextSearcher('ねこCAT', options);
-					assert.isNull(searcher.search(object));
 				});
 
 			});
@@ -295,17 +268,9 @@ describe('search.mjs', function () {
 					assert.strictEqual(toHtml(searcher.highlight('a(?:)b')), 'a<span>(?:)</span>b');
 				});
 
-			});
-
-			context('matchCase', function () {
-				it('should ignore case when matchCase option is falsy (default)', function () {
+				it('should ignore case', function () {
 					var searcher = new TextSearcher('cat');
 					assert.strictEqual(toHtml(searcher.highlight('Cat CAT cat')), '<span>Cat</span> <span>CAT</span> <span>cat</span>');
-				});
-
-				it('should check case when matchCase option is truthy', function () {
-					var searcher = new TextSearcher('cat', {matchCase: true});
-					assert.strictEqual(toHtml(searcher.highlight('Cat CAT cat')), 'Cat CAT <span>cat</span>');
 				});
 
 			});

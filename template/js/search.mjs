@@ -7,22 +7,19 @@ class TextSearcher {
 			['name', 'zh-tw'],
 			['jpName', 'ja'],
 		],
-		matchCase = false,
 		withDetails = false,
 		hansCrossSearch = config.hansCrossSearch,
 	} = {}) {
 		Object.assign(this, {
 			query,
 			fields,
-			matchCase,
 			withDetails,
 			hansCrossSearch,
 		});
 
 		let q = String(query ?? '');
 		q = hansCrossSearch ? s2tw(q).source : escapeRegExp(q);
-		const flags = matchCase ? 'gu' : 'gui';
-		this._query = new RegExp(q, flags);
+		this._query = new RegExp(q, 'gui');
 	}
 
 	search(obj) {
