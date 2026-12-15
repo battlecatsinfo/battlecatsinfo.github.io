@@ -60,6 +60,7 @@ const sources = [
 	'datatables.mjs',
 	'enemy_stat_table.mjs',
 	'search.mjs',
+	'searchable_select.mjs',
 
 	'common.js',
 	'navbar.js',

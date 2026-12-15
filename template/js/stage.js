@@ -4,13 +4,14 @@ import {loadAllRewards} from './reward.mjs';
 import {EnemyIdb, loadCat, loadAllCats, catEnv, loadEnemy} from './unit.mjs';
 import {EnemyStatsTable} from "./enemy_stat_table.mjs";
 import {TextSearcher, stagePageHref} from './search.mjs';
+import {enhanceSelect} from './searchable_select.mjs';
 
 const loader = document.getElementById('loader');
 
 const QQ = '？？？';
-const M1 = document.getElementById("M1");
-const M2 = document.getElementById("M2");
-const M3 = document.getElementById("M3");
+const M1 = enhanceSelect(document.getElementById("M1"));
+const M2 = enhanceSelect(document.getElementById("M2"));
+const M3 = enhanceSelect(document.getElementById("M3"));
 const st1 = document.getElementById("st-1").children;
 const st2 = document.getElementById("st-2").children;
 const st3 = document.getElementById("st-3").children;
