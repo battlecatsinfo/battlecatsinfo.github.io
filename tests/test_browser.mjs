@@ -10,12 +10,18 @@ async function buildAndRunTests({driver, baseUrl, grep, reporter}) {
 	const testPromises = new Map();
 
 	const testPath = `tests/test.html?grep=${encodeURIComponent(grep)}`;
+	const suiteReady = () => driver.executeScript(() => {
+		return !!globalThis.__TEST_SUITE__;
+	});
 	await driver.get(`${baseUrl}${testPath}`);
-	await driver.wait(async () => {
-		return await driver.executeScript(() => {
-			return !!globalThis.__TEST_SUITE__;
-		});
-	}, 10000);
+	try {
+		await driver.wait(suiteReady, 10000);
+	} catch {
+		// The test page may occasionally take longer to initialize on slow CI runners.
+		console.warn('Test page did not initialize in time; reloading ...');
+		await driver.navigate().refresh();
+		await driver.wait(suiteReady, 30000);
+	}
 	const suite = await driver.executeScript(() => {
 		return globalThis.__TEST_SUITE__;
 	});
