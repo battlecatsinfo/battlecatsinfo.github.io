@@ -42,6 +42,9 @@
 		flex: 1;
 		min-width: 0;
 		margin: 0.7vh 0.3vw;
+		-webkit-user-select: none;
+		user-select: none;
+		-webkit-touch-callout: none;
 	}
 	.ss-input {
 		box-sizing: border-box;
@@ -53,6 +56,7 @@
 		padding: .25em 2em .25em .6em;
 		color: var(--color);
 		text-overflow: ellipsis;
+		touch-action: manipulation;
 	}
 	.ss-input:focus {
 		outline: 2px solid #4a90e2;
@@ -88,6 +92,12 @@
 		border-radius: 4px;
 		font-size: 1.2em;
 		box-shadow: 0 4px 10px rgba(0, 0, 0, .2);
+		touch-action: pan-y;
+		overscroll-behavior: contain;
+		-webkit-overflow-scrolling: touch;
+		-webkit-user-select: none;
+		user-select: none;
+		-webkit-touch-callout: none;
 	}
 	:root.dark .ss-list {
 		border-color: #555;
@@ -98,6 +108,9 @@
 		white-space: nowrap;
 		overflow: hidden;
 		text-overflow: ellipsis;
+		-webkit-user-select: none;
+		user-select: none;
+		-webkit-touch-callout: none;
 	}
 	.ss-item:hover,
 	.ss-item.active {
@@ -113,6 +126,15 @@
 	.ss-empty {
 		padding: .4em .6em;
 		color: #888;
+	}
+	@media (pointer: coarse) {
+		.ss-input,
+		.ss-toggle {
+			font-size: max(16px, 1.2em);
+			-webkit-user-select: none;
+			user-select: none;
+			-webkit-touch-callout: none;
+		}
 	}
 	th { font-weight: normal; }
 	.Co {
