@@ -83,9 +83,9 @@ npm run build        # Build all modules (output to _out/)
 npm run build -- -f  # Force clean rebuild
 npm run build -- -m  # Minify output
 npm run build -- unit stage  # Build specific modules only
-npm run start        # Start local dev server at http://localhost:8080
 npm run lint         # Run ESLint
-npm run test         # Run browser tests (requires a running local server)
+npm run test         # Run browser tests (auto starts a temp dev server)
+npm run start        # Start local dev server at http://localhost:8080
 ```
 
 ### SiteGenerator API (js/base.js)
@@ -131,8 +131,7 @@ Custom helpers registered in `base.js`:
 Tests run in real browsers (Chromium and Firefox) via Selenium WebDriver:
 
 1. Build the site: `npm run build -- -f`
-2. Start the local server: `npm run start`
-3. Run tests: `npm run test`
+2. Run tests: `npm run test`
 
 The CI matrix tests across multiple browser versions including older ones (Chromium 98+, Firefox 94+), both in normal and incognito modes.
 

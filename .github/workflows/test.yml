@@ -184,11 +184,6 @@ jobs:
       - name: Build site
         run: npm run build
 
-      - name: Start test server
-        id: server
-        background: true
-        run: npm run start
-
       - name: Run tests
         shell: pwsh
         run: |
@@ -216,6 +211,3 @@ jobs:
           }
 
           npm run test -- $argsList
-
-      - name: Shutdown test server
-        cancel: server
