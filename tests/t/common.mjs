@@ -24,83 +24,85 @@
  *     .skipIf(cond2, skipReason2)
  *     (title, callback)
  */
-function MochaQuery(func, data = {}) {
-	return data.proxy = new Proxy(func, Object.entries(MochaQuery.handler).reduce((obj, [key, value]) => {
-		obj[key] = value.bind(this, data);
-		return obj;
-	}, {}));
+function MochaQuery(func, state = {}) {
+	return new Proxy(func, new MochaQuery.Handler(state));
 }
 
-MochaQuery.handler = {
-	get(data, func, prop) {
-		if (prop in MochaQuery.methods) {
-			return MochaQuery(func, Object.assign({}, data, {method: prop}));
+MochaQuery.Handler = class Handler {
+	constructor(state) {
+		this.state = state;
+	}
+
+	get(target, prop, receiver) {
+		if (Object.hasOwn(MochaQuery.methods, prop)) {
+			return MochaQuery(target, {...this.state, method: prop});
 		}
-		return Reflect.get(func, prop);
-	},
-	apply(data, func, thisArg, args) {
-		const methods = MochaQuery.methods, method = methods[data.method];
+		return Reflect.get(target, prop, receiver);
+	}
+
+	apply(target, thisArg, args) {
+		const methods = MochaQuery.methods, method = methods[this.state.method];
 		if (method) {
-			const d = Object.assign({}, data, {method: null});
-			method.call(methods, d, ...args);
-			return MochaQuery(func, d);
+			const next = {...this.state, method: null};
+			method.call(methods, next, ...args);
+			return MochaQuery(target, next);
 		}
 
-		const [title, callback] = args;
-		switch (data.mode) {
+		const [title, callback, ...rest] = args;
+		switch (this.state.mode) {
 			case 'skip': {
-				const reason = data.reason ? ` (${data.reason})` : '';
+				const reason = this.state.reason ? ` (${this.state.reason})` : '';
 				const titleNew = `${title} - skipped${reason}`;
-				return func.skip.call(thisArg, titleNew, callback);
+				return target.skip.call(thisArg, titleNew, callback, ...rest);
 			}
 			case 'xfail': {
-				const reason = data.reason ? ` (${data.reason})` : '';
+				const reason = this.state.reason ? ` (${this.state.reason})` : '';
 				const titleNew = `${title} - expected failure${reason}`;
 				const callbackNew = async function (...args) {
 					try {
 						await callback.apply(this, args);
-					} catch (ex) {
+					} catch {
 						return;
 					}
 					throw new Error('unexpected success');
 				};
 				callbackNew.toString = () => callback.toString();
-				return func.call(thisArg, titleNew, callbackNew);
+				return target.call(thisArg, titleNew, callbackNew, ...rest);
 			}
 		}
 
-		return Reflect.apply(func, thisArg, args);
-	},
+		return Reflect.apply(target, thisArg, args);
+	}
 };
 
 MochaQuery.methods = {
-	skip(data, reason) {
-		if (data.mode === 'skip') { return; }
-		data.mode = 'skip';
-		data.reason = reason;
+	skip(state, reason) {
+		if (state.mode === 'skip') { return; }
+		state.mode = 'skip';
+		state.reason = reason;
 	},
-	skipIf(data, condition, reason) {
-		if (data.mode === 'skip') { return; }
+	skipIf(state, condition, reason) {
+		if (state.mode === 'skip') { return; }
 		if (condition instanceof MochaQuery.Query) {
 			[condition, reason] = [condition.condition, reason || condition.reason];
 		}
 		if (!condition) { return; }
-		data.mode = 'skip';
-		data.reason = reason;
+		state.mode = 'skip';
+		state.reason = reason;
 	},
-	xfail(data, reason) {
-		if (data.mode) { return; }
-		data.mode = 'xfail';
-		data.reason = reason;
+	xfail(state, reason) {
+		if (state.mode) { return; }
+		state.mode = 'xfail';
+		state.reason = reason;
 	},
-	xfailIf(data, condition, reason) {
-		if (data.mode) { return; }
+	xfailIf(state, condition, reason) {
+		if (state.mode) { return; }
 		if (condition instanceof MochaQuery.Query) {
 			[condition, reason] = [condition.condition, reason || condition.reason];
 		}
 		if (!condition) { return; }
-		data.mode = 'xfail';
-		data.reason = reason;
+		state.mode = 'xfail';
+		state.reason = reason;
 	},
 };
 
