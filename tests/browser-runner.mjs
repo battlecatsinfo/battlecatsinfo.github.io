@@ -9,6 +9,8 @@ import {Builder} from "selenium-webdriver";
 import chrome from "selenium-webdriver/chrome.js";
 import firefox from "selenium-webdriver/firefox.js";
 
+import {startDevServer} from "./server.mjs";
+
 const currentFile = fileURLToPath(import.meta.url);
 const rootDir = path.dirname(currentFile);
 
@@ -68,10 +70,14 @@ async function launchDriver({profileDirectory, browserName, exePath, headless, i
 async function runTestSuite({browserName, exePath, headless, incognito, grep, dryRun, reporter, keepOpen}) {
 	const profileDirectory = await fs.mkdtempSync(path.join(tmpdir(), "battlecatsinfo-tests-"));
 
+	let server = null;
 	let driver = null;
 	let failed;
 
 	try {
+		console.debug("Starting dev server ...");
+		server = await startDevServer();
+
 		console.debug("Launching browser with profile: %s", profileDirectory);
 		const {driver: newDriver, options} = await launchDriver({profileDirectory, browserName, exePath, headless, incognito});
 		driver = newDriver;
@@ -114,6 +120,11 @@ async function runTestSuite({browserName, exePath, headless, incognito, grep, dr
 
 		console.debug("Removing profile directory ...");
 		await fs.rmSync(profileDirectory, {recursive: true, force: true});
+
+		console.debug("Shutting down dev server ...");
+		if (server) {
+			await server.close();
+		}
 	}
 
 	return failed;
