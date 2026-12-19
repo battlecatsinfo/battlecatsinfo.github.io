@@ -31,6 +31,7 @@ export function enhanceSelect(select) {
 	input.autocomplete = 'off';
 	input.spellcheck = false;
 	input.placeholder = '搜尋選項';
+	input.setAttribute('enterkeyhint', 'search');
 	input.setAttribute('role', 'combobox');
 	input.setAttribute('aria-autocomplete', 'list');
 	input.setAttribute('aria-expanded', 'false');
@@ -58,6 +59,14 @@ export function enhanceSelect(select) {
 	let active = -1;
 	let visible = [];
 	let composing = false;
+	let touchMode = globalThis.matchMedia?.('(pointer: coarse)')?.matches ?? false;
+
+	// Track the pointer type of the current interaction so touch devices get
+	// mobile-friendly behaviour (no text selected on focus, keyboard closes on
+	// choose) while desktop keeps select-all typing.
+	wrapper.addEventListener('pointerdown', event => {
+		touchMode = event.pointerType === 'touch' || event.pointerType === 'pen';
+	}, true);
 
 	function allOptions() {
 		return Array.from(select.options);
@@ -149,7 +158,8 @@ export function enhanceSelect(select) {
 		query = '';
 		if (restore) {
 			input.value = selectedText();
-			input.select();
+			if (!touchMode)
+				input.select();
 		}
 	}
 
@@ -169,8 +179,12 @@ export function enhanceSelect(select) {
 			select.dispatchEvent(new Event('input', {bubbles: true}));
 			select.dispatchEvent(new Event('change', {bubbles: true}));
 		}
-		input.focus();
-		input.select();
+		if (touchMode) {
+			input.blur();
+		} else {
+			input.focus();
+			input.select();
+		}
 	}
 
 	function onSelectChange() {
@@ -235,12 +249,24 @@ export function enhanceSelect(select) {
 	observer.observe(select, {childList: true, subtree: true, characterData: true});
 
 	input.addEventListener('focus', () => {
-		input.value = selectedText();
-		open();
-		input.select();
+		if (touchMode) {
+			input.value = '';
+			open();
+		} else {
+			input.value = selectedText();
+			open();
+			input.select();
+		}
 	});
 
 	input.addEventListener('click', () => {
+		if (touchMode) {
+			if (!isOpen) {
+				input.value = '';
+				open();
+			}
+			return;
+		}
 		if (!isOpen) {
 			open();
 			input.select();
@@ -250,7 +276,7 @@ export function enhanceSelect(select) {
 	});
 
 	input.addEventListener('mouseup', event => {
-		if (isOpen && !query) {
+		if (!touchMode && isOpen && !query) {
 			event.preventDefault();
 			input.select();
 		}
@@ -316,10 +342,6 @@ export function enhanceSelect(select) {
 		}
 	});
 
-	input.addEventListener('blur', () => {
-		close();
-	});
-
 	button.addEventListener('mousedown', event => event.preventDefault());
 	button.addEventListener('click', () => {
 		if (isOpen) {
@@ -332,15 +354,12 @@ export function enhanceSelect(select) {
 		}
 	});
 
-	list.addEventListener('mousedown', event => event.preventDefault());
-	list.addEventListener('pointerdown', event => {
-		if (!isOpen || (event.pointerType === 'mouse' && event.button !== 0))
-			return;
-		const li = event.target instanceof Element ? event.target.closest('.ss-item') : null;
-		if (!li)
-			return;
-		event.preventDefault();
-		choose(select.options[parseInt(li.dataset.index, 10)]);
+	// Select on click, not pointerdown, so touch scrolling the option list does
+	// not accidentally pick an item. Blur is ignored to keep the list alive
+	// until the tap finishes; closing is handled by outside pointer/focus events.
+	list.addEventListener('mousedown', event => {
+		if (event.target instanceof Element && event.target.closest('.ss-item'))
+			event.preventDefault();
 	});
 	list.addEventListener('click', event => {
 		if (!isOpen)
@@ -352,6 +371,14 @@ export function enhanceSelect(select) {
 	});
 
 	document.addEventListener('pointerdown', event => {
+		if (isOpen && !wrapper.contains(event.target)) {
+			close();
+			if (touchMode)
+				input.blur();
+		}
+	});
+
+	document.addEventListener('focusin', event => {
 		if (isOpen && !wrapper.contains(event.target))
 			close();
 	});
