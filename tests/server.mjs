@@ -34,7 +34,7 @@ function startDevServer(chalk) {
 	return new Promise((resolve, reject) => {
 		const onError = (err) => reject(err);
 		server.once("error", onError);
-		server.listen(8080, '127.0.0.1', () => {
+		server.listen(8080, () => {
 			server.removeListener("error", onError);
 			resolve({
 				server,
