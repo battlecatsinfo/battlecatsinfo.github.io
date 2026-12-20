@@ -4,6 +4,9 @@
  * option list. The original <select> stays in the DOM as the data source,
  * so existing code that reads/writes `options`, `length`, `selectedIndex`
  * or `appendChild()` keeps working unchanged.
+ *
+ * Touch-first devices are left untouched and keep the native <select>, whose
+ * system picker is easier to operate on a phone.
  */
 
 let uid = 0;
@@ -18,6 +21,11 @@ function normalize(text) {
  */
 export function enhanceSelect(select) {
 	if (!select || select.dataset.searchable)
+		return select;
+	// Only enhance mouse-driven devices: a coarse pointer means phone/tablet,
+	// where the system picker is more intuitive and a custom list would also
+	// squeeze the three-column layout on narrow screens.
+	if (globalThis.matchMedia?.('(pointer: coarse)').matches)
 		return select;
 	select.dataset.searchable = '1';
 
