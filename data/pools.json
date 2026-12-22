@@ -10678,7 +10678,7 @@
 		"tw_name": "情人節淑女們",
 		"jp_name": "バレンタインギャルズ",
 		"en_name": "Valentine Gals",
-		"img": "https://i.imgur.com/TMLzf9o.png",
+		"img": "https://i.meee.com.tw/mtjArVz.png",
 		"rarity": "festival",
 		"history": [
 			"2026/3/2-2026/3/16 情人節淑女們(3/9-13必中)",
@@ -10891,19 +10891,19 @@
 			[
 				[
 					"unit",
-					158
+					889
 				],
 				[
 					"unit",
-					212
+					107
 				],
 				[
 					"unit",
-					357
+					138
 				],
 				[
 					"unit",
-					619
+					351
 				],
 				[
 					"unit",
@@ -10921,8 +10921,8 @@
 			[]
 		],
 		"group_rates": [0, 7000, 2500, 500, 0],
-		"tw_url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/tw/R785.html",
-		"jp_url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R785.html"
+		"tw_url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/tw/R1099.html",
+		"jp_url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R1099.html"
 	},
 	{
 		"tag": "白色情人",
@@ -12476,7 +12476,7 @@
 		"tw_name": "聖誕美少女",
 		"jp_name": "クリスマスギャルズ",
 		"en_name": "Xmas Gals",
-		"img": "https://i.meee.com.tw/mtjArVz.png",
+		"img": "https://i.meee.com.tw/CnvkRQy.png",
 		"rarity": "festival",
 		"history": [
 			"2025/12/15-2025/12/29 聖誕美少女(12/22-25必中)",
@@ -12597,27 +12597,11 @@
 			[
 				[
 					"unit",
-					589
+					654
 				],
 				[
 					"unit",
-					589
-				],
-				[
-					"unit",
-					589
-				],
-				[
-					"unit",
-					589
-				],
-				[
-					"unit",
-					645
-				],
-				[
-					"unit",
-					667
+					688
 				],
 				[
 					"unit",
@@ -12695,38 +12679,42 @@
 			[
 				[
 					"unit",
-					889
+					777
 				],
 				[
 					"unit",
-					107
+					241
 				],
 				[
 					"unit",
-					138
+					242
 				],
 				[
 					"unit",
-					351
+					243
 				],
 				[
 					"unit",
-					587
+					310
 				],
 				[
 					"unit",
-					588
+					526
 				],
 				[
 					"unit",
-					644
+					584
+				],
+				[
+					"unit",
+					687
 				]
 			],
 			[]
 		],
 		"group_rates": [0, 7000, 2500, 500, 0],
-		"tw_url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/tw/R1099.html",
-		"jp_url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R1099.html"
+		"tw_url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/tw/R940.html",
+		"jp_url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R940.html"
 	},
 	{
 		"tag": "破壞者祭",
