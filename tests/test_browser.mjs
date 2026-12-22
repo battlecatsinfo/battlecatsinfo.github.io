@@ -11,11 +11,35 @@ async function buildAndRunTests({driver, baseUrl, grep, reporter}) {
 
 	const testPath = `tests/test.html?grep=${encodeURIComponent(grep)}`;
 	await driver.get(`${baseUrl}${testPath}`);
-	await driver.wait(async () => {
-		return await driver.executeScript(() => {
-			return !!globalThis.__TEST_SUITE__;
-		});
-	}, 10000);
+	try {
+		await driver.wait(async () => {
+			return await driver.executeScript(() => {
+				return !!globalThis.__TEST_SUITE__ || !!globalThis.__TEST_ERROR__;
+			});
+		}, 30000);
+	} catch (ex) {
+		try {
+			const diag = await driver.executeScript(() => ({
+				url: globalThis.location.href,
+				readyState: globalThis.document.readyState,
+				error: globalThis.__TEST_ERROR__ || null,
+			}));
+			ex.message += ` (url=${diag.url}, readyState=${diag.readyState}, error=${JSON.stringify(diag.error)})`;
+		} catch {
+			// ignore diagnostic errors
+		}
+		throw ex;
+	}
+	const initError = await driver.executeScript(() => {
+		return globalThis.__TEST_ERROR__;
+	});
+	if (initError) {
+		const err = new Error(initError.message || 'test suite initialization failed');
+		if (initError.stack) {
+			err.stack = initError.stack;
+		}
+		throw err;
+	}
 	const suite = await driver.executeScript(() => {
 		return globalThis.__TEST_SUITE__;
 	});

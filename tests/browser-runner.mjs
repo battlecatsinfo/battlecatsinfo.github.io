@@ -23,6 +23,7 @@ async function launchDriver({profileDirectory, browserName, exePath, headless, i
 		const options = new chrome.Options();
 		if (exePath) { options.setBinaryPath(exePath); }
 		if (headless) { options.addArguments("--headless=new"); }
+		if (incognito) { options.addArguments("--incognito"); }
 		options.addArguments(`--user-data-dir=${profileDirectory}`);
 		options.addArguments("--log-level=3");
 		options.addArguments("--no-first-run");

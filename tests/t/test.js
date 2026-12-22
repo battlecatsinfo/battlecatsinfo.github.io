@@ -1,7 +1,25 @@
 import {config as chaiConfig} from './lib/chai.js';
 
 globalThis.__TEST_SUITE__ = null;
+globalThis.__TEST_ERROR__ = null;
 globalThis.__TEST_QUEUE__ = [];
+
+window.addEventListener('error', (event) => {
+	if (!globalThis.__TEST_ERROR__) {
+		globalThis.__TEST_ERROR__ = {
+			message: event.error?.message || event.message || 'Unknown error',
+			stack: event.error?.stack || '',
+		};
+	}
+});
+window.addEventListener('unhandledrejection', (event) => {
+	if (!globalThis.__TEST_ERROR__) {
+		globalThis.__TEST_ERROR__ = {
+			message: event.reason?.message || String(event.reason),
+			stack: event.reason?.stack || '',
+		};
+	}
+});
 
 // initialize mocha and expose global methods such as describe(), it()
 mocha.setup({
@@ -17,13 +35,15 @@ Object.assign(chaiConfig, {
 });
 
 // import sub modules
-await import('./test_common.mjs');
-await import('./test_unit.mjs');
-await import('./test_combo.mjs');
-await import('./test_stage.mjs');
-await import('./test_reward.mjs');
-await import('./test_search.mjs');
-await import('./test_zh_conv.mjs');
+await Promise.all([
+	import('./test_common.mjs'),
+	import('./test_unit.mjs'),
+	import('./test_combo.mjs'),
+	import('./test_stage.mjs'),
+	import('./test_reward.mjs'),
+	import('./test_search.mjs'),
+	import('./test_zh_conv.mjs'),
+]);
 
 // run tests and expose global information
 {
