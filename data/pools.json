@@ -2665,7 +2665,7 @@
 		"tw_name": "超極貓咪祭",
 		"jp_name": "超極ネコ祭",
 		"en_name": "Superfest",
-		"img": "https://i.meee.com.tw/omjderL.png",
+		"img": "https://i.meee.com.tw/f8C4RnI.png",
 		"history": [
 			"2026/7/11-2026/7/20 超極貓咪祭,NEW孤月騎士路諾斯",
 			"2026/2/13-2026/2/21 超極貓咪祭,NEW幼騎士路諾",
@@ -2788,6 +2788,10 @@
 			[
 				[
 					"unit",
+					520
+				],
+				[
+					"unit",
 					522
 				],
 				[
@@ -2837,32 +2841,36 @@
 				[
 					"unit",
 					35
-				],
-				[
-					"unit",
-					33
-				],
-				[
-					"unit",
-					32
-				],
-				[
-					"unit",
-					31
-				],
-				[
-					"unit",
-					30
 				]
 			],
 			[
 				[
 					"unit",
-					859
+					886
+				],
+				[
+					"unit",
+					869
 				],
 				[
 					"unit",
 					850
+				],
+				[
+					"unit",
+					861
+				],
+				[
+					"unit",
+					877
+				],
+				[
+					"unit",
+					888
+				],
+				[
+					"unit",
+					859
 				],
 				[
 					"unit",
@@ -2879,6 +2887,10 @@
 				[
 					"unit",
 					811
+				],
+				[
+					"unit",
+					810
 				],
 				[
 					"unit",
@@ -2914,7 +2926,19 @@
 				],
 				[
 					"unit",
+					758
+				],
+				[
+					"unit",
 					754
+				],
+				[
+					"unit",
+					484
+				],
+				[
+					"unit",
+					435
 				],
 				[
 					"unit",
@@ -3377,8 +3401,8 @@
 			]
 		],
 		"group_rates": [0, 6470, 2500, 1000, 30],
-		"tw_url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/tw/R1051.html",
-		"jp_url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R1051.html"
+		"tw_url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/tw/R1095.html",
+		"jp_url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R1095.html"
 	},
 	{
 		"tag": "超級貓咪祭",
@@ -12452,7 +12476,7 @@
 		"tw_name": "聖誕美少女",
 		"jp_name": "クリスマスギャルズ",
 		"en_name": "Xmas Gals",
-		"img": "https://i.meee.com.tw/CnvkRQy.png",
+		"img": "https://i.meee.com.tw/mtjArVz.png",
 		"rarity": "festival",
 		"history": [
 			"2025/12/15-2025/12/29 聖誕美少女(12/22-25必中)",
@@ -12573,11 +12597,27 @@
 			[
 				[
 					"unit",
-					654
+					589
 				],
 				[
 					"unit",
-					688
+					589
+				],
+				[
+					"unit",
+					589
+				],
+				[
+					"unit",
+					589
+				],
+				[
+					"unit",
+					645
+				],
+				[
+					"unit",
+					667
 				],
 				[
 					"unit",
@@ -12655,42 +12695,38 @@
 			[
 				[
 					"unit",
-					777
+					889
 				],
 				[
 					"unit",
-					241
+					107
 				],
 				[
 					"unit",
-					242
+					138
 				],
 				[
 					"unit",
-					243
+					351
 				],
 				[
 					"unit",
-					310
+					587
 				],
 				[
 					"unit",
-					526
+					588
 				],
 				[
 					"unit",
-					584
-				],
-				[
-					"unit",
-					687
+					644
 				]
 			],
 			[]
 		],
 		"group_rates": [0, 7000, 2500, 500, 0],
-		"tw_url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/tw/R940.html",
-		"jp_url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R940.html"
+		"tw_url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/tw/R1099.html",
+		"jp_url": "https://ponosgames.com/information/appli/battlecats/gacha/rare/R1099.html"
 	},
 	{
 		"tag": "破壞者祭",
