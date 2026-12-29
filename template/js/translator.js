@@ -21,6 +21,8 @@ searchText.focus();
 const resultsBody = document.getElementById('results-body');
 const searchFor = document.getElementById('search-for');
 const nameFields = ['twName', 'jpName', 'enName', 'krName'];
+let debounceTimer = null;
+let searchSeq = 0;
 
 function trText(rowText, isHTML = true) {
 	const tr = document.createElement('tr');
@@ -36,11 +38,24 @@ function trText(rowText, isHTML = true) {
 	return tr;
 }
 
-async function doSearch() {
+async function doSearch(showAllOnEmpty = false) {
+	const seq = ++searchSeq;
 	const target = searchFor.value;
 	const v = searchText.value.trim();
-	resultsBody.textContent = '';
 
+	const url = new URL(location.pathname, location.href);
+	if (v)
+		url.searchParams.set("q", v);
+	if (target != 'all')
+		url.searchParams.set("target", target);
+	history.replaceState({}, "", url);
+
+	if (!v && !showAllOnEmpty) {
+		resultsBody.textContent = '';
+		return;
+	}
+
+	const frag = document.createDocumentFragment();
 	if (v) {
 		let storeNames;
 		if (target === 'all')
@@ -53,6 +68,8 @@ async function doSearch() {
 			let first = true;
 
 			for await (const value of IdbBase.forEachValue(db, storeName)) {
+				if (seq !== searchSeq)
+					return;
 				if (!searcher.search(value))
 					continue;
 
@@ -75,36 +92,47 @@ async function doSearch() {
 				if (first && storeNames.length !== 1) {
 					first = false;
 					const txt = {'tstage': '關卡', 'tcat': '貓咪', 'tenemy': '敵人', 'tterm': '名詞', 'tcombo': '聯組', 'tmedal': '獎章', 'titem': '獎勵'}[storeName];
-					resultsBody.appendChild(trText(txt));
+					frag.appendChild(trText(txt));
 				}
-				resultsBody.appendChild(tr);
+				frag.appendChild(tr);
 			}
 		}
-		const url = new URL(location.pathname, location.href);
-		url.searchParams.set("q", v);
-		target != 'all' && url.searchParams.set("target", target);
-		history.pushState({}, "", url);
 	} else {
-		resultsBody.appendChild(trText('無輸入內容，正在顯示所選範圍的全部內容<br>No search term entered. Showing all items in the selected scope.'));
+		frag.appendChild(trText('無輸入內容，正在顯示所選範圍的全部內容<br>No search term entered. Showing all items in the selected scope.'));
 
 		const storeNames = target === 'all' ? ["tterm"] : [target]; // default to tterm if "All" is selected
 		for (const storeName of storeNames) {
 			for await (const value of IdbBase.forEachValue(db, storeName)) {
+				if (seq !== searchSeq)
+					return;
 				const tr = document.createElement('tr');
 				for (const field of nameFields) {
 					const td = document.createElement('td');
 					td.textContent = value[field];
 					tr.appendChild(td);
 				}
-				resultsBody.appendChild(tr);
+				frag.appendChild(tr);
 			}
 		}
 	}
 
-	if (!resultsBody.textContent) {
-		resultsBody.appendChild(trText('無匹配結果<br>No matches found'));
+	if (seq !== searchSeq)
+		return;
+	resultsBody.textContent = '';
+	if (!frag.childNodes.length) {
+		frag.appendChild(trText('無匹配結果<br>No matches found'));
 	}
+	resultsBody.appendChild(frag);
+}
 
+function scheduleSearch() {
+	clearTimeout(debounceTimer);
+	debounceTimer = setTimeout(() => doSearch(false), 80);
+}
+
+function triggerSearchNow(showAllOnEmpty = false) {
+	clearTimeout(debounceTimer);
+	doSearch(showAllOnEmpty);
 }
 
 const searchParams = new URL(location.href).searchParams;
@@ -114,11 +142,13 @@ if (target)
 const q = searchParams.get('q');
 if (q) {
 	searchText.value = q;
-	doSearch();
+	doSearch(false);
 }
 
-searchText.addEventListener('keypress', async function (event) {
-	if (event.key == 'Enter')
-		await doSearch();
+searchText.addEventListener('input', scheduleSearch);
+searchFor.addEventListener('change', () => triggerSearchNow(false));
+searchText.addEventListener('keydown', function (event) {
+	if (event.key === 'Enter')
+		triggerSearchNow(true);
 });
-document.getElementById('go').addEventListener('click', doSearch);
+document.getElementById('go').addEventListener('click', () => triggerSearchNow(true));
