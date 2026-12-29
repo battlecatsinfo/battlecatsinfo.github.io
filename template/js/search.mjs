@@ -14,7 +14,7 @@ class TextSearcher {
 			hansCrossSearch,
 		});
 
-		let q = String(query ?? '');
+		let q = String(query ?? '').trim();
 		q = hansCrossSearch ? s2tw(q).source : escapeRegExp(q);
 		this._query = new RegExp(q, 'gui');
 	}

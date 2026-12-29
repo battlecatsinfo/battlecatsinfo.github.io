@@ -65,6 +65,18 @@ describe('search.mjs', function () {
 					assert.deepEqual(searcher.search(object), {value: 'ねこcat', key: 'ねこcat'});
 				});
 
+				it('should trim leading and trailing whitespace', function () {
+					var searcher = new TextSearcher('  貓  ', options);
+					assert.deepEqual(searcher.search(objects[0]), {value: '貓', key: '貓'});
+
+					var searcher = new TextSearcher('\tねこ\n', options);
+					assert.deepEqual(searcher.search(objects[0]), {value: 'ねこ', key: 'ねこ'});
+
+					var searcher = new TextSearcher('  a b  ', options);
+					assert.deepEqual(searcher.search({name: 'a b'}), {value: 'a b', key: 'a b'});
+					assert.isNull(searcher.search({name: 'ab'}));
+				});
+
 				it('should never hit query on missing fields', function () {
 					var searcher = new TextSearcher('', options);
 					assert.isNull(searcher.search({}));
@@ -270,6 +282,9 @@ describe('search.mjs', function () {
 					assert.strictEqual(toHtml(searcher.highlight('<b>小貓咪</b>')), '&lt;b&gt;小貓咪&lt;/b&gt;');
 					assert.strictEqual(toHtml(searcher.highlight('')), '');
 
+					var searcher = new TextSearcher('   ');
+					assert.strictEqual(toHtml(searcher.highlight('小貓咪')), '小貓咪');
+
 					var searcher = new TextSearcher(null);
 					assert.strictEqual(toHtml(searcher.highlight('小貓咪')), '小貓咪');
 
@@ -278,6 +293,11 @@ describe('search.mjs', function () {
 
 					var searcher = new TextSearcher('(?:)');
 					assert.strictEqual(toHtml(searcher.highlight('a(?:)b')), 'a<span>(?:)</span>b');
+				});
+
+				it('should trim leading and trailing whitespace', function () {
+					var searcher = new TextSearcher('  貓  ');
+					assert.strictEqual(toHtml(searcher.highlight('小貓與大貓')), '小<span>貓</span>與大<span>貓</span>');
 				});
 
 				it('should ignore case', function () {
