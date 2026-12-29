@@ -134,7 +134,7 @@
 		}
 	}
 
-	function createSection(title, moreHref, items, formatItem) {
+	function createSection(title, moreHref, items, formatItem, searcher) {
 		if (!items.length) {
 			return null;
 		}
@@ -157,16 +157,17 @@
 
 		const ul = document.createElement('ul');
 		ul.className = 'ss-list';
-		for (const item of items.slice(0, MAX_RESULTS)) {
-			const {href, main, sub} = formatItem(item);
+		for (const entry of items.slice(0, MAX_RESULTS)) {
+			const {href, main, sub: rawSub} = formatItem(entry);
+			const sub = (entry.hit && entry.hit !== main && entry.hit !== rawSub) ? entry.hit : rawSub;
 			const li = document.createElement('li');
 			const a = document.createElement('a');
 			a.href = href;
-			a.textContent = main;
+			a.append(searcher.highlight(main));
 			if (sub) {
 				const subSpan = document.createElement('span');
 				subSpan.className = 'ss-sub-large';
-				subSpan.textContent = sub;
+				subSpan.append(searcher.highlight(sub));
 				a.appendChild(subSpan);
 			}
 			li.appendChild(a);
@@ -200,47 +201,64 @@
 				return;
 			}
 
-			const searcher = new TextSearcher(q);
-			const catsFound = cats.filter(cat =>
-				cat.forms.some(form => searcher.search(form)),
-			);
-			const enemiesFound = enemies.filter(enemy => searcher.search(enemy));
-			const mapsFound = maps.filter(map => searcher.search(map));
-			const stagesFound = stages.filter(stage => searcher.search(stage));
-			const gachasFound = gachas.filter(item => searcher.search(item));
-			const collabsFound = collabs.filter(item => searcher.search(item));
+			const searcher = new TextSearcher(q, {withDetails: true});
+			const filterWithHit = list => {
+				const res = [];
+				for (const item of list) {
+					const hit = searcher.search(item);
+					if (hit) {
+						res.push({item, hit: hit.value});
+					}
+				}
+				return res;
+			};
+			const catsFound = [];
+			for (const cat of cats) {
+				for (const form of cat.forms) {
+					const hit = searcher.search(form);
+					if (hit) {
+						catsFound.push({item: cat, hit: hit.value});
+						break;
+					}
+				}
+			}
+			const enemiesFound = filterWithHit(enemies);
+			const mapsFound = filterWithHit(maps);
+			const stagesFound = filterWithHit(stages);
+			const gachasFound = filterWithHit(gachas);
+			const collabsFound = filterWithHit(collabs);
 
 			const encoded = encodeURIComponent(q);
 			ssBody.textContent = '';
-			appendSection('貓咪', `/search.html?q=${encoded}`, catsFound, item => ({
+			appendSection('貓咪', `/search.html?q=${encoded}`, catsFound, ({item}) => ({
 				href: `/unit.html?id=${item.i}`,
 				main: item.forms[0]?.twName || item.forms[0]?.jpName || `#${item.i}`,
 				sub: item.forms[0]?.jpName || '',
-			}));
-			appendSection('敵人', `/esearch.html?q=${encoded}`, enemiesFound, item => ({
+			}), searcher);
+			appendSection('敵人', `/esearch.html?q=${encoded}`, enemiesFound, ({item}) => ({
 				href: `/enemy.html?id=${item.i}`,
 				main: item.twName || item.jpName || `#${item.i}`,
 				sub: item.jpName || '',
-			}));
+			}), searcher);
 			const stageResults = [
-				...stagesFound.map(item => ({item, isMap: false})),
-				...mapsFound.map(item => ({item, isMap: true})),
+				...stagesFound.map(entry => ({...entry, isMap: false})),
+				...mapsFound.map(entry => ({...entry, isMap: true})),
 			];
 			appendSection('關卡', `/stage.html?q=${encoded}`, stageResults, ({item, isMap}) => ({
 				href: stagePageHref(item, isMap).href,
 				main: item.twName || item.jpName || `#${item.id}`,
 				sub: item.jpName || '',
-			}));
-			appendSection('轉蛋', '/gachas.html', gachasFound, item => ({
+			}), searcher);
+			appendSection('轉蛋', '/gachas.html', gachasFound, ({item}) => ({
 				href: `/${item.path}`,
 				main: item.twName || item.jpName || item.enName,
 				sub: item.enName || item.jpName || '',
-			}));
-			appendSection('合作', '/collabs.html', collabsFound, item => ({
+			}), searcher);
+			appendSection('合作', '/collabs.html', collabsFound, ({item}) => ({
 				href: `/${item.path}`,
 				main: item.twName || item.jpName || item.enName,
 				sub: item.enName || item.jpName || '',
-			}));
+			}), searcher);
 
 			const total = catsFound.length + enemiesFound.length + stagesFound.length + mapsFound.length + gachasFound.length + collabsFound.length;
 			if (total) {

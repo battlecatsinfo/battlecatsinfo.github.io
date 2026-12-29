@@ -61,13 +61,13 @@ async function doSearch() {
 					for (const field of nameFields) {
 						const td = document.createElement('td');
 						for (const s of value[field].split('|'))
-							td.append(s), td.append(document.createElement('br'));
+							td.append(searcher.highlight(s), document.createElement('br'));
 						tr.appendChild(td);
 					}
 				} else {
 					for (const field of nameFields) {
 						const td = document.createElement('td');
-						td.textContent = value[field];
+						td.append(searcher.highlight(value[field]));
 						tr.appendChild(td);
 					}
 				}

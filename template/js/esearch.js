@@ -41,18 +41,23 @@ document.getElementById('per_page').oninput = function setRange(e) {
 function filterByNameOrId(results) {
 	const key = nameSearchEl.value.trim();
 	if (!key)
-		return results;
+		return {results, searcher: null};
 	const qid = /^\d+$/.test(key) ? parseInt(key, 10) : null;
 	const searcher = new TextSearcher(key);
-	return results.filter(result => {
-		const f = result[1];
-		return (f.id === qid) || searcher.search(f);
-	});
+	return {
+		results: results.filter(result => {
+			const f = result[1];
+			return (f.id === qid) || searcher.search(f);
+		}),
+		searcher,
+	};
 }
 
 function renderTable(forms, page = 1) {
 	lastForms = forms;
-	forms = filterByNameOrId(forms);
+	const filtered = filterByNameOrId(forms);
+	forms = filtered.results;
+	const searcher = filtered.searcher;
 	let H = page * perPage;
 	let displayForms = forms.slice(H - perPage, H);
 	tbodyEl.textContent = '';
@@ -87,11 +92,12 @@ function renderTable(forms, page = 1) {
 		for (let j = 0; j < texts.length; ++j) {
 			const e = document.createElement('td');
 			if (j === 2) {
-				e.textContent = F.twName || F.jpName || '?';
+				const main = F.twName || F.jpName || '?';
+				e.append(searcher ? searcher.highlight(main) : main);
 				if (F.twName && F.jpName) {
 					const jpName = document.createElement('span');
 					jpName.className = 'ss-sub-large';
-					jpName.textContent = F.jpName;
+					jpName.append(searcher ? searcher.highlight(F.jpName) : F.jpName);
 					e.appendChild(jpName);
 				}
 			} else {

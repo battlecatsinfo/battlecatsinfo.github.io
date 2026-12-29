@@ -243,12 +243,12 @@ describe('search.mjs', function () {
 			}
 
 			context('basic', function () {
-				it('should wrap matched substrings with default span tag', function () {
+				it('should wrap matched substrings with default mark tag', function () {
 					var searcher = new TextSearcher('貓');
-					assert.strictEqual(toHtml(searcher.highlight('小貓與大貓')), '小<span>貓</span>與大<span>貓</span>');
+					assert.strictEqual(toHtml(searcher.highlight('小貓與大貓')), '小<mark>貓</mark>與大<mark>貓</mark>');
 
 					var searcher = new TextSearcher('貓咪');
-					assert.strictEqual(toHtml(searcher.highlight('小貓咪和大貓咪')), '小<span>貓咪</span>和大<span>貓咪</span>');
+					assert.strictEqual(toHtml(searcher.highlight('小貓咪和大貓咪')), '小<mark>貓咪</mark>和大<mark>貓咪</mark>');
 
 					var searcher = new TextSearcher('狗');
 					assert.strictEqual(toHtml(searcher.highlight('小貓咪')), '小貓咪');
@@ -256,26 +256,26 @@ describe('search.mjs', function () {
 
 				it('should support custom tag', function () {
 					var searcher = new TextSearcher('貓咪');
-					assert.strictEqual(toHtml(searcher.highlight('小貓咪', 'mark')), '小<mark>貓咪</mark>');
+					assert.strictEqual(toHtml(searcher.highlight('小貓咪', 'span')), '小<span>貓咪</span>');
 				});
 
 				it('should preserve special replacement characters like $', function () {
 					var searcher = new TextSearcher('$&');
-					assert.strictEqual(toHtml(searcher.highlight('a$&b')), 'a<span>$&amp;</span>b');
+					assert.strictEqual(toHtml(searcher.highlight('a$&b')), 'a<mark>$&amp;</mark>b');
 				});
 
 				it('should escape HTML special characters safely', function () {
 					var searcher = new TextSearcher('<script>');
-					assert.strictEqual(toHtml(searcher.highlight('a<script>b')), 'a<span>&lt;script&gt;</span>b');
+					assert.strictEqual(toHtml(searcher.highlight('a<script>b')), 'a<mark>&lt;script&gt;</mark>b');
 
 					var searcher = new TextSearcher('b');
-					assert.strictEqual(toHtml(searcher.highlight('<b>a & b</b>')), '&lt;<span>b</span>&gt;a &amp; <span>b</span>&lt;/<span>b</span>&gt;');
+					assert.strictEqual(toHtml(searcher.highlight('<b>a & b</b>')), '&lt;<mark>b</mark>&gt;a &amp; <mark>b</mark>&lt;/<mark>b</mark>&gt;');
 				});
 
 				it('should work consistently after search()', function () {
 					var searcher = new TextSearcher('貓');
 					assert.strictEqual(searcher.search({twName: '小貓與大貓'}), true);
-					assert.strictEqual(toHtml(searcher.highlight('小貓與大貓')), '小<span>貓</span>與大<span>貓</span>');
+					assert.strictEqual(toHtml(searcher.highlight('小貓與大貓')), '小<mark>貓</mark>與大<mark>貓</mark>');
 				});
 
 				it('should not highlight when query is empty', function () {
@@ -294,17 +294,17 @@ describe('search.mjs', function () {
 					assert.strictEqual(toHtml(searcher.highlight('小貓咪')), '小貓咪');
 
 					var searcher = new TextSearcher('(?:)');
-					assert.strictEqual(toHtml(searcher.highlight('a(?:)b')), 'a<span>(?:)</span>b');
+					assert.strictEqual(toHtml(searcher.highlight('a(?:)b')), 'a<mark>(?:)</mark>b');
 				});
 
 				it('should trim leading and trailing whitespace', function () {
 					var searcher = new TextSearcher('  貓  ');
-					assert.strictEqual(toHtml(searcher.highlight('小貓與大貓')), '小<span>貓</span>與大<span>貓</span>');
+					assert.strictEqual(toHtml(searcher.highlight('小貓與大貓')), '小<mark>貓</mark>與大<mark>貓</mark>');
 				});
 
 				it('should ignore case', function () {
 					var searcher = new TextSearcher('cat');
-					assert.strictEqual(toHtml(searcher.highlight('Cat CAT cat')), '<span>Cat</span> <span>CAT</span> <span>cat</span>');
+					assert.strictEqual(toHtml(searcher.highlight('Cat CAT cat')), '<mark>Cat</mark> <mark>CAT</mark> <mark>cat</mark>');
 				});
 
 			});
@@ -314,7 +314,7 @@ describe('search.mjs', function () {
 					const options = {hansCrossSearch: false};
 
 					var searcher = new TextSearcher('干', options);
-					assert.strictEqual(toHtml(searcher.highlight('乾豆干')), '乾豆<span>干</span>');
+					assert.strictEqual(toHtml(searcher.highlight('乾豆干')), '乾豆<mark>干</mark>');
 
 					var searcher = new TextSearcher('姜母猫', options);
 					assert.strictEqual(toHtml(searcher.highlight('薑母貓')), '薑母貓');
@@ -324,17 +324,17 @@ describe('search.mjs', function () {
 					const options = {hansCrossSearch: true};
 
 					var searcher = new TextSearcher('干', options);
-					assert.strictEqual(toHtml(searcher.highlight('乾豆干')), '<span>乾</span>豆<span>干</span>');
+					assert.strictEqual(toHtml(searcher.highlight('乾豆干')), '<mark>乾</mark>豆<mark>干</mark>');
 
 					var searcher = new TextSearcher('姜母猫', options);
-					assert.strictEqual(toHtml(searcher.highlight('好吃的薑母貓')), '好吃的<span>薑母貓</span>');
+					assert.strictEqual(toHtml(searcher.highlight('好吃的薑母貓')), '好吃的<mark>薑母貓</mark>');
 				});
 
 				it('should highlight correctly for a text with Unicode surrogates', function () {
 					const options = {hansCrossSearch: true};
 
 					var searcher = new TextSearcher('𫵷', options);
-					assert.strictEqual(toHtml(searcher.highlight('AB㠣CD𫵷EF')), 'AB<span>㠣</span>CD<span>𫵷</span>EF');
+					assert.strictEqual(toHtml(searcher.highlight('AB㠣CD𫵷EF')), 'AB<mark>㠣</mark>CD<mark>𫵷</mark>EF');
 				});
 
 			});

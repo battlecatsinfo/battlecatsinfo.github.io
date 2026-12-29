@@ -180,19 +180,35 @@ function makeSlot(index) {
 		const usedIds = new Set(
 			Array.from(slotsDiv.children).map(s => s.getEnemyId()).filter(id => id !== null),
 		);
-		const searcher = new TextSearcher(q);
-		const hits = (q ? candidates.filter(e =>
-			!usedIds.has(e.id) && searcher.search(e),
-		) : candidates.filter(e => !usedIds.has(e.id)));
+		const searcher = q ? new TextSearcher(q, {withDetails: true}) : null;
+		const hits = [];
+		for (const e of candidates) {
+			if (usedIds.has(e.id)) { continue; }
+			if (!searcher) {
+				hits.push({e, hit: null});
+				continue;
+			}
+			const hit = searcher.search(e);
+			if (hit) {
+				hits.push({e, hit: hit.value});
+			}
+		}
 		if (!hits.length) { dropdown.hidden = true; return; }
-		for (const e of hits) {
+		for (const {e, hit} of hits) {
 			const li = dropdown.appendChild(document.createElement('li'));
 			li.tabIndex = -1;
 			const img = li.appendChild(new Image(36, 36));
 			img.src = e.icon;
 			img.style.cssText = 'width:36px;height:36px;object-fit:contain';
 			img.onerror = () => { img.hidden = true; };
-			li.appendChild(document.createTextNode(e.twName || e.jpName || QQ));
+			const label = li.appendChild(document.createElement('span'));
+			const main = e.twName || e.jpName || QQ;
+			label.append(searcher ? searcher.highlight(main) : main);
+			if (searcher && hit && hit !== main) {
+				const sub = label.appendChild(document.createElement('span'));
+				sub.className = 'ss-sub';
+				sub.append(searcher.highlight(hit));
+			}
 			li.addEventListener('mousedown', ev => { ev.preventDefault(); pick(e); });
 			li.addEventListener('keydown', ev => {
 				if (ev.key === 'Enter') { ev.preventDefault(); pick(e); }

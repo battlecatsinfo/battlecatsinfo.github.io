@@ -47,7 +47,7 @@ class TextSearcher {
 		return null;
 	}
 
-	highlight(text, tag = 'span') {
+	highlight(text, tag = 'mark') {
 		const frag = document.createDocumentFragment();
 		if (!this._query.source || this._query.source === '(?:)') {
 			if (text) {
