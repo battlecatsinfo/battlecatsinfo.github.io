@@ -1,26 +1,26 @@
 import {config} from './common.mjs';
 import {s2tw, escapeRegExp} from './zh_conv_table.mjs';
 
+const SEARCH_FIELDS = ['twName', 'jpName', 'enName', 'krName'];
+
 class TextSearcher {
 	constructor(query, {
-		fields = ['name', 'jpName'],
 		withDetails = false,
 		hansCrossSearch = config.hansCrossSearch,
 	} = {}) {
 		Object.assign(this, {
 			query,
-			fields,
 			withDetails,
 			hansCrossSearch,
 		});
 
-		let q = String(query ?? '');
+		let q = String(query ?? '').trim();
 		q = hansCrossSearch ? s2tw(q).source : escapeRegExp(q);
 		this._query = new RegExp(q, 'gui');
 	}
 
 	search(obj) {
-		for (const field of this.fields) {
+		for (const field of SEARCH_FIELDS) {
 			const value = obj[field];
 			if (value === undefined) { continue; }
 
@@ -47,7 +47,7 @@ class TextSearcher {
 		return null;
 	}
 
-	highlight(text, tag = 'span') {
+	highlight(text, tag = 'mark') {
 		const frag = document.createDocumentFragment();
 		if (!this._query.source || this._query.source === '(?:)') {
 			if (text) {

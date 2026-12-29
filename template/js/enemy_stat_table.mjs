@@ -162,13 +162,13 @@ class EnemyStatsTable {
 		this.multEl.textContent = `倍率:${this.mult}%`;
 		this.stageAtkMultEl.textContent = `攻擊倍率:${this.stageAtkMult}%`;
 		this.stageCrownMultiEl.textContent = `★倍率:${this.stageCrownMult}%`;
-		const title = [this.enemy.name, this.enemy.jpName].filter(x => x).join('/') || '?';
+		const title = [this.enemy.twName, this.enemy.jpName].filter(x => x).join('/') || '?';
 		if (setTitle) {
 			document.title = title;
 		}
 		const enemyIdEl = document.getElementById('enemy-id');
-		enemyIdEl.textContent = this.enemy.name || this.enemy.jpName || '?';
-		if (this.enemy.name && this.enemy.jpName) {
+		enemyIdEl.textContent = this.enemy.twName || this.enemy.jpName || '?';
+		if (this.enemy.twName && this.enemy.jpName) {
 			const jpName = document.createElement('span');
 			jpName.className = 'ss-sub-large';
 			jpName.textContent = this.enemy.jpName;

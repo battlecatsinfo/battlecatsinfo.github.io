@@ -11,7 +11,7 @@ describe('stage.mjs', function () {
 			async function test() {
 				var map = await Stage.getMap(0);
 				assert.strictEqual(map.id, 0);
-				assert.strictEqual(map.name, "傳說的開始");
+				assert.strictEqual(map.twName, "傳說的開始");
 			}
 
 			// IDB not exist
@@ -34,7 +34,7 @@ describe('stage.mjs', function () {
 			async function test() {
 				var stage = await Stage.getStage(0);
 				assert.strictEqual(stage.id, 0);
-				assert.strictEqual(stage.name, "天搖地動");
+				assert.strictEqual(stage.twName, "天搖地動");
 			}
 
 			// IDB not exist
@@ -63,9 +63,9 @@ describe('stage.mjs', function () {
 
 				assert.strictEqual(maps.length, 10);
 				assert.strictEqual(maps[0].id, 0);
-				assert.strictEqual(maps[0].name, "傳說的開始");
+				assert.strictEqual(maps[0].twName, "傳說的開始");
 				assert.strictEqual(maps[1].id, 1);
-				assert.strictEqual(maps[1].name, "熱情的國家");
+				assert.strictEqual(maps[1].twName, "熱情的國家");
 			}
 
 			// IDB not exist
@@ -89,11 +89,11 @@ describe('stage.mjs', function () {
 
 				assert.strictEqual(maps.length, 3);
 				assert.strictEqual(maps[0].id, 5);
-				assert.strictEqual(maps[0].name, "西方街道");
+				assert.strictEqual(maps[0].twName, "西方街道");
 				assert.strictEqual(maps[1].id, 4);
-				assert.strictEqual(maps[1].name, "凝視著貓眼石");
+				assert.strictEqual(maps[1].twName, "凝視著貓眼石");
 				assert.strictEqual(maps[2].id, 3);
-				assert.strictEqual(maps[2].name, "貓咪們渡海");
+				assert.strictEqual(maps[2].twName, "貓咪們渡海");
 			}
 
 			// IDB not exist
@@ -122,9 +122,9 @@ describe('stage.mjs', function () {
 
 				assert.strictEqual(stages.length, 10);
 				assert.strictEqual(stages[0].id, 0);
-				assert.strictEqual(stages[0].name, "天搖地動");
+				assert.strictEqual(stages[0].twName, "天搖地動");
 				assert.strictEqual(stages[1].id, 1);
-				assert.strictEqual(stages[1].name, "恐怖再現");
+				assert.strictEqual(stages[1].twName, "恐怖再現");
 			}
 
 			// IDB not exist
@@ -148,11 +148,11 @@ describe('stage.mjs', function () {
 
 				assert.strictEqual(stages.length, 3);
 				assert.strictEqual(stages[0].id, 5);
-				assert.strictEqual(stages[0].name, "愛意眼神");
+				assert.strictEqual(stages[0].twName, "愛意眼神");
 				assert.strictEqual(stages[1].id, 4);
-				assert.strictEqual(stages[1].name, "碰碰廣場");
+				assert.strictEqual(stages[1].twName, "碰碰廣場");
 				assert.strictEqual(stages[2].id, 3);
-				assert.strictEqual(stages[2].name, "憂鬱濕地");
+				assert.strictEqual(stages[2].twName, "憂鬱濕地");
 			}
 
 			// IDB not exist

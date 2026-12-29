@@ -11,7 +11,7 @@ describe('common.mjs', function () {
 			const response = await fetch('../enemy.json');
 			const data = await response.json();
 			assert.strictEqual(data[0].i, 0);
-			assert.strictEqual(data[0].name, '狗仔');
+			assert.strictEqual(data[0].twName, '狗仔');
 		});
 
 		it('throw for an invalid URL', async function () {

@@ -123,7 +123,7 @@ class UnitPage {
 		this.cat = cat;
 
 		const catNamesJp = this.cat.forms.map(x => x.jpName).filter(x => x).join(' → ');
-		const catNames = this.cat.forms.map(x => x.name).filter(x => x).join(' → ');
+		const catNames = this.cat.forms.map(x => x.twName).filter(x => x).join(' → ');
 
 		if (layout !== 2) {
 			const nameEl = document.getElementById('ch_name');
@@ -159,7 +159,7 @@ class UnitPage {
 			oldList.push({
 				'id': this.cat.id,
 				'icon': this.cat.forms[0].icon,
-				'name': this.cat.forms[0].name || this.cat.forms[0].jpName,
+				'name': this.cat.forms[0].twName || this.cat.forms[0].jpName,
 			});
 			config.starCats = oldList;
 		});
@@ -650,7 +650,7 @@ class UnitPage {
 			const ids = o[1];
 			a.href = '/stage.html?s=' + ids.join('-');
 			getMap(ids[0] * 1000 + ids[1]).then(stage => {
-				a.textContent = stage.name || stage.nameJp || '？？？';
+				a.textContent = stage.twName || stage.jpName || '？？？';
 			});
 		} else {
 			a.href = `/gacha/${o[2]}.html`;
@@ -847,7 +847,7 @@ class UnitPage {
 		const td3 = document.createElement('td');
 		const td4 = document.createElement('td');
 		const td5 = document.createElement('td');
-		td1.textContent = this.cat.forms[2].name || this.cat.forms[2].jpName;
+		td1.textContent = this.cat.forms[2].twName || this.cat.forms[2].jpName;
 		td1.classList.add('f');
 		td3.classList.add('F');
 		td5.classList.add('F');
@@ -1122,7 +1122,7 @@ class UnitPage {
 			copyPNG([null, tbl]);
 		});
 		node.children[1].addEventListener('click', () => {
-			savePNG([self.cat.forms[0].name || self.cat.forms[0].jpName, tbl]);
+			savePNG([self.cat.forms[0].twName || self.cat.forms[0].jpName, tbl]);
 		});
 	}
 

@@ -9,6 +9,8 @@ export default class extends SiteGenerator {
 		const catTable = this.parseTsv(this.load('cat.tsv'));
 		const catstatTable = this.parseTsv(this.load('catstat.tsv'));
 		const enemyTable = this.parseTsv(this.load('enemy.tsv'));
+		const catNames = this.loadCatNames();
+		const enemyNames = this.loadEnemyNames();
 		const pools = JSON.parse(this.load('pools.json'));
 		const collabs = JSON.parse(this.load('collab.json')).collabs;
 		const gachaScheme = JSON.parse(this.load('gacha_scheme.json'));
@@ -18,12 +20,12 @@ export default class extends SiteGenerator {
 			return rv;
 		}, new Set());
 
-		this.generateCats({catTable, catstatTable, pools, collabs, gachaScheme, categoryUnits});
-		this.generateEnemy({enemyTable});
+		this.generateCats({catTable, catstatTable, catNames, pools, collabs, gachaScheme, categoryUnits});
+		this.generateEnemy({enemyTable, enemyNames});
 		this.generateDataFiles({catTable});
 	}
 
-	generateCats({catTable, catstatTable, pools, collabs, gachaScheme, categoryUnits}) {
+	generateCats({catTable, catstatTable, catNames, pools, collabs, gachaScheme, categoryUnits}) {
 		// format cats
 		const cats = catTable.map((cat, i) => {
 			const [obtn, collab] = this.generateObtain({id: i, cat, pools, collabs, gachaScheme, categoryUnits});
@@ -55,10 +57,15 @@ export default class extends SiteGenerator {
 		});
 
 		for (const form of catstatTable) {
-			cats[form.id].forms.push({
-				lvc: cats[form.id].forms.length,
-				name: form.name_tw,
-				jpName: form.name_jp,
+			const id = Number(form.id);
+			const lvc = cats[id].forms.length;
+			const names = catNames.get(id);
+			cats[id].forms.push({
+				lvc,
+				twName: names?.tw[lvc] || undefined,
+				jpName: names?.jp[lvc] || undefined,
+				enName: names?.en[lvc] || undefined,
+				krName: names?.kr[lvc] || undefined,
 				price: form.price,
 				desc: form.description,
 				hp: Number(form.health_point),
@@ -250,13 +257,17 @@ export default class extends SiteGenerator {
 		return undefined;
 	}
 
-	generateEnemy({enemyTable}) {
+	generateEnemy({enemyTable, enemyNames}) {
 		// format enemies
 		const enemies = enemyTable.map(enemy => {
+			const i = Number(enemy.id);
+			const names = enemyNames.get(i);
 			return {
-				i: Number(enemy.id),
-				name: enemy.name_tw,
-				jpName: enemy.name_jp,
+				i,
+				twName: names?.twName,
+				jpName: names?.jpName,
+				enName: names?.enName,
+				krName: names?.krName,
 				fandom: enemy.name_fandom,
 				desc: enemy.description,
 				hp: Number(enemy.health_point),

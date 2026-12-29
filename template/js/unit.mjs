@@ -509,12 +509,20 @@ class Unit {
 		return this.info.i;
 	}
 
-	get name() {
-		return this.info.name;
+	get twName() {
+		return this.info.twName;
 	}
 
 	get jpName() {
 		return this.info.jpName;
+	}
+
+	get enName() {
+		return this.info.enName;
+	}
+
+	get krName() {
+		return this.info.krName;
 	}
 
 	get desc() {

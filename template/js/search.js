@@ -58,17 +58,20 @@ document.getElementById('per_page').oninput = function setRange(e) {
 };
 
 function filterByNameOrId(results) {
-	const key = nameSearchEl.value.toLowerCase().trim();
+	const key = nameSearchEl.value.trim();
 	if (!key)
-		return results;
+		return {results, searcher: null};
 	const qid = /^\d+$/.test(key) ? parseInt(key, 10) : null;
 	const searcher = new TextSearcher(key);
 
 	if (formSelect === 0) {
-		return results.filter(result => {
-			const f = result[1];
-			return (f.id === qid) || searcher.search(f);
-		});
+		return {
+			results: results.filter(result => {
+				const f = result[1];
+				return (f.id === qid) || searcher.search(f);
+			}),
+			searcher,
+		};
 	}
 
 	const cats = new Set(results.map(r => r[1].base));
@@ -80,12 +83,14 @@ function filterByNameOrId(results) {
 			cats.delete(cat);
 		}
 	}
-	return results.filter(r => cats.has(r[1].base));
+	return {results: results.filter(r => cats.has(r[1].base)), searcher};
 }
 
 function renderTable(forms, page = 1) {
 	lastForms = forms;
-	forms = filterByNameOrId(forms);
+	const filtered = filterByNameOrId(forms);
+	forms = filtered.results;
+	const searcher = filtered.searcher;
 	let H = perPage * page;
 	displayForms = forms.slice(H - perPage, H);
 	tbodyEl.textContent = "";
@@ -118,16 +123,16 @@ function renderTable(forms, page = 1) {
 		for (let j = 0; j < 13; ++j) {
 			let e = tr.appendChild(document.createElement("td"));
 			if (j == 3) {
-				if (F.name)
-					e.appendChild(document.createTextNode(F.name));
+				if (F.twName)
+					e.append(searcher ? searcher.highlight(F.twName) : F.twName);
 				if (F.jpName) {
-					if (F.name) {
+					if (F.twName) {
 						const jpName = document.createElement('span');
 						jpName.className = 'ss-sub-large';
-						jpName.textContent = F.jpName;
+						jpName.append(searcher ? searcher.highlight(F.jpName) : F.jpName);
 						e.appendChild(jpName);
 					} else {
-						e.appendChild(document.createTextNode(F.jpName));
+						e.append(searcher ? searcher.highlight(F.jpName) : F.jpName);
 					}
 				}
 			} else {

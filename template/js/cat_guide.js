@@ -80,7 +80,7 @@ function addUnit(c, gap=true) {
 	img.onmouseover = function () {
 		const t = setTimeout(function () {
 			tooltip = document.createElement('div');
-			tooltip.textContent = c.forms.map(x => x.name || x.jpName).join(' → ');
+			tooltip.textContent = c.forms.map(x => x.twName || x.jpName).join(' → ');
 			tooltip.classList.add('tooltip');
 			a.style.position = 'relative';
 			a.appendChild(tooltip);
@@ -433,7 +433,7 @@ function favorite(e) {
 			arr.push({
 				'id': x,
 				'icon': c.forms[0].icon,
-				'name': c.forms[0].name || c.forms[0].jpName,
+				'name': c.forms[0].twName || c.forms[0].jpName,
 			});
 		}
 		config.starCats = arr;
@@ -497,15 +497,6 @@ function favorite(e) {
 		catsEl.textContent = '';
 		lastRarity = null;
 		if (!q) return;
-		let digit = q.length >= 1;
-		for (const c of q) {
-			let x = c.codePointAt(0);
-			(x < 48 || 57 < x) && (digit = false);
-		}
-		if (digit) {
-			const x = cats[parseInt(q)];
-			x && (found = true, addUnit(x, false));
-		}
 		const searcher = new TextSearcher(q);
 		for (let i = 0; i < cats.length; ++i) {
 			const c = cats[i];

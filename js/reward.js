@@ -20,7 +20,7 @@ class RewardSiteGenerator extends SiteGenerator {
 
 	loadRewards() {
 		const rewardTable = this.parseTsv(this.load('reward.tsv'));
-		const catstatTable = this.parseTsv(this.load('catstat.tsv'));
+		const catNames = this.loadCatNames();
 		const result = new Array(rewardTable.length);
 		const eggs = {};
 
@@ -41,10 +41,9 @@ class RewardSiteGenerator extends SiteGenerator {
 			if (reward.startsWith('$')) {
 				// reward is unit
 				cat_lv = 0;
-				cat_id = reward.slice(1);
-				const {name_tw, name_jp} = catstatTable.find(x => x.id == cat_id);
-				name = name_tw || name_jp;
-				cat_id = parseInt(cat_id, 10);
+				cat_id = parseInt(reward.slice(1), 10);
+				const names = catNames.get(cat_id);
+				name = names?.tw[0] || names?.jp[0] || '';
 				if (eggs[cat_id])
 					newIcon = `/img/s/${eggs[cat_id][0]}/0.png`;
 				else
@@ -52,11 +51,10 @@ class RewardSiteGenerator extends SiteGenerator {
 			} else if (reward.startsWith('#')) {
 				// reward is true form
 				cat_lv = 2;
-				cat_id = reward.slice(1);
-				const {name_tw, name_jp} = catstatTable.findLast(x => x.id == cat_id);
-				name = name_tw || name_jp;
+				cat_id = parseInt(reward.slice(1), 10);
+				const names = catNames.get(cat_id);
+				name = names?.tw.at(-1) || names?.jp.at(-1) || '';
 				newIcon = `/img/u/${cat_id}/2.png`;
-				cat_id = parseInt(cat_id, 10);
 			} else {
 				newIcon = `/img/r/${icon || id}.png`;
 			}
