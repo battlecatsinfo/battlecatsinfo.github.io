@@ -92,6 +92,9 @@ export default class extends RewardSiteGenerator {
 			this.rewards[key].name = value;
 		}
 
+		const {mapNames, stageNames} = this.loadStageNames();
+		this.stageNames = stageNames;
+
 		this.stageTable = this.parseTsv(this.load('stage.tsv')).reduce((rv, entry, i) => {
 			const id = parseInt(entry.id, 36);
 			rv[id] = entry;
@@ -99,9 +102,9 @@ export default class extends RewardSiteGenerator {
 		}, {});
 
 		this.mapNames = this.parseTsv(this.load('map.tsv')).reduce((rv, entry, i) => {
-			let {id, name_tw, name_jp} = entry;
-			id = parseInt(id, 36);
-			rv[id] = name_tw || name_jp || '？？？';
+			const id = parseInt(entry.id, 36);
+			const names = mapNames.get(id);
+			rv[id] = names?.name || names?.jpName || '？？？';
 			return rv;
 		}, {});
 
@@ -133,9 +136,9 @@ export default class extends RewardSiteGenerator {
 			const path = 'gacha/' + normalizePath(pool.en_name) + '.html';
 			gachaSearchIndex.set(path, {
 				path,
-				tw_name: pool.tw_name,
-				jp_name: pool.jp_name,
-				en_name: pool.en_name,
+				name: pool.tw_name,
+				jpName: pool.jp_name,
+				enName: pool.en_name,
 			});
 
 			this.writeString(path, this.template(
@@ -468,7 +471,10 @@ export default class extends RewardSiteGenerator {
 				if (!entry)
 					break;
 
-				const {id, name_tw, name_jp, energy, rand, drop, ex_stage} = entry;
+				const {energy, rand, drop, ex_stage} = entry;
+				const stageName = this.stageNames.get(stageId);
+				const name_tw = stageName?.name ?? '';
+				const name_jp = stageName?.jpName ?? '';
 
 				console.assert(drop || ex_stage, `no rewards or ex-stage in stage ${stageId}`);
 
@@ -596,12 +602,14 @@ export default class extends RewardSiteGenerator {
 			id++;
 		}
 
+		const catNames = this.loadCatNames();
 		data = this.parseTsv(this.load('catstat.tsv'));
 		id = null;
 		for (const cat of data) {
 			if (id !== cat.id) {
 				id = cat.id;
-				this.unitName.push(cat.name_tw);
+				const names = catNames.get(parseInt(id, 10));
+				this.unitName.push(names?.tw[0] || names?.jp[0] || '');
 				this.unitDesc.push(cat.description);
 			}
 		}

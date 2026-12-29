@@ -15,20 +15,21 @@ export default class extends RewardSiteGenerator {
 
 		const mapTable = this.parseTsv(this.load('map.tsv'));
 		const stageTable = this.parseTsv(this.load('stage.tsv'));
+		const {mapNames} = this.loadStageNames();
 		const rewardTable = this.loadRewards();
 
 		this.mapNames = mapTable.reduce((rv, entry, i) => {
-			let {id, name_tw, name_jp} = entry;
-			id = parseInt(id, 36);
-			rv[id] = name_tw || name_jp || '？？？';
+			const id = parseInt(entry.id, 36);
+			const names = mapNames.get(id);
+			rv[id] = names?.name || names?.jpName || '？？？';
 			return rv;
 		}, {});
 
 		this.mapNamesJp = mapTable.reduce((rv, entry, i) => {
-			let {id, name_tw, name_jp} = entry;
-			id = parseInt(id, 36);
-			if (name_tw && name_jp && name_tw !== name_jp)
-				rv[id] = name_jp;
+			const id = parseInt(entry.id, 36);
+			const names = mapNames.get(id);
+			if (names?.name && names?.jpName && names.name !== names.jpName)
+				rv[id] = names.jpName;
 			return rv;
 		}, {});
 
@@ -92,9 +93,9 @@ export default class extends RewardSiteGenerator {
 			const fn = 'collab/' + normalizePath(collab.en_name) + '.html';
 			collabSearchIndex.set(fn, {
 				path: fn,
-				tw_name: collab.tw_name,
-				jp_name: collab.jp_name,
-				en_name: collab.en_name,
+				name: collab.tw_name,
+				jpName: collab.jp_name,
+				enName: collab.en_name,
 			});
 			navMenu.push({
 				path: fn,

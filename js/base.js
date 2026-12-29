@@ -361,6 +361,48 @@ class SiteGenerator {
 	parseTsv(...args) {
 		return this.constructor.parseTsv.apply(this, args);
 	}
+
+	loadCatNames() {
+		const map = new Map();
+		for (const row of this.parseTsv(this.load('tcat.tsv'))) {
+			map.set(parseInt(row.id, 10), {
+				tw: row.tw ? row.tw.split('|') : [],
+				jp: row.jp ? row.jp.split('|') : [],
+				en: row.en ? row.en.split('|') : [],
+				kr: row.kr ? row.kr.split('|') : [],
+			});
+		}
+		return map;
+	}
+
+	loadEnemyNames() {
+		const map = new Map();
+		for (const row of this.parseTsv(this.load('tenemy.tsv'))) {
+			map.set(parseInt(row.id, 10), {
+				name: row.tw || undefined,
+				jpName: row.jp || undefined,
+				enName: row.en || undefined,
+				krName: row.kr || undefined,
+			});
+		}
+		return map;
+	}
+
+	loadStageNames() {
+		const mapNames = new Map();
+		const stageNames = new Map();
+		for (const row of this.parseTsv(this.load('tstage.tsv'))) {
+			if (!row.id) { continue; }
+			const target = row.id[0] === 'm' ? mapNames : stageNames;
+			target.set(parseInt(row.id.slice(1), 36), {
+				name: row.tw || undefined,
+				jpName: row.jp || undefined,
+				enName: row.en || undefined,
+				krName: row.kr || undefined,
+			});
+		}
+		return {mapNames, stageNames};
+	}
 }
 
 export {

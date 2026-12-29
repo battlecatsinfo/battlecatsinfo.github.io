@@ -4,40 +4,48 @@ export default class extends SiteGenerator {
 	run() {
 		const mapTable = this.parseTsv(this.load('map.tsv'));
 		const stageTable = this.parseTsv(this.load('stage.tsv'));
+		const {mapNames, stageNames} = this.loadStageNames();
 
 		const stageScheme = JSON.parse(this.load('stage_scheme.json'));
 		const gachaScheme = JSON.parse(this.load('gacha_scheme.json'));
 		const ototo = JSON.parse(this.load('ototo.json'));
 		const combosScheme = JSON.parse(this.load('combos_scheme.json'));
 
-		this.generateDataFiles({mapTable, stageTable, stageScheme, gachaScheme, ototo, combosScheme});
+		this.generateDataFiles({mapTable, stageTable, mapNames, stageNames, stageScheme, gachaScheme, ototo, combosScheme});
 		this.generatePages({stageScheme});
-		this.generateCrown({mapTable, stageScheme});
-		this.generateMaterials({mapTable, stageTable});
-		this.generateDifficulty({stageTable});
+		this.generateCrown({mapTable, mapNames, stageScheme});
+		this.generateMaterials({mapTable, stageTable, mapNames});
+		this.generateDifficulty({stageTable, stageNames});
 	}
 
-	generateDataFiles({mapTable, stageTable, stageScheme, gachaScheme, ototo, combosScheme}) {
+	generateDataFiles({mapTable, stageTable, mapNames, stageNames, stageScheme, gachaScheme, ototo, combosScheme}) {
 		const {categories, conditions, material_drops, reset_modes, limit_groups, fixed_lineup, stage_tips} = stageScheme;
 
 		const map = mapTable.reduce((rv, entry, i) => {
-			let name = entry.name_tw || undefined;
-			let nameJp = entry.name_jp || undefined;
-
 			const id = parseInt(entry.id, 36);
+			const names = mapNames.get(id);
+			let name = names?.name;
+			let jpName = names?.jpName;
+			let enName = names?.enName;
+			let krName = names?.krName;
 
 			// auto number map names
 			if (id >= 17000 && id < 18000) { // Colosseum
-				if (name || nameJp) {
-					name = (name || nameJp) + ' ' + ((id % 1000) + 1).toString();
-					nameJp = (nameJp || name) + ' ' + ((id % 1000) + 1).toString();
+				const suffix = ' ' + ((id % 1000) + 1).toString();
+				if (name || jpName) {
+					name = (name || jpName) + suffix;
+					jpName = (jpName || name) + suffix;
 				}
+				if (enName) { enName += suffix; }
+				if (krName) { krName += suffix; }
 			}
 
 			rv[id] = {
 				id,
 				name,
-				nameJp,
+				jpName,
+				enName,
+				krName,
 				stars: entry.stars ? entry.stars.split(',').map(x => parseInt(x, 10)) : undefined,
 				mapCond: entry.mapcond ? parseInt(entry.mapcond, 36) : undefined,
 				stageCond: entry.stagecond ? parseInt(entry.stagecond, 36) : undefined,
@@ -58,10 +66,13 @@ export default class extends SiteGenerator {
 
 		const stage = stageTable.reduce((rv, entry, i) => {
 			const id = parseInt(entry.id, 36);
+			const names = stageNames.get(id);
 			rv[id] = {
 				id,
-				name: entry.name_tw || undefined,
-				nameJp: entry.name_jp || undefined,
+				name: names?.name,
+				jpName: names?.jpName,
+				enName: names?.enName,
+				krName: names?.krName,
 				xp: parseInt(entry.xp, 36),
 				hp: parseInt(entry.health, 10),
 				energy: parseInt(entry.energy, 36),
@@ -123,7 +134,7 @@ export default class extends SiteGenerator {
 		});
 	}
 
-	generateCrown({mapTable, stageScheme}) {
+	generateCrown({mapTable, mapNames, stageScheme}) {
 		const {categories: {
 			default: groups,
 			custom: customMaps,
@@ -133,9 +144,10 @@ export default class extends SiteGenerator {
 
 		// generate structured data
 		const crown = mapTable.reduce((rv, entry, i) => {
-			const {id: _id, stars: _stars, name_tw, name_jp} = entry;
+			const {id: _id, stars: _stars} = entry;
 
 			const mapId = parseInt(_id, 36);
+			const names = mapNames.get(mapId);
 			const stars = _stars ? _stars.split(',').map(x => parseInt(x, 10) / 100) : [1];
 
 			const groupIdx = Math.floor(mapId / 1000);
@@ -143,8 +155,8 @@ export default class extends SiteGenerator {
 
 			(rv[groupIdx] ??= {})[mapIdx] = {
 				index: mapIdx,
-				name_tw,
-				name_jp,
+				name_tw: names?.name ?? '',
+				name_jp: names?.jpName ?? '',
 				stars,
 			};
 
@@ -213,7 +225,7 @@ export default class extends SiteGenerator {
 		];
 	}
 
-	generateMaterials({mapTable, stageTable}) {
+	generateMaterials({mapTable, stageTable, mapNames}) {
 		const stageMap = stageTable.reduce((rv, entry) => {
 			const id = parseInt(entry.id, 36);
 			rv.set(id, entry);
@@ -223,7 +235,7 @@ export default class extends SiteGenerator {
 		// generate structured data
 		const materials = mapTable.reduce((rv, entry, i) => {
 			const {
-				id: _id, name_tw, name_jp,
+				id: _id,
 				materialdrop: _materialdrop, multiplier: _multiplier,
 			} = entry;
 
@@ -231,6 +243,9 @@ export default class extends SiteGenerator {
 			if (!materialdrop) { return rv; }
 
 			const mapId = parseInt(_id, 36);
+			const names = mapNames.get(mapId);
+			const name_tw = names?.name ?? '';
+			const name_jp = names?.jpName ?? '';
 			const multiplier = _multiplier.split(',').map(x => parseFloat(x));
 
 			const groupIdx = Math.floor(mapId / 1000);
@@ -318,16 +333,19 @@ export default class extends SiteGenerator {
 		this.writeTemplate('js/materials.js', 'materials.js', {materials: materialsFormatted});
 	}
 
-	generateDifficulty({stageTable}) {
+	generateDifficulty({stageTable, stageNames}) {
 		for (const elem of stageTable)
 			elem.difficulty = Number(elem.difficulty ?? 0);
 
 		this.writeTemplate('js/stage_difficulty.js', 'stage_difficulty.js', {
-			data: stageTable.sort((a, b) => b.difficulty - a.difficulty).map(entry => [
-				entry.name_tw,
-				entry.name_jp,
-				entry.difficulty,
-			]),
+			data: stageTable.sort((a, b) => b.difficulty - a.difficulty).map(entry => {
+				const names = stageNames.get(parseInt(entry.id, 36));
+				return [
+					names?.name ?? '',
+					names?.jpName ?? '',
+					entry.difficulty,
+				];
+			}),
 		});
 	}
 }

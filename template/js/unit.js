@@ -650,7 +650,7 @@ class UnitPage {
 			const ids = o[1];
 			a.href = '/stage.html?s=' + ids.join('-');
 			getMap(ids[0] * 1000 + ids[1]).then(stage => {
-				a.textContent = stage.name || stage.nameJp || '？？？';
+				a.textContent = stage.name || stage.jpName || '？？？';
 			});
 		} else {
 			a.href = `/gacha/${o[2]}.html`;

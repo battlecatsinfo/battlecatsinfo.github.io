@@ -3,7 +3,7 @@ import {s2tw, escapeRegExp} from './zh_conv_table.mjs';
 
 class TextSearcher {
 	constructor(query, {
-		fields = ['name', 'jpName'],
+		fields = ['name', 'jpName', 'enName', 'krName'],
 		withDetails = false,
 		hansCrossSearch = config.hansCrossSearch,
 	} = {}) {

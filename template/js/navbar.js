@@ -46,14 +46,11 @@
 					}
 				};
 
-				const [cats, enemies, maps, stages, catTranslations, enemyTranslations, stageTranslations, gachaData, collabData] = await Promise.all([
+				const [cats, enemies, maps, stages, gachaData, collabData] = await Promise.all([
 					loadStore('cats', '/cat.json'),
 					loadStore('enemy', '/enemy.json'),
 					loadStore('map', '/map.json'),
 					loadStore('stage', '/stage.json'),
-					loadStore('tcat', '/tcat.json'),
-					loadStore('tenemy', '/tenemy.json'),
-					loadStore('tstage', '/tstage.json'),
 					common.loadScheme('gacha_search', ['gachas']),
 					common.loadScheme('collab_search', ['collabs']),
 				]);
@@ -64,9 +61,6 @@
 					enemies,
 					maps,
 					stages,
-					catTranslations: new Map(catTranslations.map(item => [item.i, item])),
-					enemyTranslations,
-					stageTranslations,
 					gachas: gachaData.gachas,
 					collabs: collabData.collabs,
 				};
@@ -199,9 +193,6 @@
 				enemies,
 				maps,
 				stages,
-				catTranslations,
-				enemyTranslations,
-				stageTranslations,
 				gachas,
 				collabs,
 			} = await loadSearchData();
@@ -209,39 +200,15 @@
 				return;
 			}
 
-			const searcher = new TextSearcher(q, {
-				fields: ['name', 'jpName', 'nameJp', 'en', 'kr'],
-			});
-			const translationSearcher = new TextSearcher(q, {
-				fields: ['tw', 'jp', 'en', 'kr'],
-			});
+			const searcher = new TextSearcher(q);
 			const catsFound = cats.filter(cat =>
-				(catTranslations.has(cat.i) && translationSearcher.search(catTranslations.get(cat.i))) || cat.forms.some(form =>
-					searcher.search(form),
-				),
+				cat.forms.some(form => searcher.search(form)),
 			);
-			const matchedEnemyNames = new Set(enemyTranslations
-				.filter(item => translationSearcher.search(item))
-				.flatMap(item => [item.tw, item.jp])
-				.filter(Boolean));
-			const enemiesFound = enemies.filter(enemy =>
-				searcher.search(enemy) || matchedEnemyNames.has(enemy.name) || matchedEnemyNames.has(enemy.jpName),
-			);
-			const matchedStageNames = new Set(stageTranslations
-				.filter(item => translationSearcher.search(item))
-				.flatMap(item => [item.tw, item.jp])
-				.filter(Boolean));
-			const mapsFound = maps.filter(map =>
-				searcher.search(map) || matchedStageNames.has(map.name) || matchedStageNames.has(map.nameJp),
-			);
-			const stagesFound = stages.filter(stage =>
-				searcher.search(stage) || matchedStageNames.has(stage.name) || matchedStageNames.has(stage.nameJp),
-			);
-			const gachaSearcher = new TextSearcher(q, {
-				fields: ['tw_name', 'jp_name', 'en_name'],
-			});
-			const gachasFound = gachas.filter(item => gachaSearcher.search(item));
-			const collabsFound = collabs.filter(item => gachaSearcher.search(item));
+			const enemiesFound = enemies.filter(enemy => searcher.search(enemy));
+			const mapsFound = maps.filter(map => searcher.search(map));
+			const stagesFound = stages.filter(stage => searcher.search(stage));
+			const gachasFound = gachas.filter(item => searcher.search(item));
+			const collabsFound = collabs.filter(item => searcher.search(item));
 
 			const encoded = encodeURIComponent(q);
 			ssBody.textContent = '';
@@ -261,18 +228,18 @@
 			];
 			appendSection('關卡', `/stage.html?q=${encoded}`, stageResults, ({item, isMap}) => ({
 				href: stagePageHref(item, isMap).href,
-				main: item.name || item.nameJp || `#${item.id}`,
-				sub: item.nameJp || '',
+				main: item.name || item.jpName || `#${item.id}`,
+				sub: item.jpName || '',
 			}));
 			appendSection('轉蛋', '/gachas.html', gachasFound, item => ({
 				href: `/${item.path}`,
-				main: item.tw_name || item.jp_name || item.en_name,
-				sub: item.en_name || item.jp_name || '',
+				main: item.name || item.jpName || item.enName,
+				sub: item.enName || item.jpName || '',
 			}));
 			appendSection('合作', '/collabs.html', collabsFound, item => ({
 				href: `/${item.path}`,
-				main: item.tw_name || item.jp_name || item.en_name,
-				sub: item.en_name || item.jp_name || '',
+				main: item.name || item.jpName || item.enName,
+				sub: item.enName || item.jpName || '',
 			}));
 
 			const total = catsFound.length + enemiesFound.length + stagesFound.length + mapsFound.length + gachasFound.length + collabsFound.length;

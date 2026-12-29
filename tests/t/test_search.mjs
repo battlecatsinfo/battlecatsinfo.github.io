@@ -13,10 +13,14 @@ describe('search.mjs', function () {
 					{
 						name: '貓',
 						jpName: 'ねこ',
+						enName: 'Cat',
+						krName: '고양이',
 					},
 					{
 						name: '狗',
 						jpName: 'ワンこ',
+						enName: 'Dog',
+						krName: '강아지',
 					},
 				];
 
@@ -38,6 +42,16 @@ describe('search.mjs', function () {
 					var searcher = new TextSearcher('ワンこ', options);
 					assert.isNull(searcher.search(objects[0]));
 					assert.deepEqual(searcher.search(objects[1]), {value: 'ワンこ', key: 'ワンこ'});
+				});
+
+				it('should hit query on en and kr related fields', function () {
+					var searcher = new TextSearcher('cat', options);
+					assert.deepEqual(searcher.search(objects[0]), {value: 'Cat', key: 'Cat'});
+					assert.isNull(searcher.search(objects[1]));
+
+					var searcher = new TextSearcher('강아지', options);
+					assert.isNull(searcher.search(objects[0]));
+					assert.deepEqual(searcher.search(objects[1]), {value: '강아지', key: '강아지'});
 				});
 
 				it('should ignore case', function () {

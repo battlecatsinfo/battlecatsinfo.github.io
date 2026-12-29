@@ -10,7 +10,7 @@ if (isNaN(enemyId))
 	enemyId = 0;
 
 function namefor(v) {
-	return v.name || v.nameJp || '？？？';
+	return v.name || v.jpName || '？？？';
 }
 
 async function searchAppears() {
@@ -73,7 +73,7 @@ async function searchAppears() {
 
 				td = document.createElement('td');
 				const a = document.createElement('a');
-				a.textContent = v.name || v.nameJp;
+				a.textContent = v.name || v.jpName;
 				a.href = `/stage.html?s=${mc}-${sm}-${st}`;
 				a.target = a.target = '_blank';
 				td.appendChild(a);
