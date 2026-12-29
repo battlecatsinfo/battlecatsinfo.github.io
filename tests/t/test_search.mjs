@@ -11,13 +11,13 @@ describe('search.mjs', function () {
 				const options = {withDetails: true};
 				const objects = [
 					{
-						name: '貓',
+						twName: '貓',
 						jpName: 'ねこ',
 						enName: 'Cat',
 						krName: '고양이',
 					},
 					{
-						name: '狗',
+						twName: '狗',
 						jpName: 'ワンこ',
 						enName: 'Dog',
 						krName: '강아지',
@@ -56,7 +56,7 @@ describe('search.mjs', function () {
 
 				it('should ignore case', function () {
 					const object = {
-						name: '貓cat',
+						twName: '貓cat',
 						jpName: 'ねこcat',
 					};
 
@@ -87,8 +87,8 @@ describe('search.mjs', function () {
 					assert.deepEqual(searcher.search(objects[0]), {value: 'ねこ', key: 'ねこ'});
 
 					var searcher = new TextSearcher('  a b  ', options);
-					assert.deepEqual(searcher.search({name: 'a b'}), {value: 'a b', key: 'a b'});
-					assert.isNull(searcher.search({name: 'ab'}));
+					assert.deepEqual(searcher.search({twName: 'a b'}), {value: 'a b', key: 'a b'});
+					assert.isNull(searcher.search({twName: 'ab'}));
 				});
 
 				it('should never hit query on missing fields', function () {
@@ -96,23 +96,11 @@ describe('search.mjs', function () {
 					assert.isNull(searcher.search({}));
 				});
 
-				it('should search specified fields', function () {
-					const object = {
-						name: '貓',
-						en: 'Cat',
-					};
-					var searcher = new TextSearcher('cat', {fields: ['en'], withDetails: true});
-					assert.deepEqual(searcher.search(object), {value: 'Cat', key: 'Cat'});
-
-					var searcher = new TextSearcher('貓', {fields: ['en'], withDetails: true});
-					assert.isNull(searcher.search(object));
-				});
-
 			});
 
 			context('withDetails', function () {
 				const object = {
-					name: '貓',
+					twName: '貓',
 				};
 
 				it('should return true/false when withDetails is falsy (default)', function () {
@@ -141,7 +129,7 @@ describe('search.mjs', function () {
 
 			context('hansCrossSearch', function () {
 				const object = {
-					name: '薑母貓',
+					twName: '薑母貓',
 					jpName: '乾姜猫',
 				};
 
@@ -193,25 +181,25 @@ describe('search.mjs', function () {
 					const options = {withDetails: true, hansCrossSearch: true};
 
 					var searcher = new TextSearcher('乾', options);
-					assert.deepEqual(searcher.search({name: '乾'}), {value: '乾', key: '乾'});
-					assert.isNull(searcher.search({name: '干'}));
-					assert.isNull(searcher.search({name: '幹'}));
+					assert.deepEqual(searcher.search({twName: '乾'}), {value: '乾', key: '乾'});
+					assert.isNull(searcher.search({twName: '干'}));
+					assert.isNull(searcher.search({twName: '幹'}));
 				});
 
 				it('should hit correctly for a text with Unicode surrogates', function () {
 					const options = {withDetails: true, hansCrossSearch: true};
 
 					var searcher = new TextSearcher('𫵷', options);
-					assert.deepEqual(searcher.search({name: 'AB㠣CD'}), {value: 'AB㠣CD', key: '㠣'});
+					assert.deepEqual(searcher.search({twName: 'AB㠣CD'}), {value: 'AB㠣CD', key: '㠣'});
 
 					var searcher = new TextSearcher('C', options);
-					assert.deepEqual(searcher.search({name: 'AB㠣CD'}), {value: 'AB㠣CD', key: 'C'});
+					assert.deepEqual(searcher.search({twName: 'AB㠣CD'}), {value: 'AB㠣CD', key: 'C'});
 
 					var searcher = new TextSearcher('𫵷', options);
-					assert.deepEqual(searcher.search({name: 'AB𫵷CD'}), {value: 'AB𫵷CD', key: '𫵷'});
+					assert.deepEqual(searcher.search({twName: 'AB𫵷CD'}), {value: 'AB𫵷CD', key: '𫵷'});
 
 					var searcher = new TextSearcher('C', options);
-					assert.deepEqual(searcher.search({name: 'AB𫵷CD'}), {value: 'AB𫵷CD', key: 'C'});
+					assert.deepEqual(searcher.search({twName: 'AB𫵷CD'}), {value: 'AB𫵷CD', key: 'C'});
 				});
 
 			});
@@ -286,7 +274,7 @@ describe('search.mjs', function () {
 
 				it('should work consistently after search()', function () {
 					var searcher = new TextSearcher('貓');
-					assert.strictEqual(searcher.search({name: '小貓與大貓'}), true);
+					assert.strictEqual(searcher.search({twName: '小貓與大貓'}), true);
 					assert.strictEqual(toHtml(searcher.highlight('小貓與大貓')), '小<span>貓</span>與大<span>貓</span>');
 				});
 

@@ -118,10 +118,10 @@ function renderTable(forms, page = 1) {
 		for (let j = 0; j < 13; ++j) {
 			let e = tr.appendChild(document.createElement("td"));
 			if (j == 3) {
-				if (F.name)
-					e.appendChild(document.createTextNode(F.name));
+				if (F.twName)
+					e.appendChild(document.createTextNode(F.twName));
 				if (F.jpName) {
-					if (F.name) {
+					if (F.twName) {
 						const jpName = document.createElement('span');
 						jpName.className = 'ss-sub-large';
 						jpName.textContent = F.jpName;

@@ -24,7 +24,7 @@ export default class extends SiteGenerator {
 		const map = mapTable.reduce((rv, entry, i) => {
 			const id = parseInt(entry.id, 36);
 			const names = mapNames.get(id);
-			let name = names?.name;
+			let twName = names?.twName;
 			let jpName = names?.jpName;
 			let enName = names?.enName;
 			let krName = names?.krName;
@@ -32,9 +32,9 @@ export default class extends SiteGenerator {
 			// auto number map names
 			if (id >= 17000 && id < 18000) { // Colosseum
 				const suffix = ' ' + ((id % 1000) + 1).toString();
-				if (name || jpName) {
-					name = (name || jpName) + suffix;
-					jpName = (jpName || name) + suffix;
+				if (twName || jpName) {
+					twName = (twName || jpName) + suffix;
+					jpName = (jpName || twName) + suffix;
 				}
 				if (enName) { enName += suffix; }
 				if (krName) { krName += suffix; }
@@ -42,7 +42,7 @@ export default class extends SiteGenerator {
 
 			rv[id] = {
 				id,
-				name,
+				twName,
 				jpName,
 				enName,
 				krName,
@@ -69,7 +69,7 @@ export default class extends SiteGenerator {
 			const names = stageNames.get(id);
 			rv[id] = {
 				id,
-				name: names?.name,
+				twName: names?.twName,
 				jpName: names?.jpName,
 				enName: names?.enName,
 				krName: names?.krName,
@@ -155,7 +155,7 @@ export default class extends SiteGenerator {
 
 			(rv[groupIdx] ??= {})[mapIdx] = {
 				index: mapIdx,
-				name_tw: names?.name ?? '',
+				name_tw: names?.twName ?? '',
 				name_jp: names?.jpName ?? '',
 				stars,
 			};
@@ -244,7 +244,7 @@ export default class extends SiteGenerator {
 
 			const mapId = parseInt(_id, 36);
 			const names = mapNames.get(mapId);
-			const name_tw = names?.name ?? '';
+			const name_tw = names?.twName ?? '';
 			const name_jp = names?.jpName ?? '';
 			const multiplier = _multiplier.split(',').map(x => parseFloat(x));
 
@@ -341,7 +341,7 @@ export default class extends SiteGenerator {
 			data: stageTable.sort((a, b) => b.difficulty - a.difficulty).map(entry => {
 				const names = stageNames.get(parseInt(entry.id, 36));
 				return [
-					names?.name ?? '',
+					names?.twName ?? '',
 					names?.jpName ?? '',
 					entry.difficulty,
 				];

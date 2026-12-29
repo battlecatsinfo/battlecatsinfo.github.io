@@ -87,8 +87,8 @@ function renderTable(forms, page = 1) {
 		for (let j = 0; j < texts.length; ++j) {
 			const e = document.createElement('td');
 			if (j === 2) {
-				e.textContent = F.name || F.jpName || '?';
-				if (F.name && F.jpName) {
+				e.textContent = F.twName || F.jpName || '?';
+				if (F.twName && F.jpName) {
 					const jpName = document.createElement('span');
 					jpName.className = 'ss-sub-large';
 					jpName.textContent = F.jpName;

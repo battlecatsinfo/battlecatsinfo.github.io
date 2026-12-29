@@ -550,7 +550,7 @@ class SimpleFormStatsTable extends FormStatsTable {
 
 		td = makeTd(tr);
 		td.colSpan = 4;
-		td.textContent = form.name;
+		td.textContent = form.twName;
 
 		for (const n of tr.children)
 			n.style.padding = '0';

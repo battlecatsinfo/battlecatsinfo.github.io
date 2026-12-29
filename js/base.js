@@ -379,7 +379,7 @@ class SiteGenerator {
 		const map = new Map();
 		for (const row of this.parseTsv(this.load('tenemy.tsv'))) {
 			map.set(parseInt(row.id, 10), {
-				name: row.tw || undefined,
+				twName: row.tw || undefined,
 				jpName: row.jp || undefined,
 				enName: row.en || undefined,
 				krName: row.kr || undefined,
@@ -395,7 +395,7 @@ class SiteGenerator {
 			if (!row.id) { continue; }
 			const target = row.id[0] === 'm' ? mapNames : stageNames;
 			target.set(parseInt(row.id.slice(1), 36), {
-				name: row.tw || undefined,
+				twName: row.tw || undefined,
 				jpName: row.jp || undefined,
 				enName: row.en || undefined,
 				krName: row.kr || undefined,

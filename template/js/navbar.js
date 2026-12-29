@@ -214,12 +214,12 @@
 			ssBody.textContent = '';
 			appendSection('貓咪', `/search.html?q=${encoded}`, catsFound, item => ({
 				href: `/unit.html?id=${item.i}`,
-				main: item.forms[0]?.name || item.forms[0]?.jpName || `#${item.i}`,
+				main: item.forms[0]?.twName || item.forms[0]?.jpName || `#${item.i}`,
 				sub: item.forms[0]?.jpName || '',
 			}));
 			appendSection('敵人', `/esearch.html?q=${encoded}`, enemiesFound, item => ({
 				href: `/enemy.html?id=${item.i}`,
-				main: item.name || item.jpName || `#${item.i}`,
+				main: item.twName || item.jpName || `#${item.i}`,
 				sub: item.jpName || '',
 			}));
 			const stageResults = [
@@ -228,17 +228,17 @@
 			];
 			appendSection('關卡', `/stage.html?q=${encoded}`, stageResults, ({item, isMap}) => ({
 				href: stagePageHref(item, isMap).href,
-				main: item.name || item.jpName || `#${item.id}`,
+				main: item.twName || item.jpName || `#${item.id}`,
 				sub: item.jpName || '',
 			}));
 			appendSection('轉蛋', '/gachas.html', gachasFound, item => ({
 				href: `/${item.path}`,
-				main: item.name || item.jpName || item.enName,
+				main: item.twName || item.jpName || item.enName,
 				sub: item.enName || item.jpName || '',
 			}));
 			appendSection('合作', '/collabs.html', collabsFound, item => ({
 				href: `/${item.path}`,
-				main: item.name || item.jpName || item.enName,
+				main: item.twName || item.jpName || item.enName,
 				sub: item.enName || item.jpName || '',
 			}));
 

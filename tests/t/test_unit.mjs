@@ -19,7 +19,7 @@ describe('unit.mjs', function () {
 				var cats = await Unit.loadAllCats();
 				assert.strictEqual(cats[0].i, 0);
 				assert.strictEqual(cats[0].info.rarity, 0);
-				assert.strictEqual(cats[0].forms[0].info.name, '貓咪');
+				assert.strictEqual(cats[0].forms[0].info.twName, '貓咪');
 				assert.instanceOf(cats[106].info.talents, Int16Array);
 
 				// check stored data
@@ -27,7 +27,7 @@ describe('unit.mjs', function () {
 				assert.strictEqual(catsDb.length, cats.length);
 				assert.strictEqual(catsDb[0].i, 0);
 				assert.strictEqual(catsDb[0].info.rarity, 0);
-				assert.strictEqual(catsDb[0].forms[0].name, '貓咪');
+				assert.strictEqual(catsDb[0].forms[0].twName, '貓咪');
 				assert.typeOf(catsDb[106].info.talents, 'string');
 			}
 
@@ -52,7 +52,7 @@ describe('unit.mjs', function () {
 				var cat = await Unit.loadCat(1);
 				assert.strictEqual(cat.i, 1);
 				assert.strictEqual(cat.info.rarity, 0);
-				assert.strictEqual(cat.forms[0].info.name, '坦克貓');
+				assert.strictEqual(cat.forms[0].info.twName, '坦克貓');
 
 				var cat = await Unit.loadCat(106);
 				assert.strictEqual(cat.i, 106);
@@ -80,15 +80,15 @@ describe('unit.mjs', function () {
 				// check return value
 				var enemies = await Unit.loadAllEnemies();
 				assert.strictEqual(enemies[0].info.i, 0);
-				assert.strictEqual(enemies[0].info.name, '狗仔');
-				assert.strictEqual(enemies[683].info.name, '大型陶器埴輪巨犬');
+				assert.strictEqual(enemies[0].info.twName, '狗仔');
+				assert.strictEqual(enemies[683].info.twName, '大型陶器埴輪巨犬');
 
 				// check the value stored in idb
 				var enemiesDb = await dbGetAll(Common.DB_NAME, Common.DB_VERSION, 'enemy');
 				assert.strictEqual(enemiesDb.length, enemies.length);
 				assert.strictEqual(enemiesDb[0].i, 0);
-				assert.strictEqual(enemiesDb[0].name, '狗仔');
-				assert.strictEqual(enemiesDb[683].name, '大型陶器埴輪巨犬');
+				assert.strictEqual(enemiesDb[0].twName, '狗仔');
+				assert.strictEqual(enemiesDb[683].twName, '大型陶器埴輪巨犬');
 			}
 
 			// IDB not exist
@@ -111,7 +111,7 @@ describe('unit.mjs', function () {
 			async function test() {
 				var enemy = await Unit.loadEnemy(1);
 				assert.strictEqual(enemy.info.i, 1);
-				assert.strictEqual(enemy.info.name, "扭扭蛇");
+				assert.strictEqual(enemy.info.twName, "扭扭蛇");
 			}
 
 			// IDB not exist

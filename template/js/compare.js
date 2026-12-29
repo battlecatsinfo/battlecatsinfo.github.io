@@ -39,7 +39,7 @@ loadAllCats().then(s => {
 	for (let i = 0; i < s.length; ++i) {
 		const C = s[i];
 		const option = document.createElement('option');
-		option.value = C.forms.map(unit => unit.name || unit.jpName).join('/');
+		option.value = C.forms.map(unit => unit.twName || unit.jpName).join('/');
 		nameListEl.appendChild(option);
 	}
 	document.getElementById('loader').style.display = 'none';
@@ -286,7 +286,7 @@ function addCat(id, I, FC = 0) {
 		}
 	});
 	M = tbodyEl[1].children[I];
-	M.textContent = (F.name || F.jpName) + ' Lv ';
+	M.textContent = (F.twName || F.jpName) + ' Lv ';
 	M.appendChild(levelInput);
 	if (FL) {
 		F = F.clone();
@@ -440,7 +440,7 @@ document.getElementById('download').onclick = async function () {
 	for (const C of targets) {
 		const X = C.split('-');
 		const M = cats[parseInt(X[0], 10)].forms[parseInt(X[1], 10)];
-		N.push(M.name || M.jpName);
+		N.push(M.twName || M.jpName);
 	}
 	await screenshot('貓咪比較 —— ' + N.join('.v.s') + '.png');
 };

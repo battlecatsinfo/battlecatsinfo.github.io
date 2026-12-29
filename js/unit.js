@@ -62,7 +62,7 @@ export default class extends SiteGenerator {
 			const names = catNames.get(id);
 			cats[id].forms.push({
 				lvc,
-				name: names?.tw[lvc] || undefined,
+				twName: names?.tw[lvc] || undefined,
 				jpName: names?.jp[lvc] || undefined,
 				enName: names?.en[lvc] || undefined,
 				krName: names?.kr[lvc] || undefined,
@@ -264,7 +264,7 @@ export default class extends SiteGenerator {
 			const names = enemyNames.get(i);
 			return {
 				i,
-				name: names?.name,
+				twName: names?.twName,
 				jpName: names?.jpName,
 				enName: names?.enName,
 				krName: names?.krName,

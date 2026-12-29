@@ -21,14 +21,14 @@ export default class extends RewardSiteGenerator {
 		this.mapNames = mapTable.reduce((rv, entry, i) => {
 			const id = parseInt(entry.id, 36);
 			const names = mapNames.get(id);
-			rv[id] = names?.name || names?.jpName || '？？？';
+			rv[id] = names?.twName || names?.jpName || '？？？';
 			return rv;
 		}, {});
 
 		this.mapNamesJp = mapTable.reduce((rv, entry, i) => {
 			const id = parseInt(entry.id, 36);
 			const names = mapNames.get(id);
-			if (names?.name && names?.jpName && names.name !== names.jpName)
+			if (names?.twName && names?.jpName && names.twName !== names.jpName)
 				rv[id] = names.jpName;
 			return rv;
 		}, {});
@@ -93,7 +93,7 @@ export default class extends RewardSiteGenerator {
 			const fn = 'collab/' + normalizePath(collab.en_name) + '.html';
 			collabSearchIndex.set(fn, {
 				path: fn,
-				name: collab.tw_name,
+				twName: collab.tw_name,
 				jpName: collab.jp_name,
 				enName: collab.en_name,
 			});

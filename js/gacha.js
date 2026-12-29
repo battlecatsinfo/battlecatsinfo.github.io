@@ -104,7 +104,7 @@ export default class extends RewardSiteGenerator {
 		this.mapNames = this.parseTsv(this.load('map.tsv')).reduce((rv, entry, i) => {
 			const id = parseInt(entry.id, 36);
 			const names = mapNames.get(id);
-			rv[id] = names?.name || names?.jpName || '？？？';
+			rv[id] = names?.twName || names?.jpName || '？？？';
 			return rv;
 		}, {});
 
@@ -136,7 +136,7 @@ export default class extends RewardSiteGenerator {
 			const path = 'gacha/' + normalizePath(pool.en_name) + '.html';
 			gachaSearchIndex.set(path, {
 				path,
-				name: pool.tw_name,
+				twName: pool.tw_name,
 				jpName: pool.jp_name,
 				enName: pool.en_name,
 			});
@@ -473,7 +473,7 @@ export default class extends RewardSiteGenerator {
 
 				const {energy, rand, drop, ex_stage} = entry;
 				const stageName = this.stageNames.get(stageId);
-				const name_tw = stageName?.name ?? '';
+				const name_tw = stageName?.twName ?? '';
 				const name_jp = stageName?.jpName ?? '';
 
 				console.assert(drop || ex_stage, `no rewards or ex-stage in stage ${stageId}`);

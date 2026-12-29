@@ -20,7 +20,7 @@ const searchText = document.getElementById('search-text');
 searchText.focus();
 const resultsBody = document.getElementById('results-body');
 const searchFor = document.getElementById('search-for');
-const inputLang = document.getElementById('input-lang');
+const nameFields = ['twName', 'jpName', 'enName', 'krName'];
 
 function trText(rowText, isHTML = true) {
 	const tr = document.createElement('tr');
@@ -37,7 +37,6 @@ function trText(rowText, isHTML = true) {
 }
 
 async function doSearch() {
-	const lang = inputLang.value;
 	const target = searchFor.value;
 	const v = searchText.value.trim();
 	resultsBody.textContent = '';
@@ -49,9 +48,7 @@ async function doSearch() {
 		else
 			storeNames = [target];
 
-		const searcher = new TextSearcher(v, {
-			fields: [lang],
-		});
+		const searcher = new TextSearcher(v);
 		for (const storeName of storeNames) {
 			let first = true;
 
@@ -61,16 +58,16 @@ async function doSearch() {
 
 				const tr = document.createElement('tr');
 				if (storeName === 'tcat' || storeName === 'tmedal') {
-					for (const lang of ['tw', 'jp', 'en', 'kr']) {
+					for (const field of nameFields) {
 						const td = document.createElement('td');
-						for (const s of value[lang].split('|'))
+						for (const s of value[field].split('|'))
 							td.append(s), td.append(document.createElement('br'));
 						tr.appendChild(td);
 					}
 				} else {
-					for (const lang of ['tw', 'jp', 'en', 'kr']) {
+					for (const field of nameFields) {
 						const td = document.createElement('td');
-						td.textContent = value[lang];
+						td.textContent = value[field];
 						tr.appendChild(td);
 					}
 				}
@@ -85,7 +82,6 @@ async function doSearch() {
 		}
 		const url = new URL(location.pathname, location.href);
 		url.searchParams.set("q", v);
-		lang != 'tw' && url.searchParams.set("input", lang);
 		target != 'all' && url.searchParams.set("target", target);
 		history.pushState({}, "", url);
 	} else {
@@ -95,9 +91,9 @@ async function doSearch() {
 		for (const storeName of storeNames) {
 			for await (const value of IdbBase.forEachValue(db, storeName)) {
 				const tr = document.createElement('tr');
-				for (const lang of ['tw', 'jp', 'en', 'kr']) {
+				for (const field of nameFields) {
 					const td = document.createElement('td');
-					td.textContent = value[lang];
+					td.textContent = value[field];
 					tr.appendChild(td);
 				}
 				resultsBody.appendChild(tr);
@@ -115,9 +111,6 @@ const searchParams = new URL(location.href).searchParams;
 const target = searchParams.get('target');
 if (target)
 	searchFor.value = target;
-const input = searchParams.get('input');
-if (input)
-	inputLang.value = input;
 const q = searchParams.get('q');
 if (q) {
 	searchText.value = q;
