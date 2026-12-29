@@ -497,15 +497,6 @@ function favorite(e) {
 		catsEl.textContent = '';
 		lastRarity = null;
 		if (!q) return;
-		let digit = q.length >= 1;
-		for (const c of q) {
-			let x = c.codePointAt(0);
-			(x < 48 || 57 < x) && (digit = false);
-		}
-		if (digit) {
-			const x = cats[parseInt(q)];
-			x && (found = true, addUnit(x, false));
-		}
 		const searcher = new TextSearcher(q);
 		for (let i = 0; i < cats.length; ++i) {
 			const c = cats[i];
