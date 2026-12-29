@@ -175,7 +175,7 @@ function makeSlot(index) {
 	}
 
 	function suggestInput() {
-		const q = input.value.trim().toLowerCase();
+		const q = input.value.trim();
 		dropdown.textContent = '';
 		const usedIds = new Set(
 			Array.from(slotsDiv.children).map(s => s.getEnemyId()).filter(id => id !== null),

@@ -58,7 +58,7 @@ document.getElementById('per_page').oninput = function setRange(e) {
 };
 
 function filterByNameOrId(results) {
-	const key = nameSearchEl.value.toLowerCase().trim();
+	const key = nameSearchEl.value.trim();
 	if (!key)
 		return results;
 	const qid = /^\d+$/.test(key) ? parseInt(key, 10) : null;
